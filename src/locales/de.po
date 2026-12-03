@@ -65,6 +65,10 @@ msgstr "Füge alle Änderungen zum Index hinzu und mach einen Commit mit deiner 
 msgid "Add changed files to the index and commit."
 msgstr "Füge geänderte Dateien zum Index hinzu und committe sie."
 
+#: src/achievements.ts:96
+msgid "Add files to the index"
+msgstr "Füge Dateien zum Index hinzu"
+
 #: src/cards.ts:318
 #~ msgid "Added a {0} to your hand."
 #~ msgstr "{0} wurde deiner Hand hinzugefügt."
@@ -81,7 +85,7 @@ msgstr "Hänge einen zufälligen Text an eine Datei im Arbeitsverzeichnis an."
 msgid "Apply the last stashed changes, but keep them in the stash."
 msgstr "Wende die zuletzt gestashten Änderungen an, aber behalte sie im Stash."
 
-#: src/achievements.ts:364
+#: src/achievements.ts:362
 msgid "Attach your detached HEAD to a branch again"
 msgstr "Hänge deinen losgelösten HEAD wieder an einen Branch"
 
@@ -113,11 +117,11 @@ msgstr "bleeptrack & blinry"
 msgid "Branches"
 msgstr "Branches"
 
-#: src/achievements.ts:543
+#: src/achievements.ts:541
 msgid "Change the last commit (amend)"
 msgstr "Ändere den letzten Commit (amend)"
 
-#: src/achievements.ts:512
+#: src/achievements.ts:510
 msgid "Change the order of commits with an interactive rebase"
 msgstr "Ändere die Reihenfolge von Commits mit einem interaktiven Rebase"
 
@@ -133,7 +137,7 @@ msgstr "Kapitel gemeistert"
 #~ msgid "Checkout"
 #~ msgstr "Checkout"
 
-#: src/achievements.ts:485
+#: src/achievements.ts:483
 msgid "Clean up branches that are gone on the remote"
 msgstr "Räume Branches auf, die es auf dem Remote nicht mehr gibt"
 
@@ -141,7 +145,7 @@ msgstr "Räume Branches auf, die es auf dem Remote nicht mehr gibt"
 msgid "Cleaning up after yourself"
 msgstr "Hinter sich aufräumen"
 
-#: src/achievements.ts:459
+#: src/achievements.ts:457
 msgid "Clone a repository"
 msgstr "Klone ein Repository"
 
@@ -153,7 +157,7 @@ msgstr "Klone ein Repository"
 #~ msgid "Collab Centaur"
 #~ msgstr "Zusammenarbeitszentaur"
 
-#: src/achievements.ts:439
+#: src/achievements.ts:437
 msgid "Combine your changes with someone else's, and push the result"
 msgstr "Führe deine Änderungen mit denen von jemand anderem zusammen und pushe das Ergebnis"
 
@@ -257,6 +261,14 @@ msgstr "Kopiere die Änderungen eines Commits auf HEAD."
 msgid "Copy the commits of the current branch on top of another commit."
 msgstr "Kopiere die Commits des aktuellen Branches auf einen anderen Commit."
 
+#: src/achievements.ts:269
+msgid "Create a merge commit with three parents"
+msgstr "Erstelle einen Merge-Commit mit drei Eltern"
+
+#: src/achievements.ts:245
+msgid "Create a merge conflict"
+msgstr "Erzeuge einen Merge-Konflikt"
+
 #: src/cards.ts:513
 msgid "Create a new branch at the HEAD commit, and switch to it."
 msgstr "Erstelle einen neuen Branch beim HEAD-Commit und wechsle zu ihm."
@@ -274,7 +286,7 @@ msgstr "Erstelle einen neuen Branch aus den zuletzt gestashten Änderungen."
 msgid "Create a new file in the working directory."
 msgstr "Erstelle eine neue Datei im Arbeitsverzeichnis."
 
-#: src/achievements.ts:299
+#: src/achievements.ts:297
 msgid "Create a new repository"
 msgstr "Erstelle ein neues Repository"
 
@@ -291,13 +303,29 @@ msgstr "Erstelle ein neues, leeres Git-Repository im aktuellen Verzeichnis."
 msgid "Create an empty file in the working directory."
 msgstr "Erstelle eine leere Datei im Arbeitsverzeichnis."
 
-#: src/achievements.ts:334
+#: src/achievements.ts:332
 msgid "Create branches"
 msgstr "Erstelle Branches"
 
-#: src/achievements.ts:396
+#: src/achievements.ts:171
+msgid "Create commits"
+msgstr "Erstelle Commits"
+
+#: src/achievements.ts:30
+msgid "Create files (with different content)"
+msgstr "Erstelle Dateien (mit unterschiedlichem Inhalt)"
+
+#: src/achievements.ts:394
 msgid "Create merge commits"
 msgstr "Erstelle Merge-Commits"
+
+#: src/achievements.ts:207
+msgid "Create tags"
+msgstr "Erstelle Tags"
+
+#: src/achievements.ts:224
+msgid "Create tags on different commits"
+msgstr "Erstelle Tags auf verschiedenen Commits"
 
 #: src/Win.svelte:26
 msgid "Creating and cloning repositories"
@@ -323,13 +351,25 @@ msgstr "Lösche einen Branch. Git weigert sich, wenn seine Commits noch nicht ge
 msgid "Delete a tag."
 msgstr "Lösche einen Tag."
 
-#: src/achievements.ts:374
+#: src/achievements.ts:372
 msgid "Delete branches"
 msgstr "Lösche Branches"
 
-#: src/achievements.ts:622
+#: src/achievements.ts:110
+msgid "Delete entries from the index"
+msgstr "Lösche Einträge aus dem Index"
+
+#: src/achievements.ts:43
+msgid "Delete files (with different content)"
+msgstr "Lösche Dateien (mit unterschiedlichem Inhalt)"
+
+#: src/achievements.ts:620
 msgid "Delete tags"
 msgstr "Lösche Tags"
+
+#: src/achievements.ts:188
+msgid "Detach your HEAD (from a non-detached state)"
+msgstr "Löse deinen HEAD (von einem Branch)"
 
 #: src/cards.ts:564
 #~ msgid "Detached Head"
@@ -395,7 +435,7 @@ msgstr "Gib Text ein: "
 msgid "Files"
 msgstr "Dateien"
 
-#: src/achievements.ts:585
+#: src/achievements.ts:583
 msgid "Find a bad commit with git bisect"
 msgstr "Finde einen fehlerhaften Commit mit git bisect"
 
@@ -419,11 +459,11 @@ msgstr "Spiel"
 #~ msgid "Game was finished with {0} cards in the deck:"
 #~ msgstr "Das Spiel wurde mit {0} Karten im Deck abgeschlossen:"
 
-#: src/achievements.ts:415
+#: src/achievements.ts:413
 msgid "Get new commits from a remote (fetch or pull)"
 msgstr "Hol neue Commits von einem Remote (fetch oder pull)"
 
-#: src/achievements.ts:601
+#: src/achievements.ts:599
 msgid "Get stashed changes back"
 msgstr "Hol gestashte Änderungen zurück"
 
@@ -451,7 +491,7 @@ msgstr "Git-Diplom"
 #~ msgid "give all friends +{0}/{1}"
 #~ msgstr "gib allen Freunden +{0}/{1}"
 
-#: src/achievements.ts:578
+#: src/achievements.ts:576
 msgid "Go back to where you have been before, with the reflog"
 msgstr "Kehre mit dem Reflog dorthin zurück, wo du vorher warst"
 
@@ -523,15 +563,15 @@ msgstr "Levels"
 #~ msgid "Library"
 #~ msgstr "Bibliothek"
 
-#: src/achievements.ts:313
+#: src/achievements.ts:311
 msgid "Look around with git status, git log and git diff"
 msgstr "Schau dich mit git status, git log und git diff um"
 
-#: src/achievements.ts:327
+#: src/achievements.ts:325
 msgid "Look at the changes in the index"
 msgstr "Sieh dir die Änderungen im Index an"
 
-#: src/achievements.ts:345
+#: src/achievements.ts:343
 msgid "Make a commit on a branch other than main"
 msgstr "Mach einen Commit auf einem anderen Branch als main"
 
@@ -542,6 +582,10 @@ msgstr "Kopiere eine Datei."
 #: src/cards.ts:579
 msgid "Make a new commit that undoes the changes of a commit."
 msgstr "Mach einen neuen Commit, der die Änderungen eines Commits rückgängig macht."
+
+#: src/achievements.ts:56
+msgid "Make copies of files"
+msgstr "Kopiere Dateien"
 
 #: src/Path.svelte:31
 msgid "Make it all the way to the end to get your Git diploma!"
@@ -579,7 +623,7 @@ msgstr "Zusammenführen (Merge)"
 #~ msgid "Move"
 #~ msgstr "Verschieben"
 
-#: src/achievements.ts:381
+#: src/achievements.ts:379
 msgid "Move a branch to a commit that already existed"
 msgstr "Verschiebe einen Branch auf einen Commit, den es schon gab"
 
@@ -599,9 +643,13 @@ msgstr "Benenne eine Datei im Arbeitsverzeichnis und im Index um."
 msgid "Move an existing branch to the HEAD commit."
 msgstr "Verschiebe einen bestehenden Branch auf den HEAD-Commit."
 
-#: src/achievements.ts:552
+#: src/achievements.ts:550
 msgid "Move back in time with git reset"
 msgstr "Geh mit git reset zurück in der Zeit"
+
+#: src/achievements.ts:73
+msgid "Move files"
+msgstr "Verschiebe Dateien"
 
 #: src/cards.ts:597
 msgid "Move the current branch to a commit, and throw away all uncommitted changes. Careful!"
@@ -627,7 +675,7 @@ msgstr "Nächstes Level"
 msgid "On completing Oh My Git 2.0!"
 msgstr "Für das Abschließen von Oh My Git 2.0!"
 
-#: src/achievements.ts:522
+#: src/achievements.ts:520
 msgid "Overwrite a remote branch safely, with --force-with-lease"
 msgstr "Überschreibe einen Remote-Branch sicher, mit --force-with-lease"
 
@@ -659,23 +707,23 @@ msgstr "Überreicht an:"
 msgid "Print"
 msgstr "Drucken"
 
-#: src/achievements.ts:472
+#: src/achievements.ts:470
 msgid "Push a new branch, to open a pull request"
 msgstr "Pushe einen neuen Branch, um einen Pull Request zu öffnen"
 
-#: src/achievements.ts:426
+#: src/achievements.ts:424
 msgid "Push commits to a remote"
 msgstr "Pushe Commits zu einem Remote"
 
-#: src/achievements.ts:629
+#: src/achievements.ts:627
 msgid "Push tags to a remote"
 msgstr "Pushe Tags zu einem Remote"
 
-#: src/achievements.ts:594
+#: src/achievements.ts:592
 msgid "Put changes aside with git stash"
 msgstr "Leg Änderungen mit git stash beiseite"
 
-#: src/achievements.ts:492
+#: src/achievements.ts:490
 msgid "Rebase a branch"
 msgstr "Rebase einen Branch"
 
@@ -719,11 +767,11 @@ msgstr "Ersetze den letzten Commit durch einen neuen, mit den Änderungen aus de
 #~ msgid "Repo Raven"
 #~ msgstr "Repo-Rabe"
 
-#: src/achievements.ts:501
+#: src/achievements.ts:499
 msgid "Resolve a conflict during a rebase"
 msgstr "Löse einen Konflikt während eines Rebase"
 
-#: src/achievements.ts:405
+#: src/achievements.ts:403
 msgid "Resolve a merge conflict"
 msgstr "Löse einen Merge-Konflikt"
 
@@ -732,13 +780,17 @@ msgstr "Löse einen Merge-Konflikt"
 #~ msgid "Restore"
 #~ msgstr "Wiederherstellen"
 
-#: src/achievements.ts:536
+#: src/achievements.ts:534
 msgid "Restore a file from an older commit"
 msgstr "Stelle eine Datei aus einem älteren Commit wieder her"
 
 #: src/cards.ts:582
 #~ msgid "Restore All"
 #~ msgstr "Alles wiederherstellen"
+
+#: src/achievements.ts:124
+msgid "Restore files from the index"
+msgstr "Stelle Dateien aus dem Index wieder her"
 
 #: src/cards.ts:572
 #: src/cards.ts:578
@@ -890,7 +942,7 @@ msgstr "Tags"
 msgid "Tell Git your email address. It is stored in every commit you make."
 msgstr "Sag Git deine E-Mail-Adresse. Sie wird in jedem deiner Commits gespeichert."
 
-#: src/achievements.ts:306
+#: src/achievements.ts:304
 msgid "Tell Git your name or email address"
 msgstr "Sag Git deinen Namen oder deine E-Mail-Adresse"
 
@@ -922,11 +974,11 @@ msgstr "Der Index"
 msgid "Throw away all stashed changes."
 msgstr "Wirf alle gestashten Änderungen weg."
 
-#: src/achievements.ts:562
+#: src/achievements.ts:560
 msgid "Throw away changes with git reset --hard"
 msgstr "Wirf Änderungen mit git reset --hard weg"
 
-#: src/achievements.ts:608
+#: src/achievements.ts:606
 msgid "Throw away stashed changes"
 msgstr "Wirf gestashte Änderungen weg"
 
@@ -946,11 +998,11 @@ msgstr "Wirf die zuletzt gestashten Änderungen weg."
 msgid "Try it in the sandbox!"
 msgstr "Probier es im Sandkasten aus!"
 
-#: src/achievements.ts:615
+#: src/achievements.ts:613
 msgid "Turn stashed changes into a branch"
 msgstr "Mach aus gestashten Änderungen einen Branch"
 
-#: src/achievements.ts:569
+#: src/achievements.ts:567
 msgid "Undo a commit with a new commit (revert)"
 msgstr "Mach einen Commit mit einem neuen Commit rückgängig (revert)"
 
