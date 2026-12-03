@@ -39,10 +39,8 @@
     let repos: Repository[] = []
     let showDiploma = false
 
-    let achievementTracker = new AchievementTracker(achievementCompleted)
-    for (let achievement of Object.values(getAchievements())) {
-        achievementTracker.add(achievement, 1)
-    }
+    let achievementTracker =
+        AchievementTracker.withAllAchievements(achievementCompleted)
 
     let refreshing = false
 

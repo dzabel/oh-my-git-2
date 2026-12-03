@@ -2,17 +2,27 @@ import {Repository, GitCommit, GitBlob} from "./repository"
 import type {ObjectID} from "./repository"
 import {CardID} from "./cards"
 import {uniq} from "lodash"
+import {msg} from "svelte-i18n-lingui"
+
+// The other repositories (for example remotes), before and after.
+type OtherRepos = [Repository, Repository][]
 
 export class Achievement {
     constructor(
         public description: string,
-        public checkFunction: (b: Repository, a: Repository) => number,
+        public checkFunction: (
+            b: Repository,
+            a: Repository,
+            others: OtherRepos,
+        ) => number,
         public requiredCards: CardID[] = [],
     ) {}
-    check(before: Repository, after: Repository): number {
-        return this.checkFunction(before, after)
+    check(before: Repository, after: Repository, others: OtherRepos = []) {
+        return this.checkFunction(before, after, others)
     }
 }
+
+export type AchievementID = keyof ReturnType<typeof getAchievements>
 
 export function getAchievements() {
     return {
@@ -283,7 +293,418 @@ export function getAchievements() {
             },
             [CardID.Joker],
         ),
+        INIT_REPO: new Achievement(
+            msg`Create a new repository`,
+            (b: Repository, a: Repository) => {
+                return b.empty && !a.empty && remoteRefs(a).length === 0 ? 1 : 0
+            },
+            [CardID.Init],
+        ),
+        SET_IDENTITY: new Achievement(
+            msg`Tell Git your name or email address`,
+            (b: Repository, a: Repository) => {
+                return countCommands(b, a, /^git config .*user\.(name|email)/)
+            },
+            [CardID.ConfigName],
+        ),
+        LOOK_AROUND: new Achievement(
+            msg`Look around with git status, git log and git diff`,
+            (b: Repository, a: Repository) => {
+                let used = (regex: RegExp) =>
+                    a.commands.some((c) => regex.test(c))
+                return newCommands(b, a).length > 0 &&
+                    used(/^git status/) &&
+                    used(/^git log/) &&
+                    used(/^git diff/)
+                    ? 1
+                    : 0
+            },
+            [CardID.Status, CardID.Log, CardID.Diff],
+        ),
+        DIFF_STAGED: new Achievement(
+            msg`Look at the changes in the index`,
+            (b: Repository, a: Repository) => {
+                return countCommands(b, a, /^git diff .*--(staged|cached)/)
+            },
+            [CardID.DiffCached],
+        ),
+        CREATE_BRANCH: new Achievement(
+            msg`Create branches`,
+            (b: Repository, a: Repository) => {
+                if (commits(b).length === 0) {
+                    // The first commit creates the main branch.
+                    return 0
+                }
+                return added(branches(b), branches(a)).length
+            },
+            [CardID.Branch],
+        ),
+        COMMIT_ON_BRANCH: new Achievement(
+            msg`Make a commit on a branch other than main`,
+            (b: Repository, a: Repository) => {
+                let branch = a.refs["HEAD"]?.target
+                if (
+                    !branch?.startsWith("refs/heads/") ||
+                    branch === "refs/heads/main"
+                ) {
+                    return 0
+                }
+                let commit = a.objects[a.refs[branch]?.target]
+                return commit instanceof GitCommit &&
+                    !b.objects[commit.oid] &&
+                    commit.parents.includes(b.refs[branch]?.target)
+                    ? 1
+                    : 0
+            },
+            [CardID.Branch, CardID.Switch, CardID.Commit],
+        ),
+        REATTACH_HEAD: new Achievement(
+            msg`Attach your detached HEAD to a branch again`,
+            (b: Repository, a: Repository) => {
+                return isDetached(b) &&
+                    a.refs["HEAD"]?.target.startsWith("refs/heads/")
+                    ? 1
+                    : 0
+            },
+            [CardID.Switch, CardID.SwitchCreate],
+        ),
+        DELETE_BRANCH: new Achievement(
+            msg`Delete branches`,
+            (b: Repository, a: Repository) => {
+                return added(branches(a), branches(b)).length
+            },
+            [CardID.BranchDelete],
+        ),
+        MOVE_BRANCH: new Achievement(
+            msg`Move a branch to a commit that already existed`,
+            (b: Repository, a: Repository) => {
+                return branches(a).filter((name) => {
+                    let before = b.refs[name]?.target
+                    let after = a.refs[name].target
+                    return (
+                        before !== undefined &&
+                        before !== after &&
+                        b.objects[after] !== undefined
+                    )
+                }).length
+            },
+            [CardID.BranchForce],
+        ),
+        MERGE: new Achievement(
+            msg`Create merge commits`,
+            (b: Repository, a: Repository) => {
+                return newCommits(b, a).filter(
+                    (c) => c.parents.length === 2 && !isStash(a, c),
+                ).length
+            },
+            [CardID.Merge],
+        ),
+        RESOLVE_CONFLICT: new Achievement(
+            msg`Resolve a merge conflict`,
+            (b: Repository, a: Repository) => {
+                let conflictBefore = b.index.entries.some((e) => e.stage !== 0)
+                let conflictAfter = a.index.entries.some((e) => e.stage !== 0)
+                let merged = newCommits(b, a).some((c) => c.parents.length > 1)
+                return conflictBefore && !conflictAfter && merged ? 1 : 0
+            },
+            [CardID.Merge, CardID.Add, CardID.Commit],
+        ),
+        FETCH_OR_PULL: new Achievement(
+            msg`Get new commits from a remote (fetch or pull)`,
+            (b: Repository, a: Repository) => {
+                return remoteRefs(a).filter(
+                    (name) =>
+                        b.refs[name]?.target !== a.refs[name].target &&
+                        b.objects[a.refs[name].target] === undefined,
+                ).length
+            },
+            [CardID.Fetch, CardID.Pull],
+        ),
+        PUSH: new Achievement(
+            msg`Push commits to a remote`,
+            (b: Repository, a: Repository, others: OtherRepos) => {
+                let count = 0
+                for (let [otherBefore, otherAfter] of others) {
+                    count += newCommits(otherBefore, otherAfter).filter(
+                        (c) => a.objects[c.oid] !== undefined,
+                    ).length
+                }
+                return count
+            },
+            [CardID.Push],
+        ),
+        PUSH_MERGE: new Achievement(
+            msg`Combine your changes with someone else's, and push the result`,
+            (b: Repository, a: Repository, others: OtherRepos) => {
+                for (let [otherBefore, otherAfter] of others) {
+                    let pushedMerges = newCommits(
+                        otherBefore,
+                        otherAfter,
+                    ).filter(
+                        (c) =>
+                            c.parents.length > 1 &&
+                            a.objects[c.oid] !== undefined,
+                    )
+                    if (pushedMerges.length > 0) {
+                        return 1
+                    }
+                }
+                return 0
+            },
+            [CardID.Pull, CardID.Push],
+        ),
+        CLONE: new Achievement(
+            msg`Clone a repository`,
+            (b: Repository, a: Repository) => {
+                return b.empty &&
+                    !a.empty &&
+                    remoteRefs(a).some((r) =>
+                        r.startsWith("refs/remotes/origin/"),
+                    )
+                    ? 1
+                    : 0
+            },
+            [CardID.Clone],
+        ),
+        PULL_REQUEST: new Achievement(
+            msg`Push a new branch, to open a pull request`,
+            (b: Repository, a: Repository, others: OtherRepos) => {
+                let count = 0
+                for (let [otherBefore, otherAfter] of others) {
+                    count += added(branches(otherBefore), branches(otherAfter))
+                        .filter((name) => name !== "refs/heads/main")
+                        .filter((name) => a.refs[name] !== undefined).length
+                }
+                return count
+            },
+            [CardID.SwitchCreate, CardID.PushUpstream],
+        ),
+        PRUNE: new Achievement(
+            msg`Clean up branches that are gone on the remote`,
+            (b: Repository, a: Repository) => {
+                return added(remoteRefs(a), remoteRefs(b)).length
+            },
+            [CardID.FetchPrune],
+        ),
+        REBASE: new Achievement(
+            msg`Rebase a branch`,
+            (b: Repository, a: Repository) => {
+                return newReflog(b, a).filter((c) =>
+                    c.startsWith("rebase (finish)"),
+                ).length
+            },
+            [CardID.Rebase],
+        ),
+        REBASE_CONFLICT: new Achievement(
+            msg`Resolve a conflict during a rebase`,
+            (b: Repository, a: Repository) => {
+                return b.rebasing &&
+                    !a.rebasing &&
+                    newReflog(b, a).some((c) => c.startsWith("rebase (finish)"))
+                    ? 1
+                    : 0
+            },
+            [CardID.Rebase, CardID.Add, CardID.RebaseContinue],
+        ),
+        INTERACTIVE_REBASE: new Achievement(
+            msg`Change the order of commits with an interactive rebase`,
+            (b: Repository, a: Repository) => {
+                return countCommands(b, a, /^git rebase .*(-i|--interactive)/) >
+                    0 && newReflog(b, a).some((c) => c.startsWith("rebase"))
+                    ? 1
+                    : 0
+            },
+            [CardID.RebaseInteractive],
+        ),
+        SAFE_FORCE_PUSH: new Achievement(
+            msg`Overwrite a remote branch safely, with --force-with-lease`,
+            (b: Repository, a: Repository, others: OtherRepos) => {
+                let changed = others.some(
+                    ([otherBefore, otherAfter]) =>
+                        newCommits(otherBefore, otherAfter).length > 0,
+                )
+                return changed &&
+                    countCommands(b, a, /^git push .*--force-with-lease/) > 0
+                    ? 1
+                    : 0
+            },
+            [CardID.PushForceWithLease],
+        ),
+        RESTORE_FROM_COMMIT: new Achievement(
+            msg`Restore a file from an older commit`,
+            (b: Repository, a: Repository) => {
+                return countCommands(b, a, /^git restore .*(-s |--source)/)
+            },
+            [CardID.RestoreS],
+        ),
+        AMEND: new Achievement(
+            msg`Change the last commit (amend)`,
+            (b: Repository, a: Repository) => {
+                return newReflog(b, a).filter((c) =>
+                    c.startsWith("commit (amend)"),
+                ).length
+            },
+            [CardID.CommitAmend],
+        ),
+        RESET: new Achievement(
+            msg`Move back in time with git reset`,
+            (b: Repository, a: Repository) => {
+                return newReflog(b, a).filter(
+                    (c) =>
+                        c.startsWith("reset:") && c !== "reset: moving to HEAD",
+                ).length
+            },
+            [CardID.Reset, CardID.ResetSoft],
+        ),
+        RESET_HARD: new Achievement(
+            msg`Throw away changes with git reset --hard`,
+            (b: Repository, a: Repository) => {
+                return countCommands(b, a, /^git reset .*--hard/)
+            },
+            [CardID.ResetHard],
+        ),
+        REVERT: new Achievement(
+            msg`Undo a commit with a new commit (revert)`,
+            (b: Repository, a: Repository) => {
+                return newCommits(b, a).filter((c) =>
+                    c.message.startsWith("This reverts commit"),
+                ).length
+            },
+            [CardID.Revert],
+        ),
+        REFLOG: new Achievement(
+            msg`Go back to where you have been before, with the reflog`,
+            (b: Repository, a: Repository) => {
+                return countCommands(b, a, /^git .*@\{[0-9]+\}/)
+            },
+            [CardID.Reflog, CardID.SwitchDetach],
+        ),
+        BISECT: new Achievement(
+            msg`Find a bad commit with git bisect`,
+            (b: Repository, a: Repository) => {
+                return countCommands(b, a, /^git bisect (good|bad|run)/) > 0
+                    ? 1
+                    : 0
+            },
+            [CardID.BisectStart, CardID.BisectGood, CardID.BisectBad],
+        ),
+        STASH: new Achievement(
+            msg`Put changes aside with git stash`,
+            (b: Repository, a: Repository) => {
+                return countCommands(b, a, /^git stash( push| save| -u|$)/)
+            },
+            [CardID.Stash],
+        ),
+        STASH_POP: new Achievement(
+            msg`Get stashed changes back`,
+            (b: Repository, a: Repository) => {
+                return countCommands(b, a, /^git stash (pop|apply)/)
+            },
+            [CardID.StashPop],
+        ),
+        STASH_CLEAR: new Achievement(
+            msg`Throw away stashed changes`,
+            (b: Repository, a: Repository) => {
+                return countCommands(b, a, /^git stash (clear|drop)/)
+            },
+            [CardID.StashClear],
+        ),
+        STASH_BRANCH: new Achievement(
+            msg`Turn stashed changes into a branch`,
+            (b: Repository, a: Repository) => {
+                return countCommands(b, a, /^git stash branch/)
+            },
+            [CardID.StashBranch],
+        ),
+        DELETE_TAG: new Achievement(
+            msg`Delete tags`,
+            (b: Repository, a: Repository) => {
+                return added(tags(a), tags(b)).length
+            },
+            [CardID.TagDelete],
+        ),
+        PUSH_TAG: new Achievement(
+            msg`Push tags to a remote`,
+            (b: Repository, a: Repository, others: OtherRepos) => {
+                let count = 0
+                for (let [otherBefore, otherAfter] of others) {
+                    count += added(tags(otherBefore), tags(otherAfter)).length
+                }
+                return count
+            },
+            [CardID.PushTags],
+        ),
     }
+}
+
+// Ref names that are in "after", but not in "before".
+function added(before: string[], after: string[]): string[] {
+    return after.filter((name) => !before.includes(name))
+}
+
+function refsStartingWith(repository: Repository, prefix: string): string[] {
+    return Object.keys(repository.refs).filter((r) => r.startsWith(prefix))
+}
+
+function branches(repository: Repository): string[] {
+    return refsStartingWith(repository, "refs/heads/")
+}
+
+function tags(repository: Repository): string[] {
+    return refsStartingWith(repository, "refs/tags/")
+}
+
+function remoteRefs(repository: Repository): string[] {
+    return refsStartingWith(repository, "refs/remotes/").filter(
+        (r) => !r.endsWith("/HEAD"),
+    )
+}
+
+function isDetached(repository: Repository): boolean {
+    let head = repository.refs["HEAD"]
+    return head !== undefined && !head.target.startsWith("refs/")
+}
+
+function commits(repository: Repository): GitCommit[] {
+    return Object.values(repository.objects).filter(
+        (o) => o instanceof GitCommit,
+    ) as GitCommit[]
+}
+
+function newCommits(b: Repository, a: Repository): GitCommit[] {
+    return commits(a).filter((c) => b.objects[c.oid] === undefined)
+}
+
+// Stash entries are commits with two parents, but they are not merges.
+function isStash(repository: Repository, commit: GitCommit): boolean {
+    return repository.refs["refs/stash"]?.target === commit.oid
+}
+
+// Comments of the HEAD reflog entries that are new in "after".
+function newReflog(b: Repository, a: Repository): string[] {
+    let before = b.reflogs["HEAD"]?.entries ?? []
+    let after = a.reflogs["HEAD"]?.entries ?? []
+    if (before.length === 0) {
+        return after.map((e) => e.comment)
+    }
+    let latest = after.findIndex(
+        (e) => e.newOid === before[0].newOid && e.comment === before[0].comment,
+    )
+    return after
+        .slice(0, latest === -1 ? after.length : latest)
+        .map((e) => e.comment)
+}
+
+// Git commands the player used since the last check.
+function newCommands(b: Repository, a: Repository): string[] {
+    if (a.commands.length < b.commands.length) {
+        return a.commands
+    }
+    return a.commands.slice(b.commands.length)
+}
+
+function countCommands(b: Repository, a: Repository, regex: RegExp): number {
+    return newCommands(b, a).filter((c) => regex.test(c)).length
 }
 
 function workingDirectoryEntries(repository: Repository): {
@@ -362,7 +783,31 @@ class AchievementProgress {
         public target: number,
         public progress: number,
         public visible: boolean = true,
+        public id: string = "",
     ) {}
+}
+
+const STORAGE_KEY = "omg.achievements"
+
+// Achievements are remembered in the browser, in the levels and the sandbox.
+export function loadUnlocked(): string[] {
+    try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]")
+    } catch (_) {
+        return []
+    }
+}
+
+function saveUnlocked(id: string) {
+    let unlocked = loadUnlocked()
+    if (!unlocked.includes(id)) {
+        unlocked.push(id)
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(unlocked))
+        } catch (_) {
+            // Storage might be unavailable (private mode), that's fine.
+        }
+    }
 }
 
 export class AchievementTracker {
@@ -374,6 +819,22 @@ export class AchievementTracker {
         ) => {},
     ) {}
 
+    // A tracker with all achievements, the unlocked ones already completed.
+    static withAllAchievements(
+        callback: (a: Achievement) => void = (_) => {},
+    ): AchievementTracker {
+        let tracker = new AchievementTracker(callback)
+        let unlocked = loadUnlocked()
+        for (let [id, achievement] of Object.entries(getAchievements())) {
+            tracker.add(achievement, 1, id)
+            if (unlocked.includes(id)) {
+                let progresses = tracker.achievementProgresses
+                progresses[progresses.length - 1].progress = 1
+            }
+        }
+        return tracker
+    }
+
     isComplete(): boolean {
         for (let achievement of this.achievementProgresses) {
             if (achievement.progress < achievement.target) {
@@ -383,24 +844,32 @@ export class AchievementTracker {
         return true
     }
 
-    add(achievement: Achievement, target: number) {
+    // The id is optional: with it, the achievement is remembered.
+    add(achievement: Achievement, target: number, id: string = "") {
         if (achievement === undefined) {
             throw new Error("Tried to add an undefined achievement.")
         }
         this.achievementProgresses.push(
-            new AchievementProgress(achievement, target, 0),
+            new AchievementProgress(achievement, target, 0, true, id),
         )
     }
 
-    update(before: Repository, after: Repository) {
+    update(before: Repository, after: Repository, others: OtherRepos = []) {
         for (let progress of this.achievementProgresses) {
             let progressBefore = progress.progress
-            progress.progress += progress.achievement.check(before, after)
+            progress.progress += progress.achievement.check(
+                before,
+                after,
+                others,
+            )
             progress.progress = Math.min(progress.progress, progress.target)
             if (
                 progress.progress >= progress.target &&
                 progressBefore < progress.target
             ) {
+                if (progress.id !== "") {
+                    saveUnlocked(progress.id)
+                }
                 this.achievementCompletedCallback(progress.achievement)
             }
         }

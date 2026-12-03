@@ -16,7 +16,7 @@
                 class:fullfilled={progress.progress >= progress.target}
                 class:peak={!progress.visible}
             >
-                {progress.achievement.description}
+                {$t(progress.achievement.description)}
             </li>
         {/each}
     </ul>
