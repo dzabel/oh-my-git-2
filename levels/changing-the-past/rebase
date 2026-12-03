@@ -7,7 +7,7 @@ achievements = REBASE
 
 Okay - turns out that saving time in the morning by utilizing parallel universes is against the regulations of the International Time Travel Association. You'll have to do your tasks in sequence after all.
 
-See the "rebase" card? When you drag it to a commit, it will copy the events in your current timeline after the specified one! This way, make a clean, linear timeline where you visit all three shops.
+See the "rebase" card? When you click it and then a commit, it will copy the events in your current timeline after the specified one! This way, make a clean, linear timeline where you visit all three shops.
 
 Again, we want to make that our base reality - the "main" branch should point to that timeline!
 
@@ -96,7 +96,7 @@ It's really hard to actually *destroy* stuff with your time machine.
 
 Okay – es stellt sich heraus, dass es gegen die Vorschriften der Internationalen Zeitreise-Vereinigung verstößt, morgens Zeit zu sparen, indem man Paralleluniversen nutzt. Du musst deine Aufgaben doch nacheinander erledigen.
 
-Siehst du die Karte „rebase“? Wenn du sie auf einen Commit ziehst, kopiert sie die Ereignisse deiner aktuellen Zeitlinie hinter den angegebenen Commit! Bau so eine saubere, lineare Zeitlinie, in der du alle drei Läden besuchst.
+Siehst du die Karte „rebase“? Wenn du auf sie und dann auf einen Commit klickst, kopiert sie die Ereignisse deiner aktuellen Zeitlinie hinter den angegebenen Commit! Bau so eine saubere, lineare Zeitlinie, in der du alle drei Läden besuchst.
 
 Auch diesmal soll das unsere Basis-Realität werden – der Branch „main“ soll auf diese Zeitlinie zeigen!
 

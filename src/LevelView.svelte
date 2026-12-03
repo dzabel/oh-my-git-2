@@ -365,12 +365,21 @@
     }
     #hand {
         grid-area: hand;
+        padding-top: 2.5em;
         display: flex;
         gap: 1em;
         justify-content: center;
         overflow-x: auto;
         background: #b59e77;
         padding: 0.5em;
+    }
+    /* Cards are played by clicking. Only grow them a little on hover, so
+       they still fit into the hand. */
+    #hand :global(.card.playable) {
+        cursor: pointer;
+    }
+    #hand :global(.card.playable:hover) {
+        transform: scale(1.08);
     }
     #state {
         position: absolute;

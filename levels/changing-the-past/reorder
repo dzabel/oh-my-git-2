@@ -7,7 +7,7 @@ achievements = INTERACTIVE_REBASE
 
 Oops, looks like there's something messed up here. Can you put the events back into their correct order?
 
-There are two ways to do this: You can drag the "interactive rebase" card to the commit before the one you want to change, then reorder the lines in the file that opens, and save it.
+There are two ways to do this: You can click the "interactive rebase" card and then the commit before the one you want to change, then reorder the lines in the file that opens, and save it.
 
 Or you can reset the main tag to the very first commit, and then cherry-pick single commits in the order you want. You have cards for both approaches!
 
@@ -84,7 +84,7 @@ Feel free to reset the level and try the other strategy! Which one do you like b
 
 Hoppla, hier scheint etwas durcheinandergeraten zu sein. Kannst du die Ereignisse wieder in die richtige Reihenfolge bringen?
 
-Dafür gibt es zwei Wege: Du kannst die Karte „interactive rebase“ auf den Commit vor dem ziehen, den du ändern willst, dann die Zeilen in der sich öffnenden Datei umsortieren und speichern.
+Dafür gibt es zwei Wege: Du kannst auf die Karte „interactive rebase“ klicken und dann auf den Commit vor dem, den du ändern willst, dann die Zeilen in der sich öffnenden Datei umsortieren und speichern.
 
 Oder du setzt den Branch main auf den allerersten Commit zurück und holst dann mit cherry-pick einzelne Commits in der gewünschten Reihenfolge. Du hast Karten für beide Wege!
 

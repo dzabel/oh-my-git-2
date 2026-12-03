@@ -11,7 +11,7 @@ You added way too many tags? No problem! Delete them with
 
 Remove all tags in this repo!
 ---
-Tip: Drag the "git tag -d" card onto a tag.
+Tip: Click the "git tag -d" card, then click a tag.
 ---
 Tip: `git tag` without arguments lists all tags.
 
@@ -23,7 +23,7 @@ Du hast viel zu viele Tags angelegt? Kein Problem! Lösch sie mit
 
 Entferne alle Tags in diesem Repository!
 ---
-Tipp: Zieh die Karte „git tag -d“ auf einen Tag.
+Tipp: Klick auf die Karte „git tag -d“ und dann auf einen Tag.
 ---
 Tipp: `git tag` ohne Argumente listet alle Tags auf.
 

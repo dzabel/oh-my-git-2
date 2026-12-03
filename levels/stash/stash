@@ -13,7 +13,7 @@ Your changes aren't ready for a commit yet. Instead, you can put them aside temp
 
 This saves your uncommitted changes on the "stash stack", and gives you a clean working directory.
 ---
-Tip: Play the "git stash push" card. You don't need to drag it onto anything.
+Tip: Play the "git stash push" card. You don't need to choose anything for it.
 ---
 Tip: `git stash list` shows you what's on the stash stack.
 
@@ -27,7 +27,7 @@ Deine Änderungen sind noch nicht reif für einen Commit. Stattdessen kannst du 
 
 Das speichert deine nicht committeten Änderungen auf dem „Stash-Stapel“ und du hast wieder ein sauberes Arbeitsverzeichnis.
 ---
-Tipp: Spiel die Karte „git stash push“. Du musst sie auf nichts Bestimmtes ziehen.
+Tipp: Spiel die Karte „git stash push“. Du musst dafür nichts auswählen.
 ---
 Tipp: `git stash list` zeigt dir, was auf dem Stash-Stapel liegt.
 
