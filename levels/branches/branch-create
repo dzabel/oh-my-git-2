@@ -1,0 +1,77 @@
+title = Creating branches
+title:de = Branches erstellen
+cards = switch-detach commit-auto branch branch-delete
+achievements = CREATE_BRANCH
+
+[description]
+
+You were invited to two parties! At one of them, your favorite band is playing - and the other one is your best friend's birthday party. Where should you go? No worries - as a time travel agent in training, you can go to both parties!
+
+To make it easier to tell which timeline is which, you can create time portals! (We call these "branches".)
+
+[description:de]
+
+Du bist auf zwei Partys eingeladen! Auf der einen spielt deine Lieblingsband – die andere ist die Geburtstagsparty deiner besten Freundin. Wo solltest du hingehen? Keine Sorge – als angehende Zeitreise-Agentin bzw. angehender Zeitreise-Agent kannst du auf beide Partys gehen!
+
+Damit du leichter erkennst, welche Zeitlinie welche ist, kannst du Zeitportale erschaffen! (Wir nennen sie „Branches“, also Zweige.)
+
+[cli]
+
+Branches also make it really easy to travel between different places using the command line! As soon as you have a branch called "birthday", you can type `git switch birthday` to travel to it!
+
+To create a branch at your current location, type `git branch birthday`.
+
+[cli:de]
+
+Mit Branches kannst du auch auf der Kommandozeile ganz leicht zwischen verschiedenen Orten hin- und herreisen! Sobald es einen Branch namens „birthday“ gibt, kannst du mit `git switch birthday` dorthin reisen!
+
+Um an deiner aktuellen Position einen Branch zu erstellen, tippe `git branch birthday`.
+
+[setup]
+
+echo "You wrap the birthday present, and grab your concert ticket." > you
+git add .
+git commit -m "Evening preparations"
+echo "You go to the birthday party!" >> you
+git add .
+git commit -m "Go to the birthday"
+
+git checkout HEAD~1
+echo "You go to the concert!" > you
+git add .
+git commit -m "Go to the concert"
+
+git checkout HEAD~1
+
+git branch -D main
+
+[win]
+
+# Create a branch called 'birthday' that points to the birthday timeline.
+#de: Erstelle einen Branch namens 'birthday', der auf die Geburtstags-Zeitlinie zeigt.
+git show birthday | grep 'to the birthday'
+
+# Create a branch called 'concert' that points to the concert timeline.
+#de: Erstelle einen Branch namens 'concert', der auf die Konzert-Zeitlinie zeigt.
+git show concert | grep 'to the concert'
+
+[congrats]
+
+Now you can travel between those branches easily (using `git switch`) - try it!
+
+Your friend is happy that you made it to the birthday party and you also got your concert ticket signed. Yay!
+
+[congrats:de]
+
+Jetzt kannst du ganz einfach zwischen diesen Branches hin- und herreisen (mit `git switch`) – probier es aus!
+
+Deine Freundin freut sich, dass du auf ihrer Geburtstagsparty warst, und dein Konzertticket hast du auch signiert bekommen. Juhu!
+
+[solution]
+
+for c in $(git cat-file --batch-all-objects --batch-check='%(objectname) %(objecttype)' | awk '$2=="commit" {print $1}'); do
+    case "$(git log -1 --format=%s "$c")" in
+        "Go to the birthday") git branch birthday "$c" ;;
+        "Go to the concert") git branch concert "$c" ;;
+    esac
+done

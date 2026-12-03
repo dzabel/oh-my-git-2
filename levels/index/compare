@@ -1,0 +1,77 @@
+title = Step by step
+title:de = Schritt für Schritt
+cards = switch commit-auto
+
+[description]
+
+Welcome to today's lesson! We're going to learn how to make commits with more precision!
+
+Have a look at these two timelines. They have exactly the same outcome. But one of them makes it much easier to figure out what happened.
+
+[cli]
+
+Use `git switch` to go to the branch you want to continue.
+
+[congrats]
+
+Right! Having each change in its own commit makes it easier to understand what's going on! Let's learn how to do that!
+
+
+[setup]
+
+echo "A small, but heavy glass ball." > ball
+echo "A thin book, that's standing upright." > book
+echo "A candle, burning with a blue flame." > candle
+echo "A smoke detector. It's absolutely silent." > smoke_detector
+
+git add .
+git commit -m "The beginning"
+
+git branch -M all-at-once
+
+echo "The ball is now touching the book." > ball
+echo "The book has fallen over." > book
+echo "The candle has been blown out." > candle
+
+git commit -am "The end"
+
+git checkout HEAD^
+
+git checkout -b step-by-step
+
+echo "The ball is now touching the book." > ball
+git commit -am "The ball rolls towards the book"
+
+echo "The book has fallen over." > book
+git commit -am "The book falls over"
+
+echo "The candle has been blown out." > candle
+git commit -am "The book blows out the candle"
+
+git checkout HEAD~3
+
+[win]
+
+# Pick the timeline that's clearer, and make the alarm go off!
+#de: Wähle die übersichtlichere Zeitlinie und lass den Alarm losgehen!
+git show step-by-step:smoke_detector | tail -n 1 | grep -v "absolutely silent"
+
+[description:de]
+
+Willkommen zur heutigen Stunde! Wir lernen, wie man Commits präziser macht!
+
+Schau dir diese beiden Zeitlinien an. Sie haben genau dasselbe Ergebnis. Aber bei einer der beiden ist viel leichter nachzuvollziehen, was passiert ist.
+
+[cli:de]
+
+Wechsle mit `git switch` auf den Branch, den du weiterführen willst.
+
+[congrats:de]
+
+Genau! Wenn jede Änderung in einem eigenen Commit steckt, versteht man viel leichter, was passiert ist. Lass uns lernen, wie das geht!
+
+[solution]
+
+git switch step-by-step
+echo "It's beeping loudly!" > smoke_detector
+git commit -am "The smoke detector goes off"

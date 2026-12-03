@@ -1,0 +1,67 @@
+title = Creating tags
+title:de = Tags erstellen
+cards = tag switch-detach
+achievements = CREATE_TAGS
+
+[description]
+
+Some of your commits may be special commits. Maybe you reached a milestone or a new version number.
+
+You can mark these commits with a permanent label called "tag". Unlike branches, tags never move.
+
+Write
+
+    git tag <tag-name>
+
+to tag the commit you're on.
+---
+Tip: Play the "git tag" card and type in a name, for example "v1.0".
+---
+Tip: For real releases, "annotated" tags are recommended, which also store a message and who created them: `git tag -a v1.0 -m "First release"`.
+
+[description:de]
+
+Manche deiner Commits sind vielleicht besondere Commits. Vielleicht hast du einen Meilenstein erreicht oder eine neue Versionsnummer.
+
+Du kannst solche Commits mit einem dauerhaften Etikett markieren, einem sogenannten „Tag“. Anders als Branches bewegen sich Tags nie.
+
+Schreib
+
+    git tag <tag-name>
+
+um den Commit, auf dem du bist, zu taggen.
+---
+Tipp: Spiel die Karte „git tag“ und gib einen Namen ein, zum Beispiel „v1.0“.
+---
+Tipp: Für echte Releases werden „annotierte“ Tags empfohlen, die zusätzlich eine Nachricht und den Ersteller speichern: `git tag -a v1.0 -m "Erstes Release"`.
+
+[setup]
+
+echo "event 1" > feature-list
+git add .
+git commit -m "Adding feature 1"
+echo "event 2" >> feature-list
+git add .
+git commit -m "Adding feature 2"
+echo "event 3" >> feature-list
+git add .
+git commit -m "Adding feature 3"
+git checkout --detach main
+
+[win]
+
+# Create a new tag.
+#de: Erstelle einen neuen Tag.
+test "$(git tag -l | wc -l)" -ge 1
+
+[congrats]
+
+Nice! You tagged your first commit :)
+
+[congrats:de]
+
+Schön! Du hast deinen ersten Commit getaggt :)
+
+[solution]
+
+git tag v1.0

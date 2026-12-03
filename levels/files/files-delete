@@ -1,0 +1,61 @@
+title = Unexpected Roommates
+title:de = Unerwartete Mitbewohner
+cards = file-delete
+achievements = DELETE_FILE
+
+[description]
+
+The first day at Time Travel School comes to an end and you receive the key to your room.
+Full of excitement you open the door just to find... spider webs! Spider webs everywhere!
+
+Remove all the spider webs you can find with the remove card!
+
+[cli]
+
+On the command line, you can easily delete all files ending in -web using this command:
+
+    rm *web
+
+[setup]
+
+echo A tiny spider web is next to your window. > tiny_web
+echo A big spider web sticks above your bed. > big_web
+echo A cozy bed. > bed
+echo An extra thick spider web is right beside your door. > thick_web
+
+[win]
+
+# Remove all spider webs.
+#de: Entferne alle Spinnweben.
+! ls | grep thick_web &&
+! ls | grep big_web &&
+! ls | grep tiny_web
+
+# But make sure you keep your bed!
+#de: Aber behalte dein Bett!
+ls | grep bed
+
+[congrats]
+
+Your room looks now very tidy and cozy! Time to unpack your stuff!
+
+[description:de]
+
+Der erste Tag an der Zeitreise-Schule geht zu Ende und du bekommst den Schlüssel zu deinem Zimmer.
+Voller Vorfreude öffnest du die Tür und findest … Spinnweben! Überall Spinnweben!
+
+Entferne mit der Löschen-Karte alle Spinnweben, die du finden kannst!
+
+[cli:de]
+
+Auf der Kommandozeile kannst du alle Dateien, die auf -web enden, ganz einfach mit diesem Befehl löschen:
+
+    rm *web
+
+[congrats:de]
+
+Dein Zimmer sieht jetzt sehr ordentlich und gemütlich aus! Zeit, deine Sachen auszupacken!
+
+[solution]
+
+rm *web

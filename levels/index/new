@@ -1,0 +1,56 @@
+title = Add new files to the index
+title:de = Neue Dateien zum Index hinzufügen
+cards = add commit
+achievements = ADD_TO_INDEX
+
+[description]
+
+So far, when we made a commit, we've always recorded the current status of all objects, right?
+
+But Git allows you to pick which changes you want to put in a commit!
+
+To learn how that works, we need to learn about the "index"! In the index, we can prepare what will be in the next commit. In this game, the index is represented by a blue aura around icons in the file browser!
+
+Initially, the index is empty. To make a commit that contains a new file, we need to add it with `git add`!
+
+[cli]
+
+You can use tab completion in the terminal! Start typing a filename, then press the tab key to complete its name. This will often save you some time!
+
+[setup]
+
+echo "The candle is burning with a blue flame." > candle
+
+[win]
+
+# Add the candle.
+#de: Füge die Kerze hinzu.
+{ test "$(git diff --cached --name-only)" = "candle" || test -f .git/omg-candle-added; } && touch .git/omg-candle-added
+
+# Make a commit.
+#de: Mach einen Commit.
+test "$(git ls-tree --name-only HEAD)" = "candle"
+
+[description:de]
+
+Bisher haben wir bei jedem Commit immer den aktuellen Zustand aller Gegenstände festgehalten, richtig?
+
+Aber Git erlaubt dir auszuwählen, welche Änderungen in einen Commit kommen!
+
+Um zu verstehen, wie das funktioniert, müssen wir den „Index“ kennenlernen! Im Index bereiten wir vor, was in den nächsten Commit kommt. (Deshalb heißt er auch „Staging Area“, also Bereitstellungsbereich.) In diesem Spiel wird der Index im Dateibrowser als blaue Aura um die Symbole dargestellt!
+
+Am Anfang ist der Index leer. Um einen Commit zu machen, der eine neue Datei enthält, müssen wir sie mit `git add` hinzufügen!
+
+[cli:de]
+
+Im Terminal gibt es eine Tab-Vervollständigung! Fang an, einen Dateinamen zu tippen, und drück dann die Tab-Taste, um ihn zu vervollständigen. Das spart oft Zeit!
+
+[congrats:de]
+
+Super! Du hast deine erste Datei über den Index committet.
+
+[solution]
+
+git add candle
+omg_tick
+git commit -m "Add a candle"

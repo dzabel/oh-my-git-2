@@ -1,0 +1,79 @@
+title = Working together
+title:de = Zusammenarbeiten
+cards = pull commit-auto push
+achievements = FETCH_OR_PULL PUSH
+
+[description]
+
+Let's add your name to our list of students!
+
+I already have a second commit of it in my time machine - let's work together!
+
+[cli]
+
+To go back to old commands, you can press arrow up and down. That way, you don't have to type in long commands twice.
+
+[congrats]
+
+Welcome to time travel school! :) I'll see you for your first class tomorrow!
+
+[setup]
+
+echo "~ List of current students ~" > students
+git add .
+git commit -m "Initial version"
+git push -u teacher main
+
+git update-ref -d refs/remotes/teacher/main
+
+[setup teacher]
+
+git reset --hard main
+
+echo " 
+- Sam
+- Alex" >> students
+
+git add .
+git commit -m "Added two students"
+
+[win]
+
+# Get the second commit from your teacher using `git pull`.
+#de: Hol dir mit `git pull` den zweiten Commit von deiner Lehrerin.
+test "$(git log --oneline teacher/main | wc -l)" -ge 2
+
+# Add your name to the list of students
+#de: Trag deinen Namen in die Liste ein
+test "$(cat students |wc -l)" -ge 5
+
+# Commit your result.
+#de: Committe dein Ergebnis.
+test "$(git show main:students |wc -l)" -ge 5
+
+[win teacher]
+
+# And use `git push` to send it to your teacher!
+#de: Und schick es mit `git push` an deine Lehrerin!
+test "$(git show main:students |wc -l)" -ge 5
+
+[description:de]
+
+Lass uns deinen Namen in unsere Liste der Schülerinnen und Schüler eintragen!
+
+Ich habe schon einen zweiten Commit davon in meiner Zeitmaschine – lass uns zusammenarbeiten!
+
+[cli:de]
+
+Mit den Pfeiltasten hoch und runter kommst du an frühere Befehle. So musst du lange Befehle nicht zweimal tippen.
+
+[congrats:de]
+
+Willkommen an der Zeitreise-Schule! :) Wir sehen uns morgen zur ersten Stunde!
+
+[solution]
+
+git pull
+echo "- Alex" >> students
+git add . && git commit -m "Add Alex to the students"
+git push

@@ -1,0 +1,50 @@
+title = The command line
+title:de = Die Kommandozeile
+cards = 
+achievements = INIT_REPO
+
+[description]
+
+These playing cards are designed to be easy to use and to remember! We'd suggest sticking to them if you don't have a lot of experience with Git!
+
+[cli]
+
+But there's another way to interact with Git:
+
+Try typing `git init` into the black terminal below, and pressing the enter key!
+
+[setup]
+
+rm -rf .git
+
+[win]
+
+# Initialize the time machine!
+#de: Initialisiere die Zeitmaschine!
+test -d .git
+
+[congrats]
+
+Cool! Instead of using the playing cards, you can also do everything via the command line!
+
+The command line is pretty powerful! Often, you can use it to solve tasks faster compared to using a graphical interface.
+
+[description:de]
+
+Diese Spielkarten sind so gestaltet, dass sie leicht zu benutzen und zu merken sind! Wenn du noch nicht viel Erfahrung mit Git hast, bleib ruhig erst einmal bei ihnen!
+
+[cli:de]
+
+Es gibt aber noch einen anderen Weg, mit Git zu arbeiten:
+
+Tippe `git init` in das schwarze Terminal unten und drück die Enter-Taste!
+
+[congrats:de]
+
+Cool! Statt der Spielkarten kannst du alles auch über die Kommandozeile erledigen!
+
+Die Kommandozeile ist ziemlich mächtig! Oft erledigst du Aufgaben damit schneller als mit einer grafischen Oberfläche.
+
+[solution]
+
+git init

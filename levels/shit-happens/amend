@@ -1,0 +1,72 @@
+title = Fix the last commit
+title:de = Den letzten Commit korrigieren
+cards = add commit-amend
+achievements = AMEND
+
+[description]
+
+You just made a commit, and immediately noticed two problems: there's a typo in the commit message - and you forgot to add the file "dessert"!
+
+No need for a second commit. As long as you haven't pushed your commit yet, you can simply replace it with a corrected version:
+
+    git add dessert
+    git commit --amend
+
+This makes a new commit with the current index, and lets you edit the message. Change the message to "Add the dinner menu".
+
+[description:de]
+
+Du hast gerade einen Commit gemacht und sofort zwei Probleme bemerkt: In der Commit-Nachricht ist ein Tippfehler – und du hast vergessen, die Datei „dessert“ hinzuzufügen!
+
+Du brauchst keinen zweiten Commit. Solange du den Commit noch nicht gepusht hast, kannst du ihn einfach durch eine korrigierte Version ersetzen:
+
+    git add dessert
+    git commit --amend
+
+Das erzeugt einen neuen Commit mit dem aktuellen Index und lässt dich die Nachricht bearbeiten. Ändere die Nachricht in „Add the dinner menu“.
+
+[cli]
+
+You can also set the new message directly: `git commit --amend -m "Add the dinner menu"`.
+
+[cli:de]
+
+Du kannst die neue Nachricht auch direkt angeben: `git commit --amend -m "Add the dinner menu"`.
+
+[setup]
+
+echo "Tomato soup" > starter
+git add .
+git commit -m "Plan dinner"
+
+echo "Pasta with vegetables" > main_course
+echo "Chocolate cake" > dessert
+git add main_course
+git commit -m "Add the diner mneu"
+
+[win]
+
+# The last commit contains the dessert.
+#de: Der letzte Commit enthält den Nachtisch.
+git cat-file -e HEAD:dessert && git cat-file -e HEAD:main_course
+
+# The message of the last commit is "Add the dinner menu".
+#de: Die Nachricht des letzten Commits lautet „Add the dinner menu“.
+test "$(git log -1 --format=%s)" = "Add the dinner menu"
+
+# There is no extra commit.
+#de: Es gibt keinen zusätzlichen Commit.
+test "$(git rev-list --count HEAD)" -eq 2
+
+[congrats]
+
+Delicious! Notice that `--amend` doesn't change the old commit - it creates a new one and moves your branch there. That's why you should only amend commits you haven't pushed yet.
+
+[congrats:de]
+
+Lecker! Beachte, dass `--amend` den alten Commit nicht verändert – es erzeugt einen neuen und verschiebt deinen Branch dorthin. Deshalb solltest du nur Commits korrigieren, die du noch nicht gepusht hast.
+
+[solution]
+
+git add dessert
+git commit --amend -m "Add the dinner menu"

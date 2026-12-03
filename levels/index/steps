@@ -1,0 +1,85 @@
+title = Adding changes step by step
+title:de = Änderungen Schritt für Schritt hinzufügen
+cards = add reset-file commit
+
+[description]
+
+The index is really useful, because it allows us to be precise about which changes we want to include in each commit!
+
+[congrats]
+
+Great! Each commit now tells one step of the story. That's exactly what makes commits easy to understand.
+
+[setup]
+
+echo "A hammer, balancing on its handle." > hammer
+echo "A bottle, containing a clear liquid." > bottle
+echo "A white sugar cube." > sugar_cube
+
+git add .
+git commit -m "The beginning"
+
+[win]
+
+# Make changes to all three objects, to form a logical sequence of events!
+#de: Verändere alle drei Gegenstände so, dass eine logische Abfolge von Ereignissen entsteht!
+{ test "$(git diff --name-only | wc -l)" -eq 3 || test -f .git/omg-all-changed; } && touch .git/omg-all-changed
+
+# Only add one of these changes!
+#de: Füge nur eine dieser Änderungen hinzu!
+{ test "$(git diff --cached --name-only | wc -l)" -eq 1 || test -f .git/omg-one-added; } && touch .git/omg-one-added
+
+# And make a commit.
+#de: Und mach einen Commit.
+COUNT=0
+for commit in $(git cat-file --batch-check='%(objectname) %(objecttype)' --batch-all-objects | grep 'commit$' | cut -f1 -d' '); do
+    if test "$(git diff --name-only $commit $commit^ | wc -l)" -eq 1; then
+        COUNT=$((COUNT+1))
+    fi
+done
+
+test "$COUNT" -ge 1
+
+# Make a second commit that only records a single change.
+#de: Mach einen zweiten Commit, der nur eine einzige Änderung festhält.
+COUNT=0
+for commit in $(git cat-file --batch-check='%(objectname) %(objecttype)' --batch-all-objects | grep 'commit$' | cut -f1 -d' '); do
+    if test "$(git diff --name-only $commit $commit^ | wc -l)" -eq 1; then
+        COUNT=$((COUNT+1))
+    fi
+done
+
+test "$COUNT" -ge 2
+
+# And a third one.
+#de: Und einen dritten.
+COUNT=0
+for commit in $(git cat-file --batch-check='%(objectname) %(objecttype)' --batch-all-objects | grep 'commit$' | cut -f1 -d' '); do
+    if test "$(git diff --name-only $commit $commit^ | wc -l)" -eq 1; then
+        COUNT=$((COUNT+1))
+    fi
+done
+
+test "$COUNT" -ge 3
+
+[description:de]
+
+Der Index ist wirklich nützlich, weil wir damit genau festlegen können, welche Änderungen in welchen Commit kommen!
+
+[congrats:de]
+
+Toll! Jeder Commit erzählt jetzt einen Schritt der Geschichte. Genau so werden Commits leicht verständlich.
+
+[solution]
+
+echo "The hammer falls over." > hammer
+echo "The bottle breaks, the liquid flows out." > bottle
+echo "The sugar cube dissolves." > sugar_cube
+omg_tick
+git add hammer
+omg_tick
+git commit -m "The hammer falls over"
+git add bottle
+git commit -m "The bottle breaks"
+git add sugar_cube
+git commit -m "The sugar cube dissolves"

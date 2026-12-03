@@ -1,0 +1,64 @@
+title = Your first commit
+title:de = Dein erster Commit
+cards = commit-auto
+achievements = ADD_TO_INDEX CREATE_COMMIT
+
+[description]
+
+You can use your time machine to make snapshots of objects around you! Here, let's practice this!
+
+(Your teacher pours some water into a glass.)
+
+[cli]
+
+Again, instead of using the card, you can also type the commands which are printed on it into the black terminal below!
+
+This is totally optional! But this will be a super useful skill in the real world - and it will give you a sparkling golden badge! :)
+
+[setup]
+
+echo "The glass is full of water." > glass
+
+[win]
+
+# Make a snapshot of the glass (a "commit")
+#de: Mach einen Schnappschuss vom Glas (einen „Commit“)
+git rev-parse HEAD
+
+# Change the contents of the glass!
+#de: Verändere den Inhalt des Glases!
+! test "$(cat glass)" = "The glass is full of water."
+
+# And make a second commit!
+#de: Und mach einen zweiten Commit!
+git rev-parse HEAD^ && ! test "$(git show main:glass)" = "The glass is full of water."
+
+[congrats]
+
+Nice! You can try making some additional commits. When you feel comfortable, click on "Next Level".
+
+Tip: A good commit message is short and says what the commit does - for example "Drink the water".
+
+[description:de]
+
+Mit deiner Zeitmaschine kannst du Schnappschüsse von Gegenständen um dich herum machen! Lass uns das üben!
+
+(Deine Lehrerin gießt etwas Wasser in ein Glas.)
+
+[cli:de]
+
+Auch hier kannst du statt der Karte die aufgedruckten Befehle in das schwarze Terminal unten tippen!
+
+Das ist völlig freiwillig! Aber es ist eine superpraktische Fähigkeit für die echte Welt – und du bekommst dafür ein glänzendes goldenes Abzeichen! :)
+
+[congrats:de]
+
+Super! Probier gern noch ein paar weitere Commits aus. Wenn du dich sicher fühlst, klick auf „Nächstes Level“.
+
+Tipp: Eine gute Commit-Nachricht ist kurz und sagt, was der Commit tut – zum Beispiel „Glas austrinken“.
+
+[solution]
+
+git add . && git commit -m "Fill the glass" -q
+echo "The glass is empty." > glass
+git add . && git commit -m "Drink the water" -q

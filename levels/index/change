@@ -1,0 +1,55 @@
+title = Update files in the index
+title:de = Dateien im Index aktualisieren
+cards = add commit
+
+[description]
+
+When we change files, the index won't change on its own. We have to use `git add` to update the index to the changed version of the file.
+
+Let's try that!
+
+The icons in the file browser show you when the actual file (white) and the version in the index (blue) are different, and when they are the same!
+
+[description:de]
+
+Wenn wir Dateien ändern, ändert sich der Index nicht von selbst. Wir müssen `git add` benutzen, um die geänderte Version der Datei in den Index zu übernehmen.
+
+Lass uns das ausprobieren!
+
+Die Symbole im Dateibrowser zeigen dir, wann sich die tatsächliche Datei (weiß) und die Version im Index (blau) unterscheiden und wann sie gleich sind!
+
+[setup]
+
+echo "The candle is burning with a blue flame." > candle
+git add .
+git commit -m "The beginning"
+
+[win]
+
+# Make a change to the candle.
+#de: Verändere die Kerze.
+{ test "$(git diff --name-only)" = "candle" || test -f .git/omg-candle-changed; } && touch .git/omg-candle-changed
+
+# Add the candle.
+#de: Füge die Kerze hinzu.
+{ test "$(git diff --cached --name-only)" = "candle" || test -f .git/omg-candle-added; } && touch .git/omg-candle-added
+
+# Make a commit.
+#de: Mach einen Commit.
+test "$(git diff --name-only HEAD HEAD^)" = "candle"
+
+[congrats]
+
+Good! The index is sometimes also called the "staging area" - it contains exactly what ends up in the next commit when you use `git commit`!
+
+[congrats:de]
+
+Gut! Der Index wird manchmal auch „Staging Area“ genannt – er enthält genau das, was beim nächsten `git commit` im Commit landet!
+
+[solution]
+
+echo "The candle is burning with a green flame." > candle
+omg_tick
+git add candle
+omg_tick
+git commit -m "Change the flame color"

@@ -1,0 +1,55 @@
+title = Interior design
+title:de = Inneneinrichtung
+cards = file-new file-delete
+achievements = CREATE_FILE
+
+[description]
+
+Now that your room looks tidy, you can start to unpack your stuff. You brought two new pieces of furniture with you and with a bright smile,
+you see that their colors match the color of your bed!
+
+Build up your two pieces of furniture by playing the touch card.
+Then name your furniture - you can choose whatever you like.
+
+Make sure the colors match! You can find the bed's color in its description.
+Don't forget to add a color and description to your new furnitures, too!
+
+[setup]
+
+echo A yellow cozy bed. > bed
+
+[win]
+
+# Add two more pieces of furniture
+#de: Stelle zwei weitere Möbelstücke auf
+NUM_FILES="$(ls | wc -l)"
+test "$NUM_FILES" -ge 3
+
+# Make sure the colors match your bed's color.
+#de: Achte darauf, dass die Farben zur Farbe deines Betts passen.
+NUM_FILES="$(ls | wc -l)"
+YELLOW_FILES="$(grep -liE "yellow|gelb" * | wc -l)"
+test "$NUM_FILES" -ge 2 && test "$YELLOW_FILES" = "$NUM_FILES"
+
+[congrats]
+
+Don't you immediately feel more at home?
+
+[description:de]
+
+Jetzt, wo dein Zimmer ordentlich ist, kannst du anfangen auszupacken. Du hast zwei neue Möbelstücke mitgebracht und siehst mit einem Strahlen, dass ihre Farbe zu deinem Bett passt!
+
+Bau deine zwei Möbelstücke auf, indem du die touch-Karte spielst.
+Dann gib deinen Möbeln einen Namen – du kannst wählen, was du willst.
+
+Achte darauf, dass die Farben zusammenpassen! Die Farbe des Betts findest du in seiner Beschreibung.
+Vergiss nicht, deinen neuen Möbeln auch eine Farbe und eine Beschreibung zu geben!
+
+[congrats:de]
+
+Fühlst du dich nicht sofort viel mehr zu Hause?
+
+[solution]
+
+echo "A yellow wardrobe." > wardrobe
+echo "A yellow desk." > desk

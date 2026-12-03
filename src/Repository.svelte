@@ -9,6 +9,7 @@
     import {TextFile} from "./files.ts"
 
     export let repo: Repository
+    export let deletable = true
 
     let graph: Graph
 
@@ -82,11 +83,13 @@
         </div>
     {/if}
     <div id="cards">
-        <Cards {index} {workingDirectory} on:edited />
+        <Cards {index} {workingDirectory} on:edited on:clickFile />
     </div>
-    <div id="delete">
-        <button on:click={() => dispatch("deleteRepo", repo)}>❌</button>
-    </div>
+    {#if deletable}
+        <div id="delete">
+            <button on:click={() => dispatch("deleteRepo", repo)}>❌</button>
+        </div>
+    {/if}
 </div>
 
 <style>

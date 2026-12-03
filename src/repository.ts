@@ -1,7 +1,24 @@
-import {Terminal} from "linux-browser-shell"
+import type {Terminal} from "linux-browser-shell"
 import {cloneDeep} from "lodash"
 
 export type ObjectID = string
+
+// The terminal of the VM gives us the output byte by byte, so characters
+// like "ü" arrive as two characters. This turns them back into one. Text that
+// is already decoded is returned unchanged.
+export function decodeUTF8(text: string): string {
+    for (let i = 0; i < text.length; i++) {
+        if (text.charCodeAt(i) > 0xff) {
+            return text
+        }
+    }
+    let bytes = Uint8Array.from(text, (c) => c.charCodeAt(0))
+    try {
+        return new TextDecoder("utf-8", {fatal: true}).decode(bytes)
+    } catch (_) {
+        return text
+    }
+}
 
 export enum GitNodeType {
     Blob = "blob",
@@ -168,6 +185,11 @@ export class Repository {
     files: {[key: string]: UnAddedFile} = {}
     workingDirectory: WorkingDirectory = new WorkingDirectory()
     reflogs: {[key: string]: Reflog} = {}
+    // Git commands the player used in this repository (see PROFILE in
+    // levels/engine.ts).
+    commands: string[] = []
+    // Is a rebase going on right now?
+    rebasing = false
 
     private allNodes: string[] = []
     private timings: {[key: string]: number} = {}
@@ -186,7 +208,11 @@ export class Repository {
     }
 
     clone(): Repository {
-        let repo = new Repository(this.path, this.terminal)
+        let repo = new Repository(this.path, this.terminal, this.bare)
+        repo.empty = this.empty
+        repo.reflogs = cloneDeep(this.reflogs)
+        repo.commands = [...this.commands]
+        repo.rebasing = this.rebasing
         repo.objects = cloneDeep(this.objects)
         repo.refs = cloneDeep(this.refs)
         repo.index = cloneDeep(this.index)
@@ -274,7 +300,7 @@ export class Repository {
             if (!this.bare) {
                 await this.time("index", async () => await this.updateIndex())
             }
-            //await this.time("reflog", async () => await this.updateReflogs())
+            await this.time("reflog", async () => await this.updateReflogs())
         }
 
         for (let t in this.timings) {
@@ -406,12 +432,34 @@ export class Repository {
         }
     }
 
+    // Reads the last entries of the HEAD reflog (newest first), and the log
+    // of Git commands the player used.
     async updateReflogs(): Promise<void> {
-        throw new Error("Not implemented")
+        let output = await this.terminal.run(
+            "git reflog show -n 20 --format='%H %gs' HEAD 2>/dev/null || true",
+        )
+        let entries = []
+        for (let line of output.split("\n")) {
+            if (line !== "") {
+                let [newOid, ...comment] = line.split(" ")
+                entries.push({newOid, oldOid: "", comment: comment.join(" ")})
+            }
+        }
+        this.reflogs["HEAD"] = new Reflog("HEAD", entries)
+
+        output = await this.terminal.run(
+            'cat "$(git rev-parse --git-dir)/omg-commands" 2>/dev/null || true',
+        )
+        this.commands = output.split("\n").filter((line) => line !== "")
+
+        this.rebasing =
+            (await this.terminal.run(
+                'test -d "$(git rev-parse --git-path rebase-merge)" && echo yes || echo no',
+            )) == "yes"
     }
 
     async buildUnAddedFile(name: string): Promise<UnAddedFile> {
-        let content = await this.terminal.run(`cat "${name}"`)
+        let content = decodeUTF8(await this.terminal.run(`cat "${name}"`))
         let file = new UnAddedFile(name, content)
         file.label = name
         file.tooltip = content
@@ -503,6 +551,6 @@ export class Repository {
 
     async getGitObjectContent(oid: string): Promise<string> {
         let output = await this.terminal.run(`git cat-file -p ${oid}`)
-        return output
+        return decodeUTF8(output)
     }
 }

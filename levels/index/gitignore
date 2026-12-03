@@ -1,0 +1,96 @@
+title = Things that don't belong in Git
+title:de = Was nicht in Git gehört
+cards = file-new rm-cached add commit status
+achievements = DELETE_FROM_INDEX
+
+[description]
+
+Your time machine records everything you add. But some things should never end up in a commit:
+
+- log files and build results, which are created automatically,
+- and especially secrets like passwords or API keys (here: the file ".env")!
+
+You can tell Git to ignore files by listing them in a file called ".gitignore". Each line is a pattern, for example:
+
+    *.log
+    .env
+
+Create such a ".gitignore" file (click on it in the file browser to edit it), and commit it.
+
+Oh, and someone already committed the file "server.log". Tell Git to stop tracking it - but keep the file on your disk!
+
+[description:de]
+
+Deine Zeitmaschine hält alles fest, was du hinzufügst. Aber manche Dinge sollten niemals in einem Commit landen:
+
+- Logdateien und Build-Ergebnisse, die automatisch entstehen,
+- und vor allem Geheimnisse wie Passwörter oder API-Schlüssel (hier: die Datei „.env“)!
+
+Du kannst Git anweisen, Dateien zu ignorieren, indem du sie in einer Datei namens „.gitignore“ aufführst. Jede Zeile ist ein Muster, zum Beispiel:
+
+    *.log
+    .env
+
+Erstelle so eine „.gitignore“-Datei (klick sie im Dateibrowser an, um sie zu bearbeiten) und committe sie.
+
+Ach, und jemand hat die Datei „server.log“ schon committet. Sag Git, dass es sie nicht mehr verfolgen soll – aber behalte die Datei auf deiner Festplatte!
+
+[cli]
+
+`git rm --cached <file>` removes a file from the index, but keeps it in your working directory.
+
+`git status` shows you which files Git currently ignores - they don't show up as "untracked" anymore.
+
+[cli:de]
+
+`git rm --cached <datei>` entfernt eine Datei aus dem Index, behält sie aber in deinem Arbeitsverzeichnis.
+
+`git status` zeigt dir, ob Git die Dateien ignoriert – sie tauchen dann nicht mehr als „untracked“ auf.
+
+[setup]
+
+echo "print('Hello, time travelers!')" > app.py
+echo "Server started." > server.log
+git add .
+git commit -m "Add the app"
+
+echo "Server stopped." >> server.log
+echo "Debugging the time machine..." > debug.log
+echo "API_KEY=super-secret-do-not-share" > .env
+
+[win]
+
+# Make Git ignore all .log files and the .env file.
+#de: Sorg dafür, dass Git alle .log-Dateien und die Datei .env ignoriert.
+git check-ignore -q debug.log && git check-ignore -q .env
+
+# Stop tracking server.log, but keep the file.
+#de: Hör auf, server.log zu verfolgen, aber behalte die Datei.
+! git cat-file -e HEAD:server.log 2>/dev/null && test -f server.log
+
+# Commit your .gitignore file.
+#de: Committe deine .gitignore-Datei.
+git cat-file -e HEAD:.gitignore
+
+# Never commit the secret!
+#de: Committe niemals das Geheimnis!
+! git log --all --format= --name-only | grep -qx '.env'
+
+[congrats]
+
+Well done! Commit a ".gitignore" file early in every project.
+
+Important: if a secret ever ends up in a commit, deleting it in a later commit is not enough - it stays in the history! Treat it as leaked, and change the password or key.
+
+[congrats:de]
+
+Gut gemacht! Leg am besten in jedem Projekt gleich am Anfang eine „.gitignore“-Datei an.
+
+Wichtig: Wenn ein Geheimnis einmal in einem Commit gelandet ist, reicht es nicht, es in einem späteren Commit zu löschen – es bleibt in der Geschichte! Betrachte es als veröffentlicht und ändere das Passwort bzw. den Schlüssel.
+
+[solution]
+
+printf '*.log\n.env\n' > .gitignore
+git rm --cached server.log
+git add .gitignore
+git commit -m "Ignore log files and secrets"

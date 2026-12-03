@@ -1,0 +1,84 @@
+title = Remote tags
+title:de = Tags auf dem Remote
+cards = fetch tag push-tags
+achievements = PUSH_TAG
+
+[description]
+
+When you work with remote repositories, tags are not pushed automatically. You push a tag with
+
+    git push <remote> <tag-name>
+
+or all of your tags with
+
+    git push --tags
+
+When you fetch or pull, Git automatically brings along the tags that point to commits you get. To fetch really all tags, use `git fetch --tags`.
+
+Your friend has tagged a commit with "v1". Get that tag, add a tag named "v2" to the last commit, and push it to your friend.
+---
+Tip: Use `git fetch friend` to get the v1 tag.
+---
+Tip: To delete a tag on the remote, you would use `git push <remote> --delete <tag-name>`.
+
+[description:de]
+
+Wenn du mit Remote-Repositorys arbeitest, werden Tags nicht automatisch gepusht. Einen Tag pushst du mit
+
+    git push <remote> <tag-name>
+
+oder alle deine Tags mit
+
+    git push --tags
+
+Beim Fetchen oder Pullen bringt Git automatisch die Tags mit, die auf Commits zeigen, die du bekommst. Um wirklich alle Tags zu holen, benutze `git fetch --tags`.
+
+Deine Freundin hat einen Commit mit „v1“ getaggt. Hol dir diesen Tag, füge dem letzten Commit einen Tag namens „v2“ hinzu und pushe ihn zu deiner Freundin.
+---
+Tipp: Mit `git fetch friend` holst du dir den Tag v1.
+---
+Tipp: Um einen Tag auf dem Remote zu löschen, würdest du `git push <remote> --delete <tag-name>` benutzen.
+
+[setup yours]
+
+echo "toothbrush sharing" > project-ideas
+git add .
+git commit -m "First idea"
+echo "Is my phone upside down? App" >> project-ideas
+git commit -am "Another idea"
+git push friend main
+git branch -u friend/main main
+
+[setup friend]
+
+git tag v1 main~1
+
+[win]
+
+# Get the v1 tag into your repository.
+#de: Hol den Tag v1 in dein Repository.
+test "$(git rev-parse "v1^{commit}")" = "$(git rev-parse main~1)"
+
+# Tag the last commit with v2.
+#de: Tagge den letzten Commit mit v2.
+test "$(git rev-parse "v2^{commit}")" = "$(git rev-parse main)"
+
+[win friend]
+
+# Push the v2 tag to your friend.
+#de: Pushe den Tag v2 zu deiner Freundin.
+test "$(git rev-parse "v2^{commit}")" = "$(git rev-parse main)"
+
+[congrats]
+
+Well done! Now you and your friend agree on which commits are v1 and v2.
+
+[congrats:de]
+
+Gut gemacht! Jetzt sind du und deine Freundin sich einig, welche Commits v1 und v2 sind.
+
+[solution]
+
+git fetch friend
+git tag v2
+git push --tags

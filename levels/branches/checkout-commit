@@ -1,0 +1,76 @@
+title = Moving through time
+title:de = Durch die Zeit reisen
+cards = switch-detach commit-auto
+
+[description]
+
+The yellow boxes are frozen points in time, we call them "commits"! You can travel between them using the "switch --detach" card! (Try it!)
+
+Can you find out what happened here? Then, while on the last commit, edit the files to fix the problem, and make a new commit!
+
+[description:de]
+
+Die gelben Kästchen sind eingefrorene Zeitpunkte, wir nennen sie „Commits“! Mit der Karte „switch --detach“ kannst du zwischen ihnen hin- und herreisen! (Probier es aus!)
+
+Findest du heraus, was hier passiert ist? Dann bearbeite, während du auf dem letzten Commit bist, die Dateien so, dass das Problem behoben ist, und mach einen neuen Commit!
+
+[cli]
+
+To travel to a specific commit, type `git switch --detach`, then a space, and then right click on the commit you want!
+
+This will insert the commit's unique identifier!
+
+You will often see the older command `git checkout` for this. It still works, but `git switch` is clearer and recommended today.
+
+[cli:de]
+
+Um zu einem bestimmten Commit zu reisen, tippe `git switch --detach`, dann ein Leerzeichen, und mach dann einen Rechtsklick auf den gewünschten Commit!
+
+Dadurch wird die eindeutige Kennung des Commits eingefügt!
+
+Häufig wirst du dafür noch den älteren Befehl `git checkout` sehen. Er funktioniert weiterhin, aber `git switch` ist klarer und wird heute empfohlen.
+
+[setup]
+
+echo "This piggy bank belongs to the big sister.
+It contains 10 coins." > piggy_bank
+git add .
+git commit -m "The beginning"
+
+echo "A young girl with brown, curly hair." > little_sister
+git add .
+git commit -m "Little sister comes in"
+
+echo "Has 10 coins." >> little_sister
+echo "This piggy bank belongs to the big sister.
+It is empty." > piggy_bank
+git add .
+git commit -m "Little sister does something"
+
+git checkout HEAD^^
+git branch -df main
+
+[win]
+
+# Restore sisterly peace.
+#de: Stelle den Frieden zwischen den Schwestern wieder her.
+{ git show HEAD:piggy_bank | grep "10 coins"; } && { test $(git show HEAD:little_sister | wc -l) -eq $(git show HEAD:little_sister | grep -v "10 coins" | wc -l); } && { git rev-parse HEAD^^^; }
+
+[congrats]
+
+Wonderful! Now that you're getting familiar with the time machine, let's look at some more complicated situations...
+
+[congrats:de]
+
+Wunderbar! Jetzt, wo du mit der Zeitmaschine vertrauter wirst, schauen wir uns ein paar kompliziertere Situationen an …
+
+[solution]
+
+for c in $(git cat-file --batch-all-objects --batch-check='%(objectname) %(objecttype)' | awk '$2=="commit" {print $1}'); do
+    git log -1 --format=%s "$c" | grep -q 'does something' && last=$c
+done
+git switch --detach "$last"
+echo "This piggy bank belongs to the big sister.
+It contains 10 coins." > piggy_bank
+echo "A young girl with brown, curly hair." > little_sister
+git add . && git commit -m "Give the coins back"

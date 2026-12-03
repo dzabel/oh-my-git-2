@@ -1,0 +1,76 @@
+title = Cleaning up after a merge
+title:de = Aufräumen nach dem Merge
+cards = switch pull branch-delete fetch-prune
+achievements = PRUNE
+
+[description]
+
+Your pull request for the "feature" branch has been merged on the remote "origin" - and the branch was deleted there afterwards. Time to clean up your own repository, too:
+
+1. Switch back to main, and get the newest state with `git pull`.
+2. Delete your local "feature" branch with `git branch -d feature`. (Git allows that, because its commits are now part of main.)
+3. Your repository still remembers the old "origin/feature". Remove it with `git fetch --prune`.
+
+[description:de]
+
+Dein Pull Request für den Branch „feature“ wurde auf dem Remote „origin“ gemergt – und der Branch wurde dort anschließend gelöscht. Zeit, auch dein eigenes Repository aufzuräumen:
+
+1. Wechsle zurück auf main und hol dir mit `git pull` den neuesten Stand.
+2. Lösche deinen lokalen Branch „feature“ mit `git branch -d feature`. (Git erlaubt das, weil seine Commits jetzt Teil von main sind.)
+3. Dein Repository erinnert sich noch an das alte „origin/feature“. Entferne es mit `git fetch --prune`.
+
+[cli]
+
+`git branch -a` shows all branches, including the remote ones.
+
+[cli:de]
+
+`git branch -a` zeigt alle Branches, auch die auf dem Remote.
+
+[setup yours]
+
+echo "A time machine app." > app
+git add .
+git commit -m "Initial commit"
+git push -u origin main
+
+git switch -c feature
+echo "Shows the current year." > clock
+git add clock
+git commit -m "Add a clock"
+git push -u origin feature
+
+[setup origin]
+
+git reset --hard main
+git merge --no-ff --no-edit -m "Merge pull request #1: Add a clock" feature
+git branch -D feature
+
+[win]
+
+# Be on main, with the newest state from origin.
+#de: Sei auf main, mit dem neuesten Stand von origin.
+test "$(git branch --show-current)" = "main" && test "$(git rev-parse main)" = "$(git ls-remote origin refs/heads/main | cut -f1)"
+
+# Delete your local feature branch.
+#de: Lösche deinen lokalen feature-Branch.
+! git rev-parse -q --verify refs/heads/feature
+
+# Remove the outdated origin/feature.
+#de: Entferne das veraltete origin/feature.
+! git rev-parse -q --verify refs/remotes/origin/feature
+
+[congrats]
+
+Squeaky clean! Short-lived branches that are merged and deleted quickly keep your repository tidy, and avoid big merge conflicts.
+
+[congrats:de]
+
+Blitzblank! Kurzlebige Branches, die schnell gemergt und gelöscht werden, halten dein Repository übersichtlich und vermeiden große Merge-Konflikte.
+
+[solution]
+
+git switch main
+git pull
+git branch -d feature
+git fetch --prune

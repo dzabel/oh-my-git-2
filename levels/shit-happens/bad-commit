@@ -1,0 +1,72 @@
+title = Undo a bad commit
+title:de = Einen schlechten Commit rückgängig machen
+cards = reset-soft reset reset-hard commit-a
+achievements = RESET
+
+[description]
+
+Oh no, we made a bad commit! How can we undo making the commit, and go back to a point where we can try again?
+
+The answer is `git reset <commit>`. It moves the current branch back to the commit you specify. There are three levels of "how much" it resets:
+
+- `git reset --soft <commit>`: only moves the branch. Your changes stay in the index, ready to be committed again.
+- `git reset <commit>` (also called `--mixed`): moves the branch, and resets the index. Your changes stay in your files.
+- `git reset --hard <commit>`: moves the branch, and resets the index *and* your files. Uncommitted changes are lost!
+
+Here, the softer variants are what you want: undo the commit, fix the file, and commit again.
+
+[description:de]
+
+Oh nein, wir haben einen schlechten Commit gemacht! Wie machen wir den Commit rückgängig und kommen an einen Punkt zurück, an dem wir es noch einmal versuchen können?
+
+Die Antwort ist `git reset <commit>`. Damit wird der aktuelle Branch auf den angegebenen Commit zurückgesetzt. Es gibt drei Stufen, wie viel zurückgesetzt wird:
+
+- `git reset --soft <commit>`: verschiebt nur den Branch. Deine Änderungen bleiben im Index und können direkt wieder committet werden.
+- `git reset <commit>` (auch `--mixed` genannt): verschiebt den Branch und setzt den Index zurück. Deine Änderungen bleiben in deinen Dateien.
+- `git reset --hard <commit>`: verschiebt den Branch und setzt den Index *und* deine Dateien zurück. Nicht committete Änderungen gehen verloren!
+
+Hier brauchst du eine der sanfteren Varianten: Mach den Commit rückgängig, korrigiere die Datei und committe erneut.
+
+[cli]
+
+`HEAD~1` means "one commit before the current one", so `git reset HEAD~1` undoes the last commit.
+
+[cli:de]
+
+`HEAD~1` bedeutet „ein Commit vor dem aktuellen“, also macht `git reset HEAD~1` den letzten Commit rückgängig.
+
+[setup]
+
+echo "1 2 3 4" > numbers
+git add .
+git commit -m "Initial commit"
+echo "1 2 3 4 5 6 7 8 9 11" > numbers
+git commit -am "More numberrrrrs"
+
+[win]
+
+# In the last main commit, the numbers file contains the numbers from 1 to 10.
+#de: Im letzten Commit auf main enthält die Datei numbers die Zahlen von 1 bis 10.
+test "$(git show main:numbers)" = "1 2 3 4 5 6 7 8 9 10"
+
+# The commit message of that commit is "More numbers".
+#de: Die Commit-Nachricht dieses Commits lautet „More numbers“.
+git log -1 --oneline | grep "More numbers"
+
+# The commit with the typo is not part of the main branch anymore.
+#de: Der Commit mit dem Tippfehler ist nicht mehr Teil des Branches main.
+! git log --oneline main | grep -q "rrrrr"
+
+[congrats]
+
+Well done! Like `--amend`, this only rewrites your local history. Once a commit has been pushed, use `git revert` instead - that's the next level!
+
+[congrats:de]
+
+Gut gemacht! Genau wie `--amend` schreibt das nur deine lokale Geschichte um. Sobald ein Commit gepusht wurde, nimm stattdessen `git revert` – das kommt im nächsten Level!
+
+[solution]
+
+git reset HEAD~1
+echo "1 2 3 4 5 6 7 8 9 10" > numbers
+git commit -am "More numbers"

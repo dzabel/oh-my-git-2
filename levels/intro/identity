@@ -1,0 +1,69 @@
+title = Nice to meet you!
+title:de = Freut mich, dich kennenzulernen!
+cards = config-name config-email
+achievements = SET_IDENTITY
+
+[description]
+
+Every snapshot you make with your time machine (we call them "commits") remembers who made it.
+
+So before you start, introduce yourself! Play the cards, or type:
+
+    git config --global user.name "Your Name"
+    git config --global user.email "your@mail.com"
+
+[description:de]
+
+Jeder Schnappschuss, den du mit deiner Zeitmaschine machst (wir nennen sie „Commits“), merkt sich, wer ihn gemacht hat.
+
+Stell dich also vor, bevor es losgeht! Spiel die Karten oder tippe:
+
+    git config --global user.name "Dein Name"
+    git config --global user.email "deine@mail.de"
+
+[cli]
+
+`--global` means that the setting applies to all your repositories. On a real computer, you only have to do this once.
+
+[cli:de]
+
+`--global` bedeutet, dass die Einstellung für all deine Repositorys gilt. Auf einem echten Rechner musst du das nur ein einziges Mal machen.
+
+[setup]
+
+[actions]
+
+if test "$(git config user.name)" != "You"; then
+    if test "$OMG_LANG" = de; then
+        hint "Hallo $(git config user.name), freut mich, dich kennenzulernen!"
+    else
+        hint "Hey $(git config user.name), nice to meet you!"
+    fi
+fi
+
+[win]
+
+# Have a name configured.
+#de: Lege deinen Namen fest.
+test "$(git config user.name)" != "You"
+
+# Have an email address configured.
+#de: Lege deine E-Mail-Adresse fest.
+test "$(git config user.email)" != "you@time.agency"
+
+[congrats]
+
+Nice to meet you! From now on, all your commits will carry your name.
+
+(This setting only applies inside this game.)
+
+[congrats:de]
+
+Freut mich! Ab jetzt tragen all deine Commits deinen Namen.
+
+(Diese Einstellung gilt nur innerhalb dieses Spiels.)
+
+[solution]
+
+git config --global user.name "Alex"
+git config --global user.email "alex@example.com"

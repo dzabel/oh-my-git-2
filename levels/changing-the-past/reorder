@@ -1,0 +1,107 @@
+title = Reordering events
+title:de = Ereignisse umsortieren
+cards = switch-detach commit-auto reset-hard rebase-interactive cherry-pick
+achievements = INTERACTIVE_REBASE
+
+[description]
+
+Oops, looks like there's something messed up here. Can you put the events back into their correct order?
+
+There are two ways to do this: You can drag the "interactive rebase" card to the commit before the one you want to change, then reorder the lines in the file that opens, and save it.
+
+Or you can reset the main tag to the very first commit, and then cherry-pick single commits in the order you want. You have cards for both approaches!
+
+[setup]
+
+echo "You just woke up.
+
+You are NOT wearing underwear.
+
+You are NOT wearing pants.
+
+You are NOT wearing a shirt.
+
+You are NOT wearing shoes." > you
+git add .
+
+git commit -m "The Beginning"
+
+echo "You just woke up.
+
+You are NOT wearing underwear.
+
+You are NOT wearing pants.
+
+You are NOT wearing a shirt.
+
+You are wearing shoes." > you
+git commit -am "Put on shoes"
+
+echo "You just woke up.
+
+You are NOT wearing underwear.
+
+You are wearing pants.
+
+You are NOT wearing a shirt.
+
+You are wearing shoes." > you
+git commit -am "Put on pants"
+
+echo "You just woke up.
+
+You are wearing underwear.
+
+You are wearing pants.
+
+You are NOT wearing a shirt.
+
+You are wearing shoes." > you
+git commit -am "Put on underwear"
+
+echo "You just woke up.
+
+You are wearing underwear.
+
+You are wearing pants.
+
+You are wearing a shirt.
+
+You are wearing shoes." > you
+git commit -am "Put on shirt"
+
+[win]
+
+# Reorder the commits to dress yourself in the correct way
+#de: Sortiere die Commits so um, dass du dich in der richtigen Reihenfolge anziehst
+{ git log main --oneline | tr '\n' ' ' | grep -q 'shoes.*pants.*underwear'; } && { test "$(git log main --oneline | wc -l)" -eq 5; }
+
+[congrats]
+
+Feel free to reset the level and try the other strategy! Which one do you like better?
+
+[description:de]
+
+Hoppla, hier scheint etwas durcheinandergeraten zu sein. Kannst du die Ereignisse wieder in die richtige Reihenfolge bringen?
+
+Dafür gibt es zwei Wege: Du kannst die Karte „interactive rebase“ auf den Commit vor dem ziehen, den du ändern willst, dann die Zeilen in der sich öffnenden Datei umsortieren und speichern.
+
+Oder du setzt den Branch main auf den allerersten Commit zurück und holst dann mit cherry-pick einzelne Commits in der gewünschten Reihenfolge. Du hast Karten für beide Wege!
+
+[congrats:de]
+
+Setz das Level gern zurück und probier den anderen Weg aus! Welcher gefällt dir besser?
+
+[solution]
+
+# Reorder the todo list of an interactive rebase: underwear, pants, shirt, shoes.
+cat > ../reorder-todo <<'TODO'
+#!/bin/sh
+grep -E "underwear" "$1" > "$1.new"
+grep -E "pants" "$1" >> "$1.new"
+grep -E "shirt" "$1" >> "$1.new"
+grep -E "shoes" "$1" >> "$1.new"
+mv "$1.new" "$1"
+TODO
+chmod +x ../reorder-todo
+GIT_SEQUENCE_EDITOR=../reorder-todo git rebase -i "$(git rev-list --max-parents=0 main)"

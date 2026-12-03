@@ -1,0 +1,64 @@
+title = Stashing
+title:de = Beiseitelegen mit Stash
+cards = stash stash-list
+achievements = STASH
+
+[description]
+
+You're in the middle of writing a recipe, when your friend calls: they urgently need you to look at something else!
+
+Your changes aren't ready for a commit yet. Instead, you can put them aside temporarily with
+
+    git stash push
+
+This saves your uncommitted changes on the "stash stack", and gives you a clean working directory.
+---
+Tip: Play the "git stash push" card. You don't need to drag it onto anything.
+---
+Tip: `git stash list` shows you what's on the stash stack.
+
+[description:de]
+
+Du schreibst gerade an einem Rezept, als deine Freundin anruft: Du sollst dir dringend etwas anderes ansehen!
+
+Deine Änderungen sind noch nicht reif für einen Commit. Stattdessen kannst du sie vorübergehend beiseitelegen mit
+
+    git stash push
+
+Das speichert deine nicht committeten Änderungen auf dem „Stash-Stapel“ und du hast wieder ein sauberes Arbeitsverzeichnis.
+---
+Tipp: Spiel die Karte „git stash push“. Du musst sie auf nichts Bestimmtes ziehen.
+---
+Tipp: `git stash list` zeigt dir, was auf dem Stash-Stapel liegt.
+
+[setup]
+
+echo "Apple Pie:" > recipe
+git add .
+git commit -m "creating a recipe"
+echo "- 4 Apples" >> recipe
+git add .
+git commit -m "Adding ingredients"
+echo "- 500g Flour" >> recipe
+
+[win]
+
+# Put your current changes onto the stash.
+#de: Leg deine aktuellen Änderungen auf den Stash.
+test "$(git stash list | wc -l)" -ge 1
+
+# Have a clean working directory.
+#de: Hab ein sauberes Arbeitsverzeichnis.
+test -z "$(git status --porcelain)"
+
+[congrats]
+
+Nice stash you got there! :) Your changes are safe, and you can work on something else now.
+
+[congrats:de]
+
+Schöner Stash! :) Deine Änderungen sind sicher, und du kannst jetzt an etwas anderem arbeiten.
+
+[solution]
+
+git stash push

@@ -1,0 +1,61 @@
+title = Pop from the stash
+title:de = Zurückholen aus dem Stash
+cards = stash-pop stash-apply stash-list
+achievements = STASH_POP
+
+[description]
+
+You're back! Time to continue where you left off. To get your stashed changes back into your working directory, use
+
+    git stash pop
+
+This also removes the entry from the stash stack. If you want to keep it on the stack, use `git stash apply` instead.
+---
+Tip: After `git stash apply`, the entry is still on the stack - remove it with `git stash drop`.
+---
+Tip: Check with `git stash list` whether the stack is empty.
+
+[description:de]
+
+Du bist zurück! Zeit, dort weiterzumachen, wo du aufgehört hast. Um deine beiseitegelegten Änderungen wieder in dein Arbeitsverzeichnis zu holen, benutze
+
+    git stash pop
+
+Dabei wird der Eintrag auch vom Stash-Stapel entfernt. Wenn du ihn auf dem Stapel behalten willst, nimm stattdessen `git stash apply`.
+---
+Tipp: Nach `git stash apply` liegt der Eintrag noch auf dem Stapel – entferne ihn mit `git stash drop`.
+---
+Tipp: Prüf mit `git stash list`, ob der Stapel leer ist.
+
+[setup]
+
+echo "Apple Pie:" > recipe
+git add .
+git commit -m "creating a recipe"
+echo "- 4 Apples" >> recipe
+git add .
+git commit -m "Adding ingredients"
+echo "- 500g Flour" >> recipe
+git stash push
+
+[win]
+
+# Get the flour back into your recipe.
+#de: Hol das Mehl zurück in dein Rezept.
+grep -q "Flour" recipe
+
+# Leave the stash stack empty.
+#de: Hinterlass einen leeren Stash-Stapel.
+test "$(git stash list | wc -l)" -eq 0
+
+[congrats]
+
+Yay, you got your changes back! :)
+
+[congrats:de]
+
+Juhu, deine Änderungen sind wieder da! :)
+
+[solution]
+
+git stash pop

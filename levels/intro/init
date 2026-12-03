@@ -1,0 +1,42 @@
+title = Enter the time machine
+title:de = Ab in die Zeitmaschine
+cards = init
+achievements = INIT_REPO
+
+[description]
+
+You've been accepted to time travel school! Yay! It's your first day! Your teacher explains:
+
+"To do anything with a time machine, you first need to initialize it!"
+
+Drag that blue card up to play it!
+
+[setup]
+
+rm -rf .git
+
+[win]
+
+# Initialize the time machine!
+#de: Initialisiere die Zeitmaschine!
+test -d .git
+
+[congrats]
+
+Nice! See that little owl squirrel that appeared? It will be your companion, and always show you where you are in time!
+
+[description:de]
+
+Du wurdest an der Zeitreise-Schule angenommen! Juhu! Es ist dein erster Tag! Deine Lehrerin erklärt:
+
+„Bevor du irgendetwas mit einer Zeitmaschine machen kannst, musst du sie erst initialisieren!“
+
+Zieh die blaue Karte nach oben, um sie zu spielen!
+
+[congrats:de]
+
+Super! Siehst du das kleine Eulen-Eichhörnchen, das gerade aufgetaucht ist? Es wird dich begleiten und dir immer zeigen, wo du dich in der Zeit befindest!
+
+[solution]
+
+git init

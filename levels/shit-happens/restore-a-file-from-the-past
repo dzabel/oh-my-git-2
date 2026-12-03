@@ -1,0 +1,55 @@
+title = Restore a file from the past
+title:de = Eine Datei aus der Vergangenheit wiederherstellen
+cards = restore-source commit-auto
+achievements = RESTORE_FROM_COMMIT
+
+[description]
+
+Here's a similar problem: you really liked the essay from the very first commit, and want to have it back! Well, `git restore` can also restore files from older commits. Here's how:
+
+    git restore --source <commit> <file>
+
+Then, make a new commit with the old version!
+
+[description:de]
+
+Hier ist ein ähnliches Problem: Dir hat der Aufsatz aus dem allerersten Commit richtig gut gefallen, und du willst ihn zurück! Kein Problem, `git restore` kann Dateien auch aus älteren Commits wiederherstellen. So geht's:
+
+    git restore --source <commit> <datei>
+
+Mach dann einen neuen Commit mit der alten Version!
+
+[cli]
+
+Instead of a commit ID, you can also write `HEAD~1` for "one commit before the current one".
+
+[cli:de]
+
+Statt einer Commit-ID kannst du auch `HEAD~1` schreiben, also „ein Commit vor dem aktuellen“.
+
+[setup]
+
+echo "good version" > essay
+git add .
+git commit -m "Initial commit"
+echo "bad version" > essay
+git commit -am "\"Improve\" essay"
+
+[win]
+
+# Get the first version of your essay, and make a new commit with it.
+#de: Hol dir die erste Version deines Aufsatzes und mach damit einen neuen Commit.
+test "$(git show main:essay)" = "good version"
+
+[congrats]
+
+Nice! The history still contains the "bad" version - and your new commit says that you went back to the good one.
+
+[congrats:de]
+
+Schön! Die Geschichte enthält weiterhin die „schlechte“ Version – und dein neuer Commit hält fest, dass du zur guten zurückgekehrt bist.
+
+[solution]
+
+git restore --source HEAD~1 essay
+git commit -am "Go back to the good version"

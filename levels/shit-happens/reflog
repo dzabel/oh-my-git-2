@@ -1,0 +1,59 @@
+title = Go back to where you were before
+title:de = Zurück dorthin, wo du vorher warst
+cards = switch-detach reflog
+achievements = DETACH_HEAD REFLOG
+
+[description]
+
+Say you were looking at something in the past, and then switched back to the main branch.
+
+But then, you got reaaally distracted, and after your lunch break, you can't remember which past commit you were on before. How can you find out?
+
+There's a convenient command that shows you all the places your HEAD has pointed to in the past:
+
+    git reflog
+
+[cli]
+
+The reflog is also your safety net when you "lost" commits after a reset or a rebase: you will find them there.
+
+[congrats]
+
+Great! Remember `git reflog` - it lets you undo almost any mishap.
+
+[setup]
+
+for i in $(seq 1 10); do
+    git commit --allow-empty -m $i
+    git branch $i
+done
+git checkout 3
+git checkout main
+
+[win]
+
+# Find out where you've been before, and go back there!
+#de: Finde heraus, wo du vorher warst, und reise dorthin zurück!
+test "$(git rev-parse HEAD)" = "$(git rev-parse 3)"
+
+[description:de]
+
+Angenommen, du hast dir etwas in der Vergangenheit angesehen und bist dann zurück zum Branch main gewechselt.
+
+Aber dann wurdest du sooo sehr abgelenkt, dass du dich nach der Mittagspause nicht mehr erinnerst, auf welchem alten Commit du vorher warst. Wie findest du es heraus?
+
+Es gibt einen praktischen Befehl, der dir alle Orte zeigt, auf die dein HEAD in der Vergangenheit gezeigt hat:
+
+    git reflog
+
+[cli:de]
+
+Der Reflog ist auch dein Rettungsanker, wenn du nach einem Reset oder Rebase Commits „verloren“ hast: Dort findest du sie wieder.
+
+[congrats:de]
+
+Super! Merk dir `git reflog` – damit lassen sich fast alle Missgeschicke rückgängig machen.
+
+[solution]
+
+git switch --detach "HEAD@{1}"

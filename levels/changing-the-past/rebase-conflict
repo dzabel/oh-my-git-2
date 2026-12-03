@@ -1,0 +1,77 @@
+title = Rebasing with a conflict
+title:de = Rebase mit Konflikt
+cards = switch rebase add rebase-continue rebase-abort
+achievements = REBASE_CONFLICT
+
+[description]
+
+You're planning a class trip on the "plans" branch. But in the meantime, your teacher has decided where the trip goes, on the "main" branch!
+
+Put your plans on top of the newest main (with `git rebase main`, while you're on "plans").
+
+This time, there will be a conflict, because you both changed the destination. Just like when merging, Git stops and lets you decide: edit the file, remove the conflict markers, add the file with `git add`, and then continue with `git rebase --continue`.
+
+[description:de]
+
+Du planst auf dem Branch „plans“ einen Klassenausflug. Aber in der Zwischenzeit hat deine Lehrerin auf dem Branch „main“ entschieden, wohin es geht!
+
+Setz deine Pläne oben auf den neuesten Stand von main (mit `git rebase main`, während du auf „plans“ bist).
+
+Diesmal gibt es einen Konflikt, weil ihr beide das Reiseziel geändert habt. Genau wie beim Mergen hält Git an und lässt dich entscheiden: Bearbeite die Datei, entferne die Konfliktmarkierungen, füge die Datei mit `git add` hinzu und mach dann mit `git rebase --continue` weiter.
+
+[cli]
+
+If things get confusing, `git rebase --abort` brings you back to where you were before the rebase. `git status` always tells you whether a rebase is in progress.
+
+[cli:de]
+
+Wenn es unübersichtlich wird, bringt dich `git rebase --abort` dorthin zurück, wo du vor dem Rebase warst. `git status` zeigt dir jederzeit, ob gerade ein Rebase läuft.
+
+[setup]
+
+echo "Destination: ???" > trip
+git add .
+git commit -m "Start planning the trip"
+
+git switch -c plans
+echo "Destination: the mountains" > trip
+git commit -am "Go to the mountains"
+echo "Bring: hiking boots, rain jacket" > packing
+git add packing
+git commit -m "Make a packing list"
+
+git switch main
+echo "Destination: the beach" > trip
+git commit -am "Decide on the beach"
+
+git switch plans
+
+[win]
+
+# Put the plans on top of main.
+#de: Setz die Pläne oben auf main.
+git merge-base --is-ancestor main plans && test "$(git rev-list --count main..plans)" -eq 2 && test -z "$(git rev-list --merges main..plans)"
+
+# Resolve the conflict, and remove all conflict markers.
+#de: Löse den Konflikt und entferne alle Konfliktmarkierungen.
+! git show plans:trip | grep -qE '^(<<<<<<<|=======|>>>>>>>)'
+
+# Finish the rebase.
+#de: Schließ den Rebase ab.
+! test -d .git/rebase-merge && ! test -d .git/rebase-apply
+
+[congrats]
+
+Well done! Your timeline is now nice and linear - as if you had started planning after the teacher's decision.
+
+[congrats:de]
+
+Gut gemacht! Deine Zeitlinie ist jetzt schön linear – als hättest du erst nach der Entscheidung deiner Lehrerin mit der Planung angefangen.
+
+[solution]
+
+git rebase main || true
+omg_tick
+echo "Destination: the beach - and the mountains next year" > trip
+git add trip
+git rebase --continue

@@ -1,0 +1,71 @@
+title = Taking files out of the index
+title:de = Dateien aus dem Index nehmen
+cards = add restore-staged commit
+
+[description]
+
+See the dark shadow behind the icons? That's the version of the file in the last commit!
+
+For example, these candles have been blown out, and that change has been added.
+
+But you decide that this was a mistake! You only want to blow out the red candle in the next commit!
+
+If you already have updated the index to a changed file, but want to take it out of the index again, you can use `git restore --staged`! Your change to the file is kept.
+
+[description:de]
+
+Siehst du den dunklen Schatten hinter den Symbolen? Das ist die Version der Datei im letzten Commit!
+
+Diese Kerzen hier wurden zum Beispiel ausgeblasen, und diese Änderung wurde schon hinzugefügt.
+
+Aber du merkst, dass das ein Fehler war! Im nächsten Commit willst du nur die rote Kerze ausblasen!
+
+Wenn du eine geänderte Datei schon in den Index übernommen hast, sie aber wieder herausnehmen willst, benutze `git restore --staged`! Deine Änderung an der Datei bleibt dabei erhalten.
+
+[cli]
+
+You'll also often see the older command `git reset <file>` for this, which does the same thing.
+
+[cli:de]
+
+Häufig wirst du dafür auch den älteren Befehl `git reset <datei>` sehen, der dasselbe macht.
+
+[setup]
+
+echo "It's burning!" > red_candle
+echo "It's burning!" > green_candle
+echo "It's burning!" > blue_candle
+git add .
+git commit -m "The beginning"
+
+echo "It's been blown out." > red_candle
+echo "It's been blown out." > green_candle
+echo "It's been blown out." > blue_candle
+git add .
+
+[win]
+
+# Take the changes in the green and blue candles out of the index!
+#de: Nimm die Änderungen an der grünen und blauen Kerze wieder aus dem Index!
+git show :green_candle | grep burning &&
+git show :blue_candle | grep burning &&
+git show :red_candle | grep -v burning
+
+# And make a commit!
+#de: Und mach einen Commit!
+git show main:green_candle | grep burning &&
+git show main:blue_candle | grep burning &&
+git show main:red_candle | grep -v burning
+
+[congrats]
+
+Well done! Note that the green and blue candles are still blown out in your working directory - you could commit that change later.
+
+[congrats:de]
+
+Gut gemacht! Beachte, dass die grüne und die blaue Kerze in deinem Arbeitsverzeichnis immer noch ausgeblasen sind – diese Änderung könntest du später committen.
+
+[solution]
+
+git restore --staged green_candle blue_candle
+git commit -m "Blow out the red candle"

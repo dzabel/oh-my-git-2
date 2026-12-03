@@ -1,0 +1,70 @@
+title = Conflicts when popping
+title:de = Konflikte beim Zurückholen
+cards = stash-pop add commit stash-drop stash-list
+
+[description]
+
+When you want to re-apply your stashed changes, but you already continued working on the same file, you might get a merge conflict! Let's practice this situation.
+
+Pop the changes from the stash with
+
+    git stash pop
+
+and resolve the merge conflict: keep both the flour and the salt! Commit the resolved recipe, and clear the stash stack afterwards.
+---
+Tip: Click on the recipe to edit it, and remove the lines with <<<<<<<, ======= and >>>>>>>.
+---
+Tip: When there's a conflict, `git stash pop` keeps the entry on the stack, to be safe. Remove it afterwards with `git stash drop`.
+
+[description:de]
+
+Wenn du deine beiseitegelegten Änderungen wieder anwenden willst, aber an derselben Datei schon weitergearbeitet hast, kann es zu einem Merge-Konflikt kommen! Lass uns diese Situation üben.
+
+Hol die Änderungen mit
+
+    git stash pop
+
+aus dem Stash zurück und löse den Merge-Konflikt: Behalte sowohl das Mehl als auch das Salz! Committe das bereinigte Rezept und leere danach den Stash-Stapel.
+---
+Tipp: Klick auf das Rezept, um es zu bearbeiten, und entferne die Zeilen mit <<<<<<<, ======= und >>>>>>>.
+---
+Tipp: Bei einem Konflikt behält `git stash pop` den Eintrag sicherheitshalber auf dem Stapel. Entferne ihn danach mit `git stash drop`.
+
+[setup]
+
+echo "Apple Pie:" > recipe
+git add .
+git commit -m "creating a recipe"
+echo "- 4 Apples" >> recipe
+git add .
+git commit -m "Adding ingredients"
+echo "- 500g Flour" >> recipe
+git stash push
+echo "- Pinch of Salt" >> recipe
+git add recipe
+
+[win]
+
+# Resolve the conflict, and commit a recipe with flour and salt.
+#de: Löse den Konflikt und committe ein Rezept mit Mehl und Salz.
+git show HEAD:recipe | grep -q "Flour" && git show HEAD:recipe | grep -q "Salt" && ! git show HEAD:recipe | grep -qE '^(<<<<<<<|=======|>>>>>>>)'
+
+# Clear the stash stack.
+#de: Leere den Stash-Stapel.
+test "$(git stash list | wc -l)" -eq 0
+
+[congrats]
+
+Yay, you got your changes back, and combined them with your new work! :)
+
+[congrats:de]
+
+Juhu, deine Änderungen sind zurück – zusammen mit deiner neuen Arbeit! :)
+
+[solution]
+
+git stash pop || true
+printf 'Apple Pie:\n- 4 Apples\n- 500g Flour\n- Pinch of Salt\n' > recipe
+git add recipe
+git commit -m "Add flour and salt"
+git stash drop

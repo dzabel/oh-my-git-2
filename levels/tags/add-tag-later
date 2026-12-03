@@ -1,0 +1,63 @@
+title = Tagging later
+title:de = Nachträglich taggen
+cards = switch-detach tag
+achievements = CREATE_TAGS_DIFFERENT_COMMITS
+
+[description]
+
+But what happens if you forgot to tag a commit?
+
+No problem! You can also tag older commits:
+
+    git tag <tag-name> <commit>
+
+Tag the commit "Adding feature 2" with the name "v1"!
+---
+Tip: With the cards, travel to the commit first (with "switch --detach"), and then play the "git tag" card.
+---
+Tip: On the command line, you can right click on a commit to insert its ID.
+
+[description:de]
+
+Aber was passiert, wenn du vergessen hast, einen Commit zu taggen?
+
+Kein Problem! Du kannst auch ältere Commits taggen:
+
+    git tag <tag-name> <commit>
+
+Tagge den Commit „Adding feature 2“ mit dem Namen „v1“!
+---
+Tipp: Mit den Karten reist du zuerst zu dem Commit (mit „switch --detach“) und spielst dann die Karte „git tag“.
+---
+Tipp: Auf der Kommandozeile kannst du mit einem Rechtsklick auf einen Commit seine ID einfügen.
+
+[setup]
+
+echo "event 1" > feature-list
+git add .
+git commit -m "Adding feature 1"
+echo "event 2" >> feature-list
+git add .
+git commit -m "Adding feature 2"
+echo "event 3" >> feature-list
+git add .
+git commit -m "Adding feature 3"
+git checkout --detach main
+
+[win]
+
+# Tag the commit "Adding feature 2" with "v1".
+#de: Tagge den Commit „Adding feature 2“ mit „v1“.
+test "$(git rev-parse "v1^{commit}")" = "$(git rev-parse main~1)"
+
+[congrats]
+
+Well done :)
+
+[congrats:de]
+
+Gut gemacht :)
+
+[solution]
+
+git tag v1 main~1

@@ -1,0 +1,119 @@
+title = Rebasing
+title:de = Rebasen
+cards = switch switch-detach commit-auto branch-force rebase
+achievements = REBASE
+
+[description]
+
+Okay - turns out that saving time in the morning by utilizing parallel universes is against the regulations of the International Time Travel Association. You'll have to do your tasks in sequence after all.
+
+See the "rebase" card? When you drag it to a commit, it will copy the events in your current timeline after the specified one! This way, make a clean, linear timeline where you visit all three shops.
+
+Again, we want to make that our base reality - the "main" branch should point to that timeline!
+
+[cli]
+
+For example, switch to a branch with `git switch coffee`, and put it behind the other one with `git rebase baguette`. In the end, you can move `main` with `git branch -f main HEAD`.
+
+[setup]
+
+echo "You do not have a baguette.
+
+You do not have coffee.
+
+You do not have a donut." > you
+
+git add .
+git commit -m "The Beginning"
+
+git checkout -b baguette main
+echo "You have a baguette.
+
+You do not have coffee.
+
+You do not have a donut." > you
+git add .
+git commit -m "You buy a baguette"
+
+echo "You ate a baguette.
+
+You do not have coffee.
+
+You do not have a donut." > you
+git add .
+git commit -m "You eat the baguette"
+
+git checkout -b coffee main
+echo "You do not have a baguette.
+
+You have coffee.
+
+You do not have a donut." > you
+git add .
+git commit -m "You buy some coffee"
+
+echo "You do not have a baguette.
+
+You drank coffee.
+
+You do not have a donut." > you
+git add .
+git commit -m "You drink the coffee"
+
+git checkout -b donut main
+echo "You do not have a baguette.
+
+You do not have coffee.
+
+You have a donut." > you
+git add .
+git commit -m "You buy a donut"
+
+echo "You do not have a baguette.
+
+You do not have coffee.
+
+You ate a donut." > you
+git add .
+git commit -m "You eat the donut"
+
+git checkout --detach main
+
+
+[win]
+
+# Order all three branches into one and move the main branch ref
+#de: Ordne alle drei Branches in einer Zeitlinie an und verschiebe den Branch main dorthin
+{ git show main:you | grep "You ate.*baguette"; } && { git show main:you | grep "You drank.*coffee"; } && { git show main:you | grep "You ate.*donut"; } && { test "$(git log main --oneline | wc -l)" -eq 7; }
+
+[congrats]
+
+Notice how the other timelines and commits are still there - if anything goes wrong, you can also travel back to them.
+
+It's really hard to actually *destroy* stuff with your time machine.
+
+[description:de]
+
+Okay – es stellt sich heraus, dass es gegen die Vorschriften der Internationalen Zeitreise-Vereinigung verstößt, morgens Zeit zu sparen, indem man Paralleluniversen nutzt. Du musst deine Aufgaben doch nacheinander erledigen.
+
+Siehst du die Karte „rebase“? Wenn du sie auf einen Commit ziehst, kopiert sie die Ereignisse deiner aktuellen Zeitlinie hinter den angegebenen Commit! Bau so eine saubere, lineare Zeitlinie, in der du alle drei Läden besuchst.
+
+Auch diesmal soll das unsere Basis-Realität werden – der Branch „main“ soll auf diese Zeitlinie zeigen!
+
+[cli:de]
+
+Wechsle zum Beispiel mit `git switch coffee` auf einen Branch und setze ihn mit `git rebase baguette` hinter den anderen. Am Ende kannst du `main` mit `git branch -f main HEAD` nachziehen.
+
+[congrats:de]
+
+Beachte, dass die anderen Zeitlinien und Commits noch da sind – falls etwas schiefgeht, kannst du jederzeit zu ihnen zurückreisen.
+
+Es ist wirklich schwer, mit deiner Zeitmaschine etwas tatsächlich zu *zerstören*.
+
+[solution]
+
+git switch coffee
+git rebase baguette
+git switch donut
+git rebase coffee
+git branch -f main HEAD

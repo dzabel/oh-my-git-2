@@ -1,0 +1,76 @@
+title = Rejected!
+title:de = Abgelehnt!
+cards = pull push commit-auto
+achievements = PUSH_MERGE
+
+[description]
+
+Both you and your friend have been working on the same file, and want to sync up!
+
+Commit your suggestion, and try to push it. You will see that Git rejects your push: your friend has pushed a commit that you don't have yet. Git refuses to overwrite it!
+
+That's one of the most common messages you'll see when working with others. The solution: first get your friend's changes with `git pull`, combine them with yours, and then push again.
+
+[description:de]
+
+Du und deine Freundin habt an derselben Datei gearbeitet und wollt euch jetzt abgleichen!
+
+Committe deinen Vorschlag und versuche, ihn zu pushen. Du wirst sehen, dass Git deinen Push ablehnt: Deine Freundin hat einen Commit gepusht, den du noch nicht hast. Git weigert sich, ihn zu überschreiben!
+
+Das ist eine der häufigsten Meldungen, die du bei der Zusammenarbeit siehst. Die Lösung: Hol dir zuerst mit `git pull` die Änderungen deiner Freundin, kombiniere sie mit deinen und pushe dann erneut.
+
+[cli]
+
+If `git pull` leads to a conflict, edit the file, remove the conflict markers, and commit the result - just like when merging.
+
+Some teams prefer `git pull --rebase`, which puts your commits on top of your friend's instead of creating a merge commit.
+
+[cli:de]
+
+Wenn `git pull` zu einem Konflikt führt, bearbeite die Datei, entferne die Konfliktmarkierungen und committe das Ergebnis – genau wie beim Mergen.
+
+Manche Teams bevorzugen `git pull --rebase`: Dabei werden deine Commits oben auf die deiner Freundin gesetzt, statt einen Merge-Commit zu erzeugen.
+
+[setup yours]
+
+echo "The bike shed should be ???" > file
+git add .
+git commit -m "initial"
+git push -u friend main
+echo "The bike shed should be green" > file
+
+[setup friend]
+
+git checkout main
+echo "The bike shed should be blue" > file
+git commit -a -m "friends version"
+
+[win]
+
+# Commit your local changes.
+#de: Committe deine lokalen Änderungen.
+test "$(git status -s)" = "" && git rev-parse -q --verify HEAD^ >/dev/null
+
+[win friend]
+
+# Get your friend's version, make a compromise, and push it back.
+#de: Hol dir die Version deiner Freundin, finde einen Kompromiss und pushe ihn zurück.
+git rev-parse main^ && test "$(git rev-parse main^1^)" = "$(git rev-parse main^2^)"
+
+[congrats]
+
+Well done! Remember: when Git rejects your push, don't panic - pull, resolve, push.
+
+[congrats:de]
+
+Gut gemacht! Merk dir: Wenn Git deinen Push ablehnt, keine Panik – pullen, Konflikt lösen, pushen.
+
+[solution]
+
+git commit -am "Paint it green"
+! git push
+git pull || true
+echo "The bike shed should be green with blue stripes" > file
+git add file
+git commit --no-edit
+git push

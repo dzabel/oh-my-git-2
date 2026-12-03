@@ -1,0 +1,100 @@
+title = Looking around
+title:de = Umschauen
+cards = status log diff diff-staged commit
+achievements = LOOK_AROUND DIFF_STAGED
+
+[description]
+
+In this game, you can always see what's going on in your time machine. In the real world, you have to ask Git! Three commands help you to find your way:
+
+    git status
+
+shows which files you changed, and which changes are prepared for the next commit.
+
+    git log --oneline --graph --all
+
+shows the history of all timelines.
+
+    git diff
+
+shows the changes you made, line by line. And `git diff --staged` shows the changes that are already prepared for the next commit.
+
+Somebody has been working on this shopping list. Find out what happened, and commit the change that's already prepared!
+
+[description:de]
+
+In diesem Spiel siehst du jederzeit, was in deiner Zeitmaschine passiert. In der echten Welt musst du Git fragen! Drei Befehle helfen dir bei der Orientierung:
+
+    git status
+
+zeigt, welche Dateien du geändert hast und welche Änderungen für den nächsten Commit vorbereitet sind.
+
+    git log --oneline --graph --all
+
+zeigt die Geschichte aller Zeitlinien.
+
+    git diff
+
+zeigt deine Änderungen Zeile für Zeile. Und `git diff --staged` zeigt die Änderungen, die schon für den nächsten Commit vorbereitet sind.
+
+Jemand hat an dieser Einkaufsliste gearbeitet. Finde heraus, was passiert ist, und committe die Änderung, die schon vorbereitet ist!
+
+[cli]
+
+Use these commands whenever you're unsure what's going on - `git status` even tells you which commands might help next!
+
+[cli:de]
+
+Benutze diese Befehle immer dann, wenn du unsicher bist, was gerade los ist – `git status` schlägt dir sogar vor, welche Befehle als Nächstes helfen könnten!
+
+[setup]
+
+echo "- Milk" > shopping_list
+git add .
+git commit -m "Start a shopping list"
+
+echo "- Bread" >> shopping_list
+git commit -am "Add bread"
+
+echo "- Cheese" >> shopping_list
+git add shopping_list
+
+echo "Get the bike from the repair shop!" > todo
+
+[win]
+
+# Use `git status` to see what's going on.
+#de: Benutze `git status`, um zu sehen, was los ist.
+grep -Eq '^ *git +status' .git/omg-commands
+
+# Use `git log` to look at the history.
+#de: Benutze `git log`, um dir die Geschichte anzusehen.
+grep -Eq '^ *git +log' .git/omg-commands
+
+# Use `git diff` or `git diff --staged` to look at the changes.
+#de: Benutze `git diff` oder `git diff --staged`, um dir die Änderungen anzusehen.
+grep -Eq '^ *git +diff' .git/omg-commands
+
+# Commit the prepared change (the cheese) - but not the new file.
+#de: Committe die vorbereitete Änderung (den Käse) – aber nicht die neue Datei.
+git show HEAD:shopping_list | grep -q Cheese && ! git cat-file -e HEAD:todo 2>/dev/null
+
+[congrats]
+
+Great! `git status`, `git log` and `git diff` are your compass, your map and your magnifying glass. You will use them all the time!
+
+Notice that the new file "todo" is still not part of any commit: Git calls it "untracked".
+
+[congrats:de]
+
+Klasse! `git status`, `git log` und `git diff` sind dein Kompass, deine Landkarte und deine Lupe. Du wirst sie ständig benutzen!
+
+Die neue Datei „todo“ ist übrigens noch in keinem Commit: Git nennt sie „untracked“ (nicht verfolgt).
+
+[solution]
+
+# In the game, typed commands are logged automatically.
+git status && echo "git status" >> .git/omg-commands
+git log --oneline --graph --all && echo "git log --oneline --graph --all" >> .git/omg-commands
+git diff --staged && echo "git diff --staged" >> .git/omg-commands
+git commit -m "Add cheese"

@@ -1,0 +1,24 @@
+[user]
+	email = you@time.agency
+	name = You
+[core]
+	editor = nano
+	pager = less -FRX
+[init]
+	defaultBranch = main
+[log]
+	decorate = true
+[advice]
+	detachedHead = false
+[receive]
+	denyCurrentBranch = ignore
+[commit]
+	gpgsign = false
+[push]
+	autoSetupRemote = true
+[pull]
+	rebase = false
+[protocol "file"]
+	allow = always
+[color]
+	ui = auto

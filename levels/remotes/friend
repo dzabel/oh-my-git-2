@@ -1,0 +1,90 @@
+title = Friend
+title:de = Freundschaft
+cards = pull push commit-auto
+achievements = FETCH_OR_PULL PUSH
+
+[description]
+
+Your friend added another line to your essay! Get it, add a third one and send it to them!
+
+Take turns until you have five lines!
+
+[description:de]
+
+Deine Freundin hat eine weitere Zeile zu deinem Aufsatz hinzugefügt! Hol sie dir, füg eine dritte hinzu und schick sie ihr!
+
+Wechselt euch ab, bis ihr fünf Zeilen habt!
+
+[cli]
+
+`git pull` gets the new commits of your friend, `git push` sends yours.
+
+[cli:de]
+
+`git pull` holt die neuen Commits deiner Freundin, `git push` schickt deine.
+
+[setup yours]
+
+echo "Line 1" > essay
+git add .
+git commit -m "One line"
+git push -u friend main
+
+[setup friend]
+
+git checkout main
+echo "Line 2, gnihihi" >> essay
+git commit -am "Another line"
+
+[actions friend]
+
+if test "$(git log --oneline | wc -l)" -eq 3; then
+    git reset --hard main # Necessary because the working directory isn't updated when we push to the friend.
+    echo "Line 4, blurbblubb" >> essay
+    git commit -am "Final line"
+    if test "$OMG_LANG" = de; then
+        hint "Oh super, ich habe eine vierte Zeile hinzugefügt!"
+    else
+        hint "Oh nice, I added a fourth line!"
+    fi
+fi
+
+[win]
+
+# Got the second line from your friend
+#de: Du hast die zweite Zeile deiner Freundin bekommen
+git show HEAD:essay | grep gnihihi
+
+# Got the fourth line from your friend.
+#de: Du hast die vierte Zeile deiner Freundin bekommen.
+git show HEAD:essay | grep blurbblubb
+
+[win friend]
+
+# The friend got a third line from you
+#de: Deine Freundin hat von dir eine dritte Zeile bekommen
+test "$(git show HEAD:essay | wc -l)" -ge 3
+
+# The friend got a fifth line from you
+#de: Deine Freundin hat von dir eine fünfte Zeile bekommen
+test "$(git show HEAD:essay | wc -l)" -ge 5
+
+[congrats]
+
+That's how working together with Git looks like: pull, change, commit, push - and again!
+
+[congrats:de]
+
+So sieht Zusammenarbeit mit Git aus: pullen, ändern, committen, pushen – und von vorn!
+
+[solution]
+
+git pull
+echo "Line 3" >> essay
+git commit -am "Third line"
+git push
+omg_tick
+git pull
+echo "Line 5" >> essay
+git commit -am "Fifth line"
+git push

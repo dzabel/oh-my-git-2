@@ -1,0 +1,138 @@
+title = Moving branches around
+title:de = Branches verschieben
+cards = switch switch-detach commit-auto branch-force reset-hard
+achievements = MOVE_BRANCH
+
+[description]
+
+One of your colleagues messed up here, and put the branches in the wrong timelines!
+
+You could delete and re-create these branches - but you can also directly move them to different commits:
+
+Travel to the commit where a branch should be (with `git switch --detach`), and then use
+
+    git branch -f name_of_the_branch HEAD
+
+to move the branch there.
+
+The donut branch is in the right place, but the timeline is still incomplete - make yourself actually *eat* the donut in that branch!
+
+[description:de]
+
+Ein Kollege hat hier etwas durcheinandergebracht und die Branches in die falschen Zeitlinien gesetzt!
+
+Du könntest diese Branches löschen und neu erstellen – du kannst sie aber auch direkt auf andere Commits verschieben:
+
+Reise zu dem Commit, an dem ein Branch sein sollte (mit `git switch --detach`), und benutze dann
+
+    git branch -f name_des_branches HEAD
+
+um den Branch dorthin zu verschieben.
+
+Der Branch „donut“ ist schon an der richtigen Stelle, aber die Zeitlinie ist noch nicht vollständig – sorg dafür, dass du den Donut in diesem Branch auch wirklich *isst*!
+
+[cli]
+
+Another way: switch to the branch with `git switch`, and then move it with `git reset --hard <commit>`. But be careful, `reset --hard` also throws away uncommitted changes!
+
+[cli:de]
+
+Ein anderer Weg: Wechsle mit `git switch` auf den Branch und verschiebe ihn dann mit `git reset --hard <commit>`. Aber Vorsicht: `reset --hard` wirft auch nicht committete Änderungen weg!
+
+[setup]
+
+echo "You do not have a baguette.
+
+You do not have coffee.
+
+You do not have a donut." > you
+
+git add .
+git commit -m "The Beginning"
+
+git checkout -b coffee
+echo "You have a baguette.
+
+You do not have coffee.
+
+You do not have a donut." > you
+git add .
+git commit -m "You buy a baguette"
+
+echo "You ate a baguette.
+
+You do not have coffee.
+
+You do not have a donut." > you
+git add .
+git commit -m "You eat the baguette"
+
+git checkout -b baguette main
+echo "You do not have a baguette.
+
+You have coffee.
+
+You do not have a donut." > you
+git add .
+git commit -m "You buy some coffee"
+
+echo "You do not have a baguette.
+
+You drank coffee.
+
+You do not have a donut." > you
+git add .
+git commit -m "You drink the coffee"
+
+git checkout -b donut main
+echo "You do not have a baguette.
+
+You do not have coffee.
+
+You have a donut." > you
+git add .
+git commit -m "You buy a donut"
+
+git checkout --detach main
+
+[win]
+
+# Did you eat a baguette on the baguette branch?
+#de: Hast du auf dem Branch „baguette“ ein Baguette gegessen?
+git show baguette:you | grep "You ate.*baguette"
+
+# Did you drink a coffee on the coffee branch?
+#de: Hast du auf dem Branch „coffee“ einen Kaffee getrunken?
+git show coffee:you | grep "You drank.*coffee"
+
+# Did you eat a donut on the donut branch?
+#de: Hast du auf dem Branch „donut“ einen Donut gegessen?
+git show donut:you | grep "You ate.*donut"
+
+[actions]
+
+if test "$(git rev-parse HEAD^)" = "$(git rev-parse donut)"; then
+    if test "$OMG_LANG" = de; then
+        hint "Denk daran, mit git switch auf das blaue Branch-Etikett zu wechseln, wenn der Branch mit der Zeitlinie mitwachsen soll."
+    else
+        hint "Remember to switch to the blue branch label when you want it to grow with the timeline."
+    fi
+fi
+
+[congrats]
+
+Well done! Branches are just labels pointing to commits - you can move them around however you like.
+
+[congrats:de]
+
+Gut gemacht! Branches sind nur Etiketten, die auf Commits zeigen – du kannst sie verschieben, wie du willst.
+
+[solution]
+
+coffee_commit=$(git rev-parse baguette)
+baguette_commit=$(git rev-parse coffee)
+git branch -f baguette "$baguette_commit"
+git branch -f coffee "$coffee_commit"
+git switch donut
+sed -i.bak 's/You have a donut./You ate a donut./' you && rm you.bak
+git commit -am "You eat the donut"

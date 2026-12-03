@@ -1,0 +1,113 @@
+title = Merging timelines
+title:de = Zeitlinien zusammenführen
+cards = switch-detach commit-auto merge
+achievements = MERGE
+
+[description]
+
+Here's a trick so that you can sleep a bit longer: just do all your morning activities in parallel universes, and then at the end, merge them together!
+
+[cli]
+
+To merge another timeline into your current one, type `git merge` and then the commit or branch you want to bring in.
+
+[setup]
+
+echo "You do not have a baguette.
+
+You do not have coffee.
+
+You do not have a donut." > you
+
+git add .
+git commit -m "The Beginning"
+
+echo "You have a baguette.
+
+You do not have coffee.
+
+You do not have a donut." > you
+git add .
+git commit -m "You buy a baguette"
+
+echo "You ate a baguette.
+
+You do not have coffee.
+
+You do not have a donut." > you
+git add .
+git commit -m "You eat the baguette"
+
+git checkout HEAD~2
+echo "You do not have a baguette.
+
+You have coffee.
+
+You do not have a donut." > you
+git add .
+git commit -m "You buy some coffee"
+
+echo "You do not have a baguette.
+
+You drank coffee.
+
+You do not have a donut." > you
+git add .
+git commit -m "You drink the coffee"
+
+git checkout HEAD~2
+echo "You do not have a baguette.
+
+You do not have coffee.
+
+You have a donut." > you
+git add .
+git commit -m "You buy a donut"
+
+echo "You do not have a baguette.
+
+You do not have coffee.
+
+You ate a donut." > you
+git add .
+git commit -m "You eat the donut"
+
+git checkout --detach
+git branch -D main
+
+[win]
+
+# Build a situation where you consumed a baguette, a coffee, *and* a donut.
+#de: Bau eine Situation, in der du ein Baguette, einen Kaffee *und* einen Donut verzehrt hast.
+{ git show HEAD:you | grep "You ate.*baguette"; } && { git show HEAD:you | grep "You drank.*coffee"; } && { git show HEAD:you | grep "You ate.*donut"; }
+
+# Be on a merge commit.
+#de: Sei auf einem Merge-Commit.
+test "$(git log --pretty=%P -n 1 HEAD | wc -w)" -ge 2
+
+[congrats]
+
+I wonder if you're more relaxed when you *sleep* in parallel timelines...
+
+[description:de]
+
+Hier ist ein Trick, mit dem du morgens etwas länger schlafen kannst: Erledige einfach alle Morgenaktivitäten in Paralleluniversen und führe sie am Ende zusammen (das nennt man „mergen“)!
+
+[cli:de]
+
+Um eine Zeitlinie in deine aktuelle zu mergen, tippe `git merge` und dann den Commit oder Branch, den du hineinholen willst.
+
+[congrats:de]
+
+Ich frage mich, ob man entspannter ist, wenn man in parallelen Zeitlinien *schläft* …
+
+[solution]
+
+for c in $(git cat-file --batch-all-objects --batch-check='%(objectname) %(objecttype)' | awk '$2=="commit" {print $1}'); do
+    case "$(git log -1 --format=%s "$c")" in
+        "You eat the baguette") baguette=$c ;;
+        "You drink the coffee") coffee=$c ;;
+    esac
+done
+git merge --no-edit "$baguette"
+git merge --no-edit "$coffee"

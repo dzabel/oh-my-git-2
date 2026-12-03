@@ -1,0 +1,37 @@
+title = Sandbox with three commits
+title:de = Sandkasten mit drei Commits
+cards = switch switch-detach add restore-staged restore commit merge rebase
+
+[setup]
+
+echo "You wake up." > you
+git add .
+git commit -m "The beginning"
+
+echo "You drink coffee." >> you
+git commit -am "First things first"
+
+echo "You hear a knock on the door." >> you
+git commit -am "Who's there?"
+
+git branch not_main
+
+[description]
+
+Here's a sandbox you can play around in.
+
+You can use both the playing cards, as well as the terminal. This is a real Git terminal! Fun things to try:
+
+- Make a commit that merges three timelines together at once!
+- Create and delete some tags!
+- Make a timeline that's completely independent of the rest!
+
+[description:de]
+
+Hier ist ein Sandkasten, in dem du herumprobieren kannst.
+
+Du kannst sowohl die Spielkarten als auch das Terminal benutzen. Das ist ein echtes Git-Terminal! Ein paar lustige Sachen zum Ausprobieren:
+
+- Mach einen Commit, der drei Zeitlinien auf einmal zusammenführt!
+- Erstelle ein paar Tags und lösche sie wieder!
+- Bau eine Zeitlinie, die vollständig unabhängig vom Rest ist!

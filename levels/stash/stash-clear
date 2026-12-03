@@ -1,0 +1,77 @@
+title = Clear the stash
+title:de = Den Stash leeren
+cards = stash-list stash-drop stash-clear
+achievements = STASH_CLEAR
+
+[description]
+
+To inspect your stash stack, use
+
+    git stash list
+
+Oh, you don't want to keep your stashed changes? There are way too many? Then go ahead and clear the stack with
+
+    git stash clear
+
+If you only want to discard a certain stash entry, you can use
+
+    git stash drop <stash>
+
+Clear your stash stack!
+---
+Tip: `git stash drop` without an argument removes the newest entry. You can play it several times.
+---
+Tip: Careful: dropped stash entries are hard to get back. Only clear the stash when you're sure!
+
+[description:de]
+
+Um dir deinen Stash-Stapel anzusehen, benutze
+
+    git stash list
+
+Oh, du willst deine beiseitegelegten Änderungen gar nicht behalten? Es sind viel zu viele? Dann leere den Stapel mit
+
+    git stash clear
+
+Wenn du nur einen bestimmten Eintrag verwerfen willst, benutze
+
+    git stash drop <stash>
+
+Leere deinen Stash-Stapel!
+---
+Tipp: `git stash drop` ohne Argument entfernt den neuesten Eintrag. Du kannst die Karte mehrmals spielen.
+---
+Tipp: Vorsicht: Verworfene Stash-Einträge bekommt man nur schwer zurück. Leere den Stash nur, wenn du dir sicher bist!
+
+[setup]
+
+echo "Apple Pie:" > recipe
+git add .
+git commit -m "creating a recipe"
+echo "- 4 Apples" >> recipe
+git add .
+git commit -m "Adding ingredients"
+echo "- 500g Flour" >> recipe
+git stash push
+echo "- 200g Sugar" >> recipe
+git stash push
+echo "- Pinch of Salt" >> recipe
+git stash push
+
+[win]
+
+# Clear your stash stack.
+#de: Leere deinen Stash-Stapel.
+test "$(git stash list | wc -l)" -eq 0
+
+[congrats]
+
+All clear! :)
+
+[congrats:de]
+
+Alles leer! :)
+
+[solution]
+
+git stash clear

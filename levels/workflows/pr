@@ -1,0 +1,87 @@
+title = Your first pull request
+title:de = Dein erster Pull Request
+cards = clone switch-create commit-auto push-upstream
+achievements = CLONE PULL_REQUEST
+
+[description]
+
+Your friend has a problem! This is how you'd help them in a real project:
+
+1. Get a copy of their repository with `git clone ../friend .`
+2. Create your own branch for the fix: `git switch -c solution`
+3. Fix the problem, and commit it.
+4. Push your branch: `git push -u origin solution`
+
+Then you'd open a "pull request" (on GitLab: "merge request") on the hosting platform. Your friend reviews your change, and merges it into main. In this level, your friend does that as soon as your branch arrives!
+
+[description:de]
+
+Deine Freundin hat ein Problem! So würdest du ihr in einem echten Projekt helfen:
+
+1. Hol dir mit `git clone ../friend .` eine Kopie ihres Repositorys.
+2. Erstelle einen eigenen Branch für die Korrektur: `git switch -c solution`
+3. Behebe das Problem und committe es.
+4. Pushe deinen Branch: `git push -u origin solution`
+
+Danach würdest du auf der Hosting-Plattform einen „Pull Request“ (bei GitLab: „Merge Request“) öffnen. Deine Freundin prüft deine Änderung und merged sie in main. In diesem Level macht sie das, sobald dein Branch ankommt!
+
+[cli]
+
+When you clone a repository, Git calls it "origin". `-u` remembers that your branch belongs to "origin/solution", so later, a simple `git push` or `git pull` is enough.
+
+[cli:de]
+
+Wenn du ein Repository klonst, nennt Git es „origin“. `-u` merkt sich, dass dein Branch zu „origin/solution“ gehört – später reicht dann ein einfaches `git push` oder `git pull`.
+
+[setup]
+
+rm -rf .git
+
+[setup friend]
+
+echo "2 + 3 = " > file
+git add .
+git commit -m "Initial commit"
+
+[actions friend]
+
+if git rev-parse -q --verify refs/heads/solution >/dev/null && ! git merge-base --is-ancestor solution main; then
+    git merge --no-edit solution
+    if test "$OMG_LANG" = de; then
+        hint "Danke! Ich habe mir deinen Pull Request angesehen und ihn gemergt."
+    else
+        hint "Thanks! I reviewed your pull request and merged it."
+    fi
+fi
+
+[win]
+
+# Make your fix on a branch called "solution".
+#de: Mach deine Korrektur auf einem Branch namens „solution“.
+git show solution:file | grep -q 5
+
+# Push the branch to "origin".
+#de: Pushe den Branch nach „origin“.
+git rev-parse -q --verify refs/remotes/origin/solution
+
+[win friend]
+
+# Your fix has been merged into your friend's main branch.
+#de: Deine Korrektur wurde in den main-Branch deiner Freundin gemergt.
+git show main:file | grep 5
+
+[congrats]
+
+Congratulations on your first contribution! Working on a separate branch and merging it via a pull request is how most teams work today: it gives everyone a chance to review changes before they end up in main.
+
+[congrats:de]
+
+Glückwunsch zu deinem ersten Beitrag! Auf einem eigenen Branch arbeiten und ihn per Pull Request mergen – so arbeiten heute die meisten Teams: Alle haben die Chance, Änderungen zu prüfen, bevor sie in main landen.
+
+[solution]
+
+git clone ../friend .
+git switch -c solution
+echo "2 + 3 = 5" > file
+git add . && git commit -m "Solve the math problem"
+git push -u origin solution

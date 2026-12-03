@@ -1,0 +1,65 @@
+title = Branch from the stash
+title:de = Ein Branch aus dem Stash
+cards = stash-branch stash-list switch
+achievements = STASH_BRANCH
+
+[description]
+
+You notice that your stashed changes don't really belong to the main branch - they're an experiment! You can create a new branch from your stashed changes:
+
+    git stash branch <branchname>
+
+This creates a branch at the commit where you made the stash, switches to it, applies the newest stash entry, and removes it from the stack.
+
+Create a new branch called "experiment" from the stashed changes!
+---
+Tip: Play the "git stash branch" card and type in "experiment".
+---
+Tip: Afterwards, you're on the new branch, and the flour is back in your recipe - ready to be committed there.
+
+[description:de]
+
+Dir fällt auf, dass deine beiseitegelegten Änderungen eigentlich gar nicht zum Branch main gehören – sie sind ein Experiment! Du kannst aus ihnen einen neuen Branch erstellen:
+
+    git stash branch <branchname>
+
+Das erstellt einen Branch an dem Commit, an dem du gestasht hast, wechselt auf ihn, wendet den neuesten Stash-Eintrag an und entfernt ihn vom Stapel.
+
+Erstelle aus den beiseitegelegten Änderungen einen neuen Branch namens „experiment“!
+---
+Tipp: Spiel die Karte „git stash branch“ und gib „experiment“ ein.
+---
+Tipp: Danach bist du auf dem neuen Branch, und das Mehl ist wieder in deinem Rezept – bereit, dort committet zu werden.
+
+[setup]
+
+echo "Apple Pie:" > recipe
+git add .
+git commit -m "creating a recipe"
+echo "- 4 Apples" >> recipe
+git add .
+git commit -m "Adding ingredients"
+echo "- 500g Flour" >> recipe
+git stash push
+
+[win]
+
+# Be on a new branch called "experiment".
+#de: Sei auf einem neuen Branch namens „experiment“.
+test "$(git branch --show-current)" = "experiment"
+
+# Have the stashed changes in your recipe, and an empty stash.
+#de: Hab die beiseitegelegten Änderungen in deinem Rezept und einen leeren Stash.
+grep -q "Flour" recipe && test "$(git stash list | wc -l)" -eq 0
+
+[congrats]
+
+Stashed changes are in a new branch! :)
+
+[congrats:de]
+
+Die beiseitegelegten Änderungen sind jetzt in einem neuen Branch! :)
+
+[solution]
+
+git stash branch experiment

@@ -1,0 +1,74 @@
+title = Lost in time
+title:de = Verloren in der Zeit
+cards = switch switch-detach switch-create commit-auto
+achievements = REATTACH_HEAD
+
+[description]
+
+You traveled directly to an old commit to look around (with `git switch --detach`), and then you started working there - and made two really good commits!
+
+But look: no branch is pointing to your new work. This is called a "detached HEAD". If you now switch to another branch, your new commits are not on any timeline anymore, and are hard to find again.
+
+Rescue your work: create a branch called "rescue" right where you are, and switch to it - all in one step!
+
+[description:de]
+
+Du bist direkt zu einem alten Commit gereist, um dich umzusehen (mit `git switch --detach`), und hast dann dort angefangen zu arbeiten – und zwei richtig gute Commits gemacht!
+
+Aber schau: Kein Branch zeigt auf deine neue Arbeit. Das nennt man einen „detached HEAD“ (losgelösten HEAD). Wenn du jetzt zu einem anderen Branch wechselst, liegen deine neuen Commits auf keiner Zeitlinie mehr und sind nur schwer wiederzufinden.
+
+Rette deine Arbeit: Erstelle genau dort, wo du bist, einen Branch namens „rescue“ und wechsle auf ihn – alles in einem Schritt!
+
+[cli]
+
+    git switch -c rescue
+
+creates a new branch at the current commit, and switches to it. (`-c` stands for "create".)
+
+[cli:de]
+
+    git switch -c rescue
+
+erstellt einen neuen Branch am aktuellen Commit und wechselt auf ihn. (`-c` steht für „create“, also erstellen.)
+
+[setup]
+
+echo "A recipe for pancakes." > recipe
+git add .
+git commit -m "Start a recipe"
+echo "- 2 eggs" >> recipe
+git commit -am "Add eggs"
+echo "- 1 apple" >> recipe
+git commit -am "Add an apple"
+
+git switch --detach HEAD~1
+echo "- 200g flour" >> recipe
+git commit -am "Add flour"
+echo "- 300ml milk" >> recipe
+git commit -am "Add milk"
+
+[win]
+
+# Create a branch called "rescue" that contains your two new commits.
+#de: Erstelle einen Branch namens „rescue“, der deine zwei neuen Commits enthält.
+git show rescue:recipe | grep -q "milk" && git show rescue:recipe | grep -q "flour"
+
+# Be on the "rescue" branch.
+#de: Sei auf dem Branch „rescue“.
+test "$(git branch --show-current)" = "rescue"
+
+[congrats]
+
+Saved! Whenever Git tells you that you're in "detached HEAD" state, and you want to keep what you do there, create a branch with `git switch -c`.
+
+And if you've already left: `git reflog` can help you find lost commits again. We will learn about it later!
+
+[congrats:de]
+
+Gerettet! Immer wenn Git dir sagt, dass du im Zustand „detached HEAD“ bist, und du behalten willst, was du dort machst, erstelle einen Branch mit `git switch -c`.
+
+Und falls du schon weg bist: `git reflog` hilft dir, verlorene Commits wiederzufinden. Das lernen wir später!
+
+[solution]
+
+git switch -c rescue

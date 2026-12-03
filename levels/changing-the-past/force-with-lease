@@ -1,0 +1,82 @@
+title = The golden rule
+title:de = Die goldene Regel
+cards = fetch rebase push push-force-with-lease
+achievements = SAFE_FORCE_PUSH
+
+[description]
+
+Rebasing changes history: it creates *new* commits, and throws the old ones away. That's why there's a golden rule:
+
+**Never rewrite commits that others are already building upon** - like the main branch of your team!
+
+But on your own feature branch, it's fine. Here, you've already pushed your "feature" branch to your team. In the meantime, someone added a fix to main. Get it with `git fetch`, and put your feature on top of the newest main with `git rebase team/main`.
+
+Then, push your branch again. A normal push will be rejected, because the history changed. Use
+
+    git push --force-with-lease
+
+It overwrites your branch on the remote - but only if nobody else pushed to it in the meantime. That's much safer than `git push --force`!
+
+[description:de]
+
+Rebasen verändert die Geschichte: Es erzeugt *neue* Commits und wirft die alten weg. Deshalb gibt es eine goldene Regel:
+
+**Schreib niemals Commits um, auf denen andere schon aufbauen** – zum Beispiel den main-Branch deines Teams!
+
+Auf deinem eigenen Feature-Branch ist das aber in Ordnung. Hier hast du deinen Branch „feature“ schon zu deinem Team gepusht. In der Zwischenzeit hat jemand einen Fix zu main hinzugefügt. Hol ihn dir mit `git fetch` und setze dein Feature mit `git rebase team/main` oben auf den neuesten Stand von main.
+
+Dann pushe deinen Branch erneut. Ein normaler Push wird abgelehnt, weil sich die Geschichte geändert hat. Benutze
+
+    git push --force-with-lease
+
+Damit überschreibst du deinen Branch auf dem Remote – aber nur, wenn in der Zwischenzeit niemand sonst etwas darauf gepusht hat. Das ist viel sicherer als `git push --force`!
+
+[setup yours]
+
+echo "A time machine app." > app
+git add .
+git commit -m "Initial commit"
+git push team main
+
+git switch -c feature
+echo "Shows the current year." > clock
+git add clock
+git commit -m "Add a clock"
+git push -u team feature
+
+[setup team]
+
+git reset --hard main
+echo "A time machine app, now without typos." > app
+git commit -am "Fix a typo"
+
+[win]
+
+# Put your feature on top of the team's newest main.
+#de: Setz dein Feature oben auf den neuesten main-Stand des Teams.
+git merge-base --is-ancestor team/main feature && git log -1 --format=%s team/main | grep -q "typo"
+
+[win team]
+
+# The team's feature branch contains the rebased feature.
+#de: Der feature-Branch im Team enthält das gerebaste Feature.
+git merge-base --is-ancestor main feature && git cat-file -e feature:clock
+
+# The team's main branch was not changed.
+#de: Der main-Branch des Teams wurde nicht verändert.
+test "$(git log -1 --format=%s main)" = "Fix a typo"
+
+[congrats]
+
+Perfect! Rewriting history is a powerful tool - use it on your own branches, and never on shared ones.
+
+[congrats:de]
+
+Perfekt! Geschichte umzuschreiben ist ein mächtiges Werkzeug – benutze es auf deinen eigenen Branches, aber niemals auf gemeinsam genutzten.
+
+[solution]
+
+git fetch team
+git rebase team/main
+! git push
+git push --force-with-lease

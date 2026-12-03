@@ -5,12 +5,45 @@
     import BattleSvelte from "./Battle.svelte"
     import Path from "./Path.svelte"
     import WinSvelte from "./Win.svelte"
+    import LevelSelect from "./LevelSelect.svelte"
+    import LevelView from "./LevelView.svelte"
+    import AchievementOverview from "./AchievementOverview.svelte"
     import {LinuxBrowserShell} from "linux-browser-shell"
 
     import {Battle, Adventure, Decision, Win} from "./cards.ts"
+    import {language, initLanguage} from "./i18n.ts"
+    import {loadChapters, Level} from "./levels/level.ts"
+    import {writeFile, PROFILE, LEVEL_ROOT} from "./levels/engine.ts"
+    import gitconfig from "./levels/gitconfig?raw"
 
     let shell: LinuxBrowserShell
     let adventure: Adventure
+
+    // Which screen is shown: "levels", "level", "achievements" or "game".
+    let screen = "levels"
+    let currentLevel: Level | null = null
+
+    // The levels are loaded in the current language.
+    $: chapters = loadChapters($language)
+
+    // When the language changes, show the same level in the new language.
+    $: if (currentLevel) {
+        let id = currentLevel.id()
+        let level = chapters.flatMap((c) => c.levels).find((l) => l.id() === id)
+        if (level && level !== currentLevel) {
+            currentLevel = level
+        }
+    }
+
+    function nextLevel() {
+        let levels = chapters.flatMap((c) => c.levels)
+        let index = levels.findIndex((l) => l.id() === currentLevel?.id())
+        if (index >= 0 && index + 1 < levels.length) {
+            currentLevel = levels[index + 1]
+        } else {
+            screen = "levels"
+        }
+    }
 
     let loadingProgress = 0
 
@@ -21,6 +54,7 @@
 
     onMount(() => {
         transformToFitScreen()
+        initLanguage()
 
         shell = new LinuxBrowserShell({
             wasm: "./v86/v86.wasm",
@@ -32,10 +66,10 @@
         })
         ;(window as any)["shell"] = shell
 
-        shell.boot(/*updateProgress*/).then(() => {
-            loadingProgress = 100
+        shell.boot(/*updateProgress*/).then(async () => {
             //shell.setKeyboardActive(false)
-            runGitConfigureCommands()
+            await runGitConfigureCommands()
+            loadingProgress = 100
             adventure = new Adventure((_) => {
                 // The next event was entered!
                 adventure = adventure
@@ -47,17 +81,15 @@
 
     async function runGitConfigureCommands() {
         let backgroundTerminal = shell.getTerminal(0)
-        await backgroundTerminal.putFile("~/.gitconfig", [
-            "[init]",
-            "    defaultBranch = main",
-            "[push]",
-            "    autoSetupRemote = true",
-            "[user]",
-            "    name = You",
-            "    email = mail@example.com",
-            "[color]",
-            "    ui = always",
-        ])
+        // A prompt that doesn't appear in normal output (like "# " would).
+        await backgroundTerminal.setPrompt("omg-background$ ")
+        await backgroundTerminal.run("export GIT_PAGER=cat PAGER=cat")
+        await backgroundTerminal.run(`mkdir -p ${LEVEL_ROOT}/bin`)
+        await writeFile(backgroundTerminal, "~/.gitconfig", gitconfig)
+        await writeFile(backgroundTerminal, `${LEVEL_ROOT}/profile`, PROFILE)
+
+        let foregroundTerminal = shell.getTerminal(1)
+        await foregroundTerminal.send(`. ${LEVEL_ROOT}/profile && clear\n`)
     }
 
     function decisionMade(event: CustomEvent) {
@@ -106,8 +138,32 @@
     {#if loadingProgress < 100}
         <div id="progress"><span>{Math.round(loadingProgress)}%</span></div>
     {:else}
-        <Menu />
-        {#if adventure}
+        <Menu
+            {screen}
+            on:navigate={(e) => {
+                screen = e.detail
+            }}
+        />
+        {#if screen === "levels"}
+            <LevelSelect
+                {chapters}
+                on:openLevel={(e) => {
+                    currentLevel = e.detail
+                    screen = "level"
+                }}
+            />
+        {:else if screen === "level" && currentLevel}
+            {#key currentLevel.id()}
+                <LevelView
+                    level={currentLevel}
+                    backgroundTerminal={shell.getTerminal(0)}
+                    foregroundTerminal={shell.getTerminal(1)}
+                    on:nextLevel={nextLevel}
+                />
+            {/key}
+        {:else if screen === "achievements"}
+            <AchievementOverview {chapters} />
+        {:else if adventure}
             {#if adventure.state instanceof Battle}
                 <BattleSvelte
                     battle={adventure.state}

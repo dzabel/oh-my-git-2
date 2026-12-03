@@ -1,0 +1,84 @@
+title = Branches grow with you!
+title:de = Branches wachsen mit dir!
+cards = switch switch-detach commit-auto branch
+achievements = COMMIT_ON_BRANCH
+
+[description]
+
+Note that there are two options to "travel to the end of a timeline":
+
+First, you can directly travel to the commit, like we've done it before (`git switch --detach`).
+
+And second, you can travel to the branch label (`git switch`). In this case, when you make a new commit, the branch will grow with you, and still point at the end of the timeline!
+
+[description:de]
+
+Es gibt zwei Möglichkeiten, „zum Ende einer Zeitlinie zu reisen“:
+
+Erstens kannst du direkt zum Commit reisen, so wie wir es bisher gemacht haben (`git switch --detach`).
+
+Und zweitens kannst du zum Branch-Etikett reisen (`git switch`). Wenn du dann einen neuen Commit machst, wächst der Branch mit dir mit und zeigt weiterhin auf das Ende der Zeitlinie!
+
+[cli]
+
+To travel to a branch, type `git switch name_of_the_branch`.
+
+And to travel to the last commit, type `git switch --detach name_of_the_branch`.
+
+[cli:de]
+
+Um zu einem Branch zu reisen, tippe `git switch name_des_branches`.
+
+Und um zum letzten Commit zu reisen, tippe `git switch --detach name_des_branches`.
+
+[setup]
+
+echo "You wrap the birthday present, and grab your concert ticket." > you
+git add .
+git commit -m "Evening preparations"
+echo "You go to the birthday party!" >> you
+git add .
+git commit -m "Go to the birthday"
+git branch birthday
+
+git checkout HEAD~1
+echo "You go to the concert!" > you
+git add .
+git commit -m "Go to the concert"
+git branch concert
+
+git checkout HEAD~1
+
+git branch -D main
+
+[win]
+
+# Travel directly to the last yellow commit of the birthday timeline, make a change to 'you', and make a commit
+#de: Reise direkt zum letzten gelben Commit der Geburtstags-Zeitlinie, ändere 'you' und mach einen Commit
+for commit in $(git cat-file --batch-check='%(objectname) %(objecttype)' --batch-all-objects | grep 'commit$' | cut -f1 -d' '); do
+    if test $(git rev-parse $commit^) = $(git rev-parse birthday); then
+        return 0
+    fi
+done
+return 1
+
+# Travel to the blue 'concert' branch, make a change to 'you', and a commit.
+#de: Reise zum blauen Branch 'concert', ändere 'you' und mach einen Commit.
+git show concert^ | grep "Go to the concert"
+
+[congrats]
+
+Did you notice the difference? When you were on the 'concert' branch, it moved forward with your new commit. The commit you made "detached" is not on any branch - that's why Git calls this state a "detached HEAD".
+
+[congrats:de]
+
+Hast du den Unterschied bemerkt? Als du auf dem Branch 'concert' warst, ist er mit deinem neuen Commit mitgewandert. Der Commit, den du „detached“ gemacht hast, liegt auf keinem Branch – deshalb nennt Git diesen Zustand „detached HEAD“ (losgelöster HEAD).
+
+[solution]
+
+git switch --detach birthday
+echo "You dance all night." >> you
+git commit -am "Dance"
+git switch concert
+echo "You sing along." >> you
+git commit -am "Sing"

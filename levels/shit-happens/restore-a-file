@@ -1,0 +1,59 @@
+title = Restore a deleted file
+title:de = Eine gelöschte Datei wiederherstellen
+cards = restore
+achievements = RESTORE_FROM_INDEX
+
+[description]
+
+Oops - you deleted the "essay" file, which you worked on all night!
+
+Luckily, Git is here to help! You can use `git restore` to get the file back!
+
+[description:de]
+
+Hoppla – du hast die Datei „essay“ gelöscht, an der du die ganze Nacht gearbeitet hast!
+
+Zum Glück hilft dir Git! Mit `git restore` bekommst du die Datei zurück!
+
+[cli]
+
+    git restore essay
+
+restores the file from the index. You will also often see the older command `git checkout -- essay` for this.
+
+[cli:de]
+
+    git restore essay
+
+stellt die Datei aus dem Index wieder her. Häufig wirst du dafür auch den älteren Befehl `git checkout -- essay` sehen.
+
+[setup]
+
+echo important > essay
+git add .
+git commit -m "Initial commit"
+echo "important content" > essay
+git commit -am "Improve essay"
+rm essay
+
+[win]
+
+# Restore the essay to contain "important content"
+#de: Stelle den Aufsatz wieder her, sodass er „important content“ enthält
+test "$(cat essay)" = "important content"
+
+[congrats]
+
+Phew! As long as a file has been committed (or added to the index), Git can bring it back.
+
+`git restore` can also throw away changes you made to a file - but careful: those uncommitted changes are then gone for good!
+
+[congrats:de]
+
+Puh! Solange eine Datei committet (oder zum Index hinzugefügt) wurde, kann Git sie zurückholen.
+
+`git restore` kann auch Änderungen verwerfen, die du an einer Datei gemacht hast – aber Vorsicht: Diese nicht committeten Änderungen sind dann endgültig weg!
+
+[solution]
+
+git restore essay

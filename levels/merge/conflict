@@ -1,0 +1,81 @@
+title = Contradictions
+title:de = Widersprüche
+cards = switch commit-auto merge merge-abort
+achievements = MERGE_CONFLILCT RESOLVE_CONFLICT
+
+[description]
+
+Sometimes, timelines will contradict each other.
+
+For example, in this case, one of our clients wants these timelines merged, but they ate different things for breakfast in both timelines.
+
+Try to merge them together! You'll notice that there will be a conflict! The time machine will leave it up to you how to proceed: you can edit the problematic item, it will show you the conflicting sections. You can keep either of the two versions - or create a combination of them! Remove the >>>, <<<, and === markers, and make a new commit to finalize the merge!
+
+Let your finalized timeline be the "main" one.
+
+[cli]
+
+If you notice halfway through that you'd rather start over, `git merge --abort` brings you back to the state before the merge.
+
+[setup]
+
+echo "Just woke up. Is hungry." > sam
+git add .
+git commit -m "The beginning"
+
+git checkout -b pancakes
+echo "Had blueberry pancakes with maple syrup for breakfast." > sam
+git add .
+git commit -m "Pancakes!"
+
+echo "
+Is at work." >> sam
+git commit -am "Go to work"
+
+git checkout -b muesli main
+echo "Had muesli with oats and strawberries for breakfast." > sam
+git add .
+git commit -m "Muesli!"
+
+echo "
+Is at work." >> sam
+git commit -am "Go to work"
+
+git checkout main
+
+[win]
+
+# Make a breakfast compromise in the 'main' branch.
+#de: Finde im Branch 'main' einen Frühstücks-Kompromiss.
+git rev-parse main^ && test "$(git rev-parse main^1^^)" = "$(git rev-parse main^2^^)"
+
+[congrats]
+
+Yum, that sounds like a good breakfast!
+
+[description:de]
+
+Manchmal widersprechen sich Zeitlinien.
+
+In diesem Fall möchte zum Beispiel einer unserer Kunden, dass diese Zeitlinien zusammengeführt werden – aber in beiden hat er etwas anderes gefrühstückt.
+
+Versuch, sie zu mergen! Du wirst merken, dass es einen Konflikt gibt! Die Zeitmaschine überlässt es dir, wie es weitergeht: Bearbeite die betroffene Datei, sie zeigt dir die widersprüchlichen Abschnitte. Du kannst eine der beiden Versionen behalten – oder eine Kombination daraus bauen! Entferne die Markierungen >>>, <<< und === und mach einen neuen Commit, um den Merge abzuschließen!
+
+Deine fertige Zeitlinie soll die „main“-Zeitlinie sein.
+
+[cli:de]
+
+Wenn du mittendrin merkst, dass du lieber neu anfangen willst, bringt dich `git merge --abort` zurück zum Zustand vor dem Merge.
+
+[congrats:de]
+
+Lecker, das klingt nach einem guten Frühstück!
+
+[solution]
+
+git merge pancakes
+git merge muesli || true
+omg_tick
+printf 'Had pancakes and muesli for breakfast.\n\nIs at work.\n' > sam
+git add sam
+git commit --no-edit

@@ -1,0 +1,100 @@
+title = Make parallel commits
+title:de = Parallele Commits
+cards = switch-detach commit-auto
+
+[description]
+
+Did you know that creating parallel timelines is perfectly legal and safe? It's true!
+
+Can you find out when things went wrong in this zoo? Then, go back to the last good commit and create a parallel universe where everyone is happy!
+
+[description:de]
+
+Wusstest du, dass es völlig legal und sicher ist, parallele Zeitlinien zu erschaffen? Ganz ehrlich!
+
+Findest du heraus, wann in diesem Zoo etwas schiefgelaufen ist? Dann reise zurück zum letzten guten Commit und erschaffe ein Paralleluniversum, in dem alle glücklich sind!
+
+[cli]
+
+The blue animal represents a concept known as the "HEAD pointer" in Git: It shows you which commit is the current one.
+
+Here's a cool trick to go to the previous commit:
+
+    git switch --detach HEAD^
+
+You can also go back two commits by typing, for example:
+
+    git switch --detach HEAD~2
+
+[cli:de]
+
+Das blaue Tier steht für ein Konzept, das in Git „HEAD-Zeiger“ heißt: Es zeigt dir, welcher Commit gerade der aktuelle ist.
+
+Hier ist ein cooler Trick, um zum vorherigen Commit zu gelangen:
+
+    git switch --detach HEAD^
+
+Du kannst auch zwei Commits zurückgehen, zum Beispiel mit:
+
+    git switch --detach HEAD~2
+
+[setup]
+
+mkdir cage
+echo "Looks very hungry." > cage/lion
+
+echo "A small child.
+It really loves cats!" > child
+git add .
+git commit -m "The beginning"
+
+echo "It's holding a lollipop." >> child
+git commit -am "The child buys something"
+
+mv child cage
+git add .
+git commit -m "The child climbs somewhere"
+
+git rm cage/child
+echo "Looks happy. :)" > cage/lion
+git add .
+git commit -m "Oh no"
+
+echo "It's sleeping." > cage/lion
+git add .
+git commit -m "Nap time!"
+
+git checkout --detach
+git branch -d main
+
+[win]
+
+# Make sure that the child is happy.
+#de: Sorg dafür, dass das Kind glücklich ist.
+git ls-tree --name-only -r HEAD | grep child
+
+# Make sure that the lion gets something to eat.
+#de: Sorg dafür, dass der Löwe etwas zu fressen bekommt.
+git show HEAD:cage/lion | grep -v "very hungry"
+
+[congrats]
+
+Whew, good job! This seems like a *much* better outcome.
+
+Feel free to add more parallel timelines, or make them longer.
+
+If you're ready, our next mission is already waiting...
+
+[congrats:de]
+
+Puh, gut gemacht! Das scheint ein *viel* besserer Ausgang zu sein.
+
+Erschaffe gern noch mehr parallele Zeitlinien oder mach sie länger.
+
+Wenn du bereit bist: Unsere nächste Mission wartet schon …
+
+[solution]
+
+git switch --detach HEAD~3
+echo "Had a lollipop, and is very full." > cage/lion
+git add . && git commit -m "The lion gets the lollipop"
