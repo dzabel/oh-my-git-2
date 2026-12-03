@@ -139,7 +139,7 @@ msgstr "Räume Branches auf, die es auf dem Remote nicht mehr gibt"
 
 #: src/Win.svelte:29
 msgid "Cleaning up after yourself"
-msgstr "Hinter sich aufräümen"
+msgstr "Hinter sich aufräumen"
 
 #: src/achievements.ts:459
 msgid "Clone a repository"
