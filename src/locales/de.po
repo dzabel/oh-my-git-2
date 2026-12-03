@@ -14,98 +14,170 @@ msgstr ""
 "X-Generator: Poedit 3.3.2\n"
 
 #: src/cards.ts:395
-msgid " and "
-msgstr " und "
+#~ msgid " and "
+#~ msgstr " und "
 
 #: src/cards.ts:1441
-msgid "{0} dealt {1} damage to the enemy player."
-msgstr "{0} fügte dem gegnerischen Spieler {1} Schaden zu."
+#~ msgid "{0} dealt {1} damage to the enemy player."
+#~ msgstr "{0} fügte dem gegnerischen Spieler {1} Schaden zu."
 
 #: src/cards.ts:251
-msgid "{0} equal to {1}"
-msgstr "soviel {0} wie {1}"
+#~ msgid "{0} equal to {1}"
+#~ msgstr "soviel {0} wie {1}"
+
+#: src/AchievementOverview.svelte:44
+msgid "{0} of {1} achievements unlocked."
+msgstr "{0} von {1} Achievements freigeschaltet."
 
 #: src/cards.ts:356
-msgid "{num, plural, one {draw a card} other {draw # cards}}"
-msgstr "{num, plural, one {ziehe eine Karte} other {ziehe # Karten}}"
+#~ msgid "{num, plural, one {draw a card} other {draw # cards}}"
+#~ msgstr "{num, plural, one {ziehe eine Karte} other {ziehe # Karten}}"
+
+#: src/Menu.svelte:33
+msgid "Achievements"
+msgstr "Achievements"
+
+#: src/LevelView.svelte:237
+msgid "Achievements in this level"
+msgstr "Achievements in diesem Level"
 
 #: src/cards.ts:558
 #~ msgid "Add"
 #~ msgstr "Hinzufügen"
 
 #: src/cards.ts:311
-msgid "add a {0} to your hand"
-msgstr "füge {0} deiner Hand hinzu"
+#~ msgid "add a {0} to your hand"
+#~ msgstr "füge {0} deiner Hand hinzu"
 
 #: src/cards.ts:1107
-msgid "Add a card to your deck!"
-msgstr "Füge deinem Deck eine Karte hinzu!"
+#~ msgid "Add a card to your deck!"
+#~ msgstr "Füge deinem Deck eine Karte hinzu!"
 
 #: src/cards.ts:564
 #~ msgid "Add all"
 #~ msgstr "Alle hinzufügen"
 
-#: src/cards.ts:318
-msgid "Added a {0} to your hand."
-msgstr "{0} wurde deiner Hand hinzugefügt."
+#: src/cards.ts:483
+msgid "Add all changes to the index, and make a commit with your message."
+msgstr "Füge alle Änderungen zum Index hinzu und mach einen Commit mit deiner Nachricht."
 
-#: src/Win.svelte:28
+#: src/cards.ts:381
+msgid "Add changed files to the index and commit."
+msgstr "Füge geänderte Dateien zum Index hinzu und committe sie."
+
+#: src/cards.ts:318
+#~ msgid "Added a {0} to your hand."
+#~ msgstr "{0} wurde deiner Hand hinzugefügt."
+
+#: src/Win.svelte:30
 msgid "Advanced Git magic"
 msgstr "Fortgeschrittene Git-Magie"
 
-#: src/cards.ts:1402
+#: src/cards.ts:308
+msgid "Append a random string to a file in the working directory."
+msgstr "Hänge einen zufälligen Text an eine Datei im Arbeitsverzeichnis an."
+
+#: src/cards.ts:657
+msgid "Apply the last stashed changes, but keep them in the stash."
+msgstr "Wende die zuletzt gestashten Änderungen an, aber behalte sie im Stash."
+
+#: src/achievements.ts:364
+msgid "Attach your detached HEAD to a branch again"
+msgstr "Hänge deinen losgelösten HEAD wieder an einen Branch"
+
+#: src/cards.ts:1036
 msgid "Automatically creating a commit."
 msgstr "Erstelle automatisch einen Commit."
 
 #: src/cards.ts:761
-msgid "Bandaid"
-msgstr "Pflaster"
+#~ msgid "Bandaid"
+#~ msgstr "Pflaster"
 
-#: src/Win.svelte:42
+#: src/progress.ts:58
+msgid "Bisect"
+msgstr "Bisect"
+
+#: src/Win.svelte:36
 msgid "bleeptrack & blinry"
 msgstr "bleeptrack & blinry"
 
 #: src/cards.ts:524
-msgid "Blob Eater"
-msgstr "Blobfresser"
+#~ msgid "Blob Eater"
+#~ msgstr "Blobfresser"
 
 #: src/cards.ts:643
 #~ msgid "Branch"
 #~ msgstr "Branch"
 
+#: src/progress.ts:51
+msgid "Branches"
+msgstr "Branches"
+
+#: src/achievements.ts:543
+msgid "Change the last commit (amend)"
+msgstr "Ändere den letzten Commit (amend)"
+
+#: src/achievements.ts:512
+msgid "Change the order of commits with an interactive rebase"
+msgstr "Ändere die Reihenfolge von Commits mit einem interaktiven Rebase"
+
+#: src/progress.ts:55
+msgid "Changing the past"
+msgstr "Die Vergangenheit ändern"
+
+#: src/LevelSelect.svelte:35
+msgid "Chapter mastered"
+msgstr "Kapitel gemeistert"
+
 #: src/cards.ts:655
 #~ msgid "Checkout"
 #~ msgstr "Checkout"
 
-#: src/Win.svelte:27
+#: src/achievements.ts:485
+msgid "Clean up branches that are gone on the remote"
+msgstr "Räume Branches auf, die es auf dem Remote nicht mehr gibt"
+
+#: src/Win.svelte:29
 msgid "Cleaning up after yourself"
 msgstr "Hinter sich aufräümen"
 
+#: src/achievements.ts:459
+msgid "Clone a repository"
+msgstr "Klone ein Repository"
+
 #: src/cards.ts:548
-msgid "Clone Warrior"
-msgstr "Klonkrieger"
+#~ msgid "Clone Warrior"
+#~ msgstr "Klonkrieger"
 
 #: src/cards.ts:580
-msgid "Collab Centaur"
-msgstr "Zusammenarbeitszentaur"
+#~ msgid "Collab Centaur"
+#~ msgstr "Zusammenarbeitszentaur"
 
-#: src/cards.ts:1384
+#: src/achievements.ts:439
+msgid "Combine your changes with someone else's, and push the result"
+msgstr "Führe deine Änderungen mit denen von jemand anderem zusammen und pushe das Ergebnis"
+
+#: src/cards.ts:1018
 msgid "Command failed: {0}"
 msgstr "Befehl fehlgeschlagen: {0}"
 
-#: src/cards.ts:584
-#~ msgid "Commit"
-#~ msgstr "Committen"
+#: src/cards.ts:375
+msgid "Commit"
+msgstr "Committen"
 
 #: src/cards.ts:590
 #~ msgid "Commit all"
 #~ msgstr "Alles committen"
 
 #: src/Hand.svelte:66
-msgid "Commit!"
-msgstr "Commit!"
+#~ msgid "Commit!"
+#~ msgstr "Commit!"
 
-#: src/cards.ts:689
+#: src/cards.ts:555
+msgid "Continue a rebase after you resolved a conflict."
+msgstr "Setze einen Rebase fort, nachdem du einen Konflikt gelöst hast."
+
+#: src/cards.ts:405
 msgid "Convert working directory and index into stash commits. Then, reset them to the HEAD commit."
 msgstr "Verwandele Arbeitsverzeichnis und Index in Stash-Commits. Setze sie dann auf den HEAD-Commit zurück."
 
@@ -114,62 +186,156 @@ msgstr "Verwandele Arbeitsverzeichnis und Index in Stash-Commits. Setze sie dann
 #~ msgstr "Kopieren"
 
 #: src/cards.ts:671
-msgid "Copy a card from one working directory slot to another."
-msgstr "Kopiere eine Karte von einem Arbeitsverzeichnis-Slot zu einem anderen."
+#~ msgid "Copy a card from one working directory slot to another."
+#~ msgstr "Kopiere eine Karte von einem Arbeitsverzeichnis-Slot zu einem anderen."
 
 #: src/cards.ts:645
-msgid "Copy a card from the HEAD commit to the index."
-msgstr "Kopiere eine Karte aus dem HEAD-Commit in den Index."
+#~ msgid "Copy a card from the HEAD commit to the index."
+#~ msgstr "Kopiere eine Karte aus dem HEAD-Commit in den Index."
 
 #: src/cards.ts:627
-msgid "Copy a card from the index to the working directory."
-msgstr "Kopiere eine Karte aus dem Index ins Arbeitsverzeichnis."
+#~ msgid "Copy a card from the index to the working directory."
+#~ msgstr "Kopiere eine Karte aus dem Index ins Arbeitsverzeichnis."
 
 #: src/cards.ts:651
-msgid "Copy a card from the specified commit to the index."
-msgstr "Kopiere eine Karte aus dem angegebenen Commit in den Index."
+#~ msgid "Copy a card from the specified commit to the index."
+#~ msgstr "Kopiere eine Karte aus dem angegebenen Commit in den Index."
 
 #: src/cards.ts:639
-msgid "Copy a card from the specified commit to the working directory."
-msgstr "Kopiere eine Karte aus dem angegebenen Commit ins Arbeitsverzeichnis."
+#~ msgid "Copy a card from the specified commit to the working directory."
+#~ msgstr "Kopiere eine Karte aus dem angegebenen Commit ins Arbeitsverzeichnis."
 
 #: src/cards.ts:607
-msgid "Copy a card from the working directory to the index."
-msgstr "Kopiere eine Karte aus dem Arbeitsverzeichnis in den Index."
+#~ msgid "Copy a card from the working directory to the index."
+#~ msgstr "Kopiere eine Karte aus dem Arbeitsverzeichnis in den Index."
+
+#: src/cards.ts:363
+msgid "Copy a file from the HEAD commit to the index."
+msgstr "Kopiere eine Datei aus dem HEAD-Commit in den Index."
+
+#: src/cards.ts:345
+msgid "Copy a file from the index to the working directory."
+msgstr "Kopiere eine Datei aus dem Index ins Arbeitsverzeichnis."
+
+#: src/cards.ts:369
+msgid "Copy a file from the specified commit to the index."
+msgstr "Kopiere eine Datei aus dem angegebenen Commit in den Index."
+
+#: src/cards.ts:357
+msgid "Copy a file from the specified commit to the working directory."
+msgstr "Kopiere eine Datei aus dem angegebenen Commit ins Arbeitsverzeichnis."
+
+#: src/cards.ts:321
+msgid "Copy a file from the working directory to the index."
+msgstr "Kopiere eine Datei aus dem Arbeitsverzeichnis in den Index."
+
+#: src/cards.ts:495
+msgid "Copy a repository, including its whole history, into the current directory."
+msgstr "Kopiere ein Repository mit seiner ganzen Geschichte ins aktuelle Verzeichnis."
 
 #: src/cards.ts:633
-msgid "Copy all cards from the index to the working directory."
-msgstr "Kopiere alle Karten aus dem Index ins Arbeitsverzeichnis."
+#~ msgid "Copy all cards from the index to the working directory."
+#~ msgstr "Kopiere alle Karten aus dem Index ins Arbeitsverzeichnis."
 
 #: src/cards.ts:614
-msgid "Copy all cards from the working directory to the index."
-msgstr "Kopiere alle Karten aus dem Arbeitsverzeichnis in den Index."
+#~ msgid "Copy all cards from the working directory to the index."
+#~ msgstr "Kopiere alle Karten aus dem Arbeitsverzeichnis in den Index."
 
-#: src/cards.ts:701
+#: src/cards.ts:351
+msgid "Copy all files from the index to the working directory."
+msgstr "Kopiere alle Dateien aus dem Index ins Arbeitsverzeichnis."
+
+#: src/cards.ts:327
+msgid "Copy all files from the working directory to the index."
+msgstr "Kopiere alle Dateien aus dem Arbeitsverzeichnis in den Index."
+
+#: src/cards.ts:573
+msgid "Copy the changes of a commit on top of HEAD."
+msgstr "Kopiere die Änderungen eines Commits auf HEAD."
+
+#: src/cards.ts:549
+msgid "Copy the commits of the current branch on top of another commit."
+msgstr "Kopiere die Commits des aktuellen Branches auf einen anderen Commit."
+
+#: src/cards.ts:513
+msgid "Create a new branch at the HEAD commit, and switch to it."
+msgstr "Erstelle einen neuen Branch beim HEAD-Commit und wechsle zu ihm."
+
+#: src/cards.ts:417
+#: src/cards.ts:705
 msgid "Create a new branch at the HEAD commit."
 msgstr "Erstelle am HEAD-Commit einen neuen Branch."
 
-#: src/cards.ts:708
+#: src/cards.ts:675
+msgid "Create a new branch from the last stashed changes."
+msgstr "Erstelle einen neuen Branch aus den zuletzt gestashten Änderungen."
+
+#: src/cards.ts:302
+msgid "Create a new file in the working directory."
+msgstr "Erstelle eine neue Datei im Arbeitsverzeichnis."
+
+#: src/achievements.ts:299
+msgid "Create a new repository"
+msgstr "Erstelle ein neues Repository"
+
+#: src/cards.ts:423
+#: src/cards.ts:711
 msgid "Create a new tag at the HEAD commit."
 msgstr "Erstelle am HEAD-Commit einen neuen Tag."
 
-#: src/Win.svelte:24
+#: src/cards.ts:489
+msgid "Create a new, empty Git repository in the current directory."
+msgstr "Erstelle ein neues, leeres Git-Repository im aktuellen Verzeichnis."
+
+#: src/cards.ts:296
+msgid "Create an empty file in the working directory."
+msgstr "Erstelle eine leere Datei im Arbeitsverzeichnis."
+
+#: src/achievements.ts:334
+msgid "Create branches"
+msgstr "Erstelle Branches"
+
+#: src/achievements.ts:396
+msgid "Create merge commits"
+msgstr "Erstelle Merge-Commits"
+
+#: src/Win.svelte:26
 msgid "Creating and cloning repositories"
 msgstr "Erstellen und Klonen von Repositories"
 
-#: src/Win.svelte:43
+#: src/Win.svelte:37
 msgid "Date: {0}"
 msgstr "Datum: {0}"
 
+#: src/cards.ts:531
+msgid "Delete a branch, even if its commits are not merged. Careful!"
+msgstr "Lösche einen Branch, auch wenn seine Commits nicht gemergt sind. Vorsicht!"
+
+#: src/cards.ts:525
+msgid "Delete a branch. Git refuses if its commits are not merged yet."
+msgstr "Lösche einen Branch. Git weigert sich, wenn seine Commits noch nicht gemergt sind."
+
 #: src/cards.ts:330
-msgid "delete a random enemy"
-msgstr "lösche einen zufälligen Gegner"
+#~ msgid "delete a random enemy"
+#~ msgstr "lösche einen zufälligen Gegner"
+
+#: src/cards.ts:429
+msgid "Delete a tag."
+msgstr "Lösche einen Tag."
+
+#: src/achievements.ts:374
+msgid "Delete branches"
+msgstr "Lösche Branches"
+
+#: src/achievements.ts:622
+msgid "Delete tags"
+msgstr "Lösche Tags"
 
 #: src/cards.ts:564
-msgid "Detached Head"
-msgstr "Abgetrennter Kopf"
+#~ msgid "Detached Head"
+#~ msgstr "Abgetrennter Kopf"
 
-#: src/Win.svelte:25
+#: src/Win.svelte:27
 msgid "Detaching HEADs"
 msgstr "HEADs detachen"
 
@@ -181,21 +347,25 @@ msgstr "HEADs detachen"
 #~ msgid "Draw pile"
 #~ msgstr "Zugstapel"
 
+#: src/cards.ts:699
+msgid "End the search, and go back to where you started."
+msgstr "Beende die Suche und kehre dorthin zurück, wo du angefangen hast."
+
 #: src/Cards.svelte:33
-msgid "Enemy"
-msgstr "Gegner"
+#~ msgid "Enemy"
+#~ msgstr "Gegner"
 
 #: src/cards.ts:1420
-msgid "Enemy {0} dealt {1} damage to {2}."
-msgstr "Gegner {0} fügte {2} {1} Schaden zu."
+#~ msgid "Enemy {0} dealt {1} damage to {2}."
+#~ msgstr "Gegner {0} fügte {2} {1} Schaden zu."
 
 #: src/cards.ts:1452
-msgid "Enemy {0} dealt {1} damage to you."
-msgstr "Gegner {0} fügte dir {1} Schaden zu."
+#~ msgid "Enemy {0} dealt {1} damage to you."
+#~ msgstr "Gegner {0} fügte dir {1} Schaden zu."
 
 #: src/cards.ts:1371
-msgid "Enemy announced {0} at slot {1}."
-msgstr "Der Gegner hat {0} auf Slot {1} angekündigt."
+#~ msgid "Enemy announced {0} at slot {1}."
+#~ msgstr "Der Gegner hat {0} auf Slot {1} angekündigt."
 
 #: src/Cards.svelte:45
 #~ msgid "Enemy cards"
@@ -206,14 +376,14 @@ msgstr "Der Gegner hat {0} auf Slot {1} angekündigt."
 #~ msgstr "Gesundheit des Gegners"
 
 #: src/cards.ts:279
-msgid "energy"
-msgstr "Energie"
+#~ msgid "energy"
+#~ msgstr "Energie"
 
 #: src/Hand.svelte:22
 #~ msgid "Energy"
 #~ msgstr "Energie"
 
-#: src/StateIndicator.svelte:28
+#: src/StateIndicator.svelte:35
 msgid "Enter text: "
 msgstr "Gib Text ein: "
 
@@ -221,45 +391,89 @@ msgstr "Gib Text ein: "
 #~ msgid "Event log"
 #~ msgstr "Ereignisprotokoll"
 
-#: src/Win.svelte:22
+#: src/progress.ts:50
+msgid "Files"
+msgstr "Dateien"
+
+#: src/achievements.ts:585
+msgid "Find a bad commit with git bisect"
+msgstr "Finde einen fehlerhaften Commit mit git bisect"
+
+#: src/Win.svelte:24
 msgid "For mastering the following skills:"
 msgstr "Für das Meistern der folgenden Skills:"
 
 #: src/cards.ts:279
-msgid "gain {0}"
-msgstr "erhalte {0}"
+#~ msgid "gain {0}"
+#~ msgstr "erhalte {0}"
 
 #: src/cards.ts:284
-msgid "Gain {0} energy"
-msgstr "Erhalte {0} Energie"
+#~ msgid "Gain {0} energy"
+#~ msgstr "Erhalte {0} Energie"
+
+#: src/Menu.svelte:27
+msgid "Game"
+msgstr "Spiel"
 
 #: src/Win.svelte:32
-msgid "Game was finished with {0} cards in the deck:"
-msgstr "Das Spiel wurde mit {0} Karten im Deck abgeschlossen:"
+#~ msgid "Game was finished with {0} cards in the deck:"
+#~ msgstr "Das Spiel wurde mit {0} Karten im Deck abgeschlossen:"
 
-#: src/Win.svelte:14
+#: src/achievements.ts:415
+msgid "Get new commits from a remote (fetch or pull)"
+msgstr "Hol neue Commits von einem Remote (fetch oder pull)"
+
+#: src/achievements.ts:601
+msgid "Get stashed changes back"
+msgstr "Hol gestashte Änderungen zurück"
+
+#: src/cards.ts:609
+msgid "Get the new commits from all remotes, without changing your branches."
+msgstr "Hol die neuen Commits von allen Remotes, ohne deine Branches zu verändern."
+
+#: src/cards.ts:621
+msgid "Get the new commits from the remote, and merge them into the current branch."
+msgstr "Hol die neuen Commits vom Remote und merge sie in den aktuellen Branch."
+
+#: src/cards.ts:615
+msgid "Get the new commits, and remove remote branches that were deleted on the remote."
+msgstr "Hol die neuen Commits und entferne Remote-Branches, die auf dem Remote gelöscht wurden."
+
+#: src/Win.svelte:16
 msgid "Git Diploma"
 msgstr "Git-Diplom"
 
 #: src/cards.ts:417
-msgid "give all allies +{0}/{1}"
-msgstr "gib allen Verbündeten +{0}/{1}"
+#~ msgid "give all allies +{0}/{1}"
+#~ msgstr "gib allen Verbündeten +{0}/{1}"
 
 #: src/cards.ts:376
 #~ msgid "give all friends +{0}/{1}"
 #~ msgstr "gib allen Freunden +{0}/{1}"
 
+#: src/achievements.ts:578
+msgid "Go back to where you have been before, with the reflog"
+msgstr "Kehre mit dem Reflog dorthin zurück, wo du vorher warst"
+
+#: src/LevelView.svelte:225
+msgid "Goals"
+msgstr "Ziele"
+
+#: src/LevelView.svelte:252
+msgid "Good job, you solved the level!"
+msgstr "Gut gemacht, du hast das Level gelöst!"
+
 #: src/cards.ts:510
-msgid "Graph Gnome"
-msgstr "Graphgnom"
+#~ msgid "Graph Gnome"
+#~ msgstr "Graphgnom"
 
 #: src/cards.ts:263
-msgid "heal yourself by {0}"
-msgstr "heile dich um {0}"
+#~ msgid "heal yourself by {0}"
+#~ msgstr "heile dich um {0}"
 
 #: src/cards.ts:268
-msgid "Healed for {0}"
-msgstr "Geheilt um {0}"
+#~ msgid "Healed for {0}"
+#~ msgstr "Geheilt um {0}"
 
 #: src/cards.ts:242
 #~ msgid "Healed yourself for {0} points."
@@ -270,83 +484,166 @@ msgstr "Geheilt um {0}"
 #~ msgstr "Gesundheit"
 
 #: src/cards.ts:747
-msgid "Health potion"
-msgstr "Heiltrank"
+#~ msgid "Health potion"
+#~ msgstr "Heiltrank"
 
 #: src/cards.ts:383
-msgid "increase its own attack by {0}"
-msgstr "erhöhe den Angriff der Karte um {0}"
+#~ msgid "increase its own attack by {0}"
+#~ msgstr "erhöhe den Angriff der Karte um {0}"
 
 #: src/cards.ts:390
-msgid "increase its own health by {0}"
-msgstr "erhöhe die Gesundheit der Karte um {0}"
+#~ msgid "increase its own health by {0}"
+#~ msgstr "erhöhe die Gesundheit der Karte um {0}"
 
-#: src/Cards.svelte:80
+#: src/Cards.svelte:48
 msgid "Index"
 msgstr "Index"
 
 #: src/cards.ts:770
-msgid "Inspiration"
-msgstr "Inspiration"
+#~ msgid "Inspiration"
+#~ msgstr "Inspiration"
 
-#: src/cards.ts:600
+#: src/progress.ts:49
+msgid "Introduction"
+msgstr "Einführung"
+
+#: src/cards.ts:314
 msgid "Joker! Run an arbitrary command."
 msgstr "Joker! Führe einen beliebigen Befehl aus."
 
-#: src/cards.ts:754
-msgid "Library"
-msgstr "Bibliothek"
+#: src/AchievementOverview.svelte:58
+msgid "Learn it in: {0}"
+msgstr "Lerne es in: {0}"
 
-#: src/Path.svelte:19
+#: src/Menu.svelte:21
+msgid "Levels"
+msgstr "Levels"
+
+#: src/cards.ts:754
+#~ msgid "Library"
+#~ msgstr "Bibliothek"
+
+#: src/achievements.ts:313
+msgid "Look around with git status, git log and git diff"
+msgstr "Schau dich mit git status, git log und git diff um"
+
+#: src/achievements.ts:327
+msgid "Look at the changes in the index"
+msgstr "Sieh dir die Änderungen im Index an"
+
+#: src/achievements.ts:345
+msgid "Make a commit on a branch other than main"
+msgstr "Mach einen Commit auf einem anderen Branch als main"
+
+#: src/cards.ts:387
+msgid "Make a copy a file."
+msgstr "Kopiere eine Datei."
+
+#: src/cards.ts:579
+msgid "Make a new commit that undoes the changes of a commit."
+msgstr "Mach einen neuen Commit, der die Änderungen eines Commits rückgängig macht."
+
+#: src/Path.svelte:31
 msgid "Make it all the way to the end to get your Git diploma!"
 msgstr "Schaff es ganz bis zum Ende, um dein Git-Diplom zu erhalten!"
+
+#: src/cards.ts:693
+msgid "Mark the current commit as bad (with the problem)."
+msgstr "Markiere den aktuellen Commit als schlecht (mit dem Problem)."
+
+#: src/cards.ts:687
+msgid "Mark the current commit as good (without the problem)."
+msgstr "Markiere den aktuellen Commit als gut (ohne das Problem)."
 
 #: src/cards.ts:661
 #~ msgid "Merge"
 #~ msgstr "Merge"
 
 #: src/cards.ts:556
-msgid "Merge Monster"
-msgstr "Merge-Monster"
+#~ msgid "Merge Monster"
+#~ msgstr "Merge-Monster"
 
-#: src/cards.ts:695
+#: src/cards.ts:411
 msgid "Merge the last working directory stash commit into the working directory."
 msgstr "Merge den letzten Stash-Commit des Arbeitsverzeichnisses ins Arbeitsverzeichnis."
 
-#: src/cards.ts:733
+#: src/cards.ts:453
 msgid "Merge the specified commit into the current HEAD commit, and set index and working directory to the result. Does nothing if the specified commit is already an ancestor of HEAD."
 msgstr "Merge den angegebenen Commit in den aktuellen HEAD-Commit, und setze Index und Arbeitsverzeichnis auf das Ergebnis. Tut nichts, wenn der angegebene Commit bereits ein Vorfahre von HEAD ist."
+
+#: src/progress.ts:52
+msgid "Merging"
+msgstr "Zusammenführen (Merge)"
 
 #: src/cards.ts:625
 #~ msgid "Move"
 #~ msgstr "Verschieben"
 
+#: src/achievements.ts:381
+msgid "Move a branch to a commit that already existed"
+msgstr "Verschiebe einen Branch auf einen Commit, den es schon gab"
+
 #: src/cards.ts:683
-msgid "Move a card from one slot to another in both the working directory and index."
-msgstr "Verschiebe eine Karte im Arbeitsverzeichnis und Index von einem Slot zu einem anderen."
+#~ msgid "Move a card from one slot to another in both the working directory and index."
+#~ msgstr "Verschiebe eine Karte im Arbeitsverzeichnis und Index von einem Slot zu einem anderen."
 
 #: src/cards.ts:677
-msgid "Move a card from one working directory slot to another."
-msgstr "Verschiebe eine Karte im Arbeitsverzeichnis von einem Slot zu einem anderen."
+#~ msgid "Move a card from one working directory slot to another."
+#~ msgstr "Verschiebe eine Karte im Arbeitsverzeichnis von einem Slot zu einem anderen."
+
+#: src/cards.ts:399
+msgid "Move a file from one file to another in both the working directory and index."
+msgstr "Benenne eine Datei im Arbeitsverzeichnis und im Index um."
+
+#: src/cards.ts:519
+msgid "Move an existing branch to the HEAD commit."
+msgstr "Verschiebe einen bestehenden Branch auf den HEAD-Commit."
+
+#: src/achievements.ts:552
+msgid "Move back in time with git reset"
+msgstr "Geh mit git reset zurück in der Zeit"
+
+#: src/cards.ts:597
+msgid "Move the current branch to a commit, and throw away all uncommitted changes. Careful!"
+msgstr "Verschiebe den aktuellen Branch auf einen Commit und wirf alle nicht committeten Änderungen weg. Vorsicht!"
+
+#: src/cards.ts:591
+msgid "Move the current branch to a commit. Keep the changes in the index."
+msgstr "Verschiebe den aktuellen Branch auf einen Commit. Die Änderungen bleiben im Index."
+
+#: src/cards.ts:585
+msgid "Move the current branch to a commit. Keep the changes in the working directory."
+msgstr "Verschiebe den aktuellen Branch auf einen Commit. Die Änderungen bleiben im Arbeitsverzeichnis."
+
+#: src/LevelView.svelte:255
+msgid "Next level"
+msgstr "Nächstes Level"
 
 #: src/cards.ts:1319
-msgid "Not enough energy to play {0}."
-msgstr "Nicht genug Energie, um {0} zu spielen."
+#~ msgid "Not enough energy to play {0}."
+#~ msgstr "Nicht genug Energie, um {0} zu spielen."
 
-#: src/Win.svelte:15
+#: src/Win.svelte:17
 msgid "On completing Oh My Git 2.0!"
 msgstr "Für das Abschließen von Oh My Git 2.0!"
+
+#: src/achievements.ts:522
+msgid "Overwrite a remote branch safely, with --force-with-lease"
+msgstr "Überschreibe einen Remote-Branch sicher, mit --force-with-lease"
+
+#: src/cards.ts:639
+msgid "Overwrite the branch on the remote - but only if nobody else changed it in the meantime."
+msgstr "Überschreibe den Branch auf dem Remote – aber nur, wenn ihn niemand sonst inzwischen geändert hat."
 
 #: src/Decision.svelte:11
 #~ msgid "Pick a card!"
 #~ msgstr "Wähle eine Karte!"
 
 #: src/cards.ts:1333
-msgid "Played {0} to slot {1}."
-msgstr "Du hast {0} auf Slot {1} gespielt."
+#~ msgid "Played {0} to slot {1}."
+#~ msgstr "Du hast {0} auf Slot {1} gespielt."
 
-#: src/cards.ts:1349
-#: src/cards.ts:1357
+#: src/cards.ts:1001
 msgid "Played {0}."
 msgstr "{0} gespielt."
 
@@ -354,34 +651,90 @@ msgstr "{0} gespielt."
 #~ msgid "Pop stash"
 #~ msgstr "Stash poppen"
 
-#: src/Win.svelte:19
+#: src/Win.svelte:21
 msgid "Presented to:"
 msgstr "Überreicht an:"
 
-#: src/Win.svelte:47
+#: src/Win.svelte:40
 msgid "Print"
 msgstr "Drucken"
 
-#: src/Win.svelte:26
+#: src/achievements.ts:472
+msgid "Push a new branch, to open a pull request"
+msgstr "Pushe einen neuen Branch, um einen Pull Request zu öffnen"
+
+#: src/achievements.ts:426
+msgid "Push commits to a remote"
+msgstr "Pushe Commits zu einem Remote"
+
+#: src/achievements.ts:629
+msgid "Push tags to a remote"
+msgstr "Pushe Tags zu einem Remote"
+
+#: src/achievements.ts:594
+msgid "Put changes aside with git stash"
+msgstr "Leg Änderungen mit git stash beiseite"
+
+#: src/achievements.ts:492
+msgid "Rebase a branch"
+msgstr "Rebase einen Branch"
+
+#: src/cards.ts:567
+msgid "Rebase interactively: reorder, change or drop commits in an editor."
+msgstr "Interaktiver Rebase: Commits im Editor umsortieren, ändern oder weglassen."
+
+#: src/Win.svelte:28
 msgid "Rebasing and cherry-picking"
 msgstr "Rebasen und Cherry-Picking"
+
+#: src/progress.ts:54
+msgid "Remotes"
+msgstr "Remotes"
 
 #: src/cards.ts:570
 #~ msgid "Remove"
 #~ msgstr "Entfernen"
 
 #: src/cards.ts:620
-msgid "Remove a card in the working directory."
-msgstr "Entferne eine Karte im Arbeitsverzeichnis."
+#~ msgid "Remove a card in the working directory."
+#~ msgstr "Entferne eine Karte im Arbeitsverzeichnis."
+
+#: src/cards.ts:339
+msgid "Remove a file from the index."
+msgstr "Entferne eine Datei aus dem Index."
+
+#: src/cards.ts:333
+msgid "Remove a file in the working directory."
+msgstr "Lösche eine Datei im Arbeitsverzeichnis."
+
+#: src/cards.ts:393
+msgid "Rename a file."
+msgstr "Benenne eine Datei um."
+
+#: src/cards.ts:537
+msgid "Replace the last commit with a new one, including the changes in the index."
+msgstr "Ersetze den letzten Commit durch einen neuen, mit den Änderungen aus dem Index."
 
 #: src/cards.ts:540
-msgid "Repo Raven"
-msgstr "Repo-Rabe"
+#~ msgid "Repo Raven"
+#~ msgstr "Repo-Rabe"
+
+#: src/achievements.ts:501
+msgid "Resolve a conflict during a rebase"
+msgstr "Löse einen Konflikt während eines Rebase"
+
+#: src/achievements.ts:405
+msgid "Resolve a merge conflict"
+msgstr "Löse einen Merge-Konflikt"
 
 #: src/cards.ts:576
 #: src/cards.ts:588
 #~ msgid "Restore"
 #~ msgstr "Wiederherstellen"
+
+#: src/achievements.ts:536
+msgid "Restore a file from an older commit"
+msgstr "Stelle eine Datei aus einem älteren Commit wieder her"
 
 #: src/cards.ts:582
 #~ msgid "Restore All"
@@ -393,87 +746,219 @@ msgstr "Repo-Rabe"
 #~ msgstr "Index wiederherstellen"
 
 #: src/cards.ts:572
-msgid "Rubber Duck"
-msgstr "Gummiente"
+#~ msgid "Rubber Duck"
+#~ msgstr "Gummiente"
 
 #: src/cards.ts:295
-msgid "run \"{0}\""
-msgstr "führe \"{0}\" aus"
+#~ msgid "run \"{0}\""
+#~ msgstr "führe \"{0}\" aus"
 
-#: src/cards.ts:1302
-#: src/cards.ts:1378
+#: src/cards.ts:986
+#: src/cards.ts:1012
 msgid "Running \"{0}\""
 msgstr "Führe \"{0}\" aus"
 
+#: src/progress.ts:61
+msgid "Sandbox"
+msgstr "Sandkasten"
+
+#: src/StateIndicator.svelte:33
+msgid "Select commit/branch/tag"
+msgstr "Wähle Commit/Branch/Tag"
+
+#: src/StateIndicator.svelte:31
+msgid "Select file"
+msgstr "Wähle eine Datei"
+
 #: src/StateIndicator.svelte:25
-msgid "Select ref"
-msgstr "Klick auf einen Ref"
+#~ msgid "Select ref"
+#~ msgstr "Klick auf einen Ref"
 
 #: src/StateIndicator.svelte:22
-msgid "Select slot"
-msgstr "Klick auf einen Slot"
+#~ msgid "Select slot"
+#~ msgstr "Klick auf einen Slot"
 
-#: src/cards.ts:715
+#: src/cards.ts:645
+msgid "Send all tags to the remote."
+msgstr "Schicke alle Tags zum Remote."
+
+#: src/cards.ts:627
+msgid "Send the commits of the current branch to the remote."
+msgstr "Schicke die Commits des aktuellen Branches zum Remote."
+
+#: src/cards.ts:633
+msgid "Send the current branch to the remote \"origin\", and remember the connection."
+msgstr "Schicke den aktuellen Branch zum Remote \"origin\" und merke dir die Verbindung."
+
+#: src/cards.ts:435
 msgid "Set HEAD to a branch, and reset the working directory and index to that commit."
 msgstr "Setze HEAD auf den angegebenen Branch, und setze Arbeitsverzeichnis und Index auf diesen Commit zurück."
 
-#: src/cards.ts:721
+#: src/cards.ts:441
 msgid "Set HEAD to a commit, and reset the working directory and index to that commit."
 msgstr "Setze HEAD auf den angegebenen Commit, und setze Arbeitsverzeichnis und Index auf diesen zurück."
 
-#: src/cards.ts:1526
-msgid "Shuffled discard pile into draw pile."
-msgstr "Ablagestapel wurde in Zugstapel gemischt."
+#: src/LevelView.svelte:197
+msgid "Setting up the level..."
+msgstr "Das Level wird vorbereitet..."
 
-#: src/Win.svelte:42
+#: src/progress.ts:56
+msgid "Shit happens"
+msgstr "Shit happens – Fehler beheben"
+
+#: src/LevelView.svelte:218
+msgid "Show a tip"
+msgstr "Zeig einen Tipp"
+
+#: src/cards.ts:459
+msgid "Show the commit history starting at HEAD."
+msgstr "Zeig die Commit-Geschichte ab HEAD."
+
+#: src/cards.ts:477
+msgid "Show the difference between the index and the HEAD commit."
+msgstr "Zeig den Unterschied zwischen Index und HEAD-Commit."
+
+#: src/cards.ts:471
+msgid "Show the difference between the working directory and index."
+msgstr "Zeig den Unterschied zwischen Arbeitsverzeichnis und Index."
+
+#: src/cards.ts:651
+msgid "Show the list of stashed changes."
+msgstr "Zeig die Liste der gestashten Änderungen."
+
+#: src/cards.ts:465
+msgid "Show the status of the working directory and index."
+msgstr "Zeig den Status von Arbeitsverzeichnis und Index."
+
+#: src/cards.ts:603
+msgid "Show where HEAD has been before. Helps to find lost commits."
+msgstr "Zeig, wo HEAD vorher war. Hilft, verlorene Commits zu finden."
+
+#: src/LevelSelect.svelte:25
+msgid "Show your Git diploma"
+msgstr "Zeig dein Git-Diplom"
+
+#: src/cards.ts:1526
+#~ msgid "Shuffled discard pile into draw pile."
+#~ msgstr "Ablagestapel wurde in Zugstapel gemischt."
+
+#: src/Win.svelte:36
 msgid "Signed: {0}"
 msgstr "Unterschrift: {0}"
 
-#: src/Decision.svelte:15
+#: src/Decision.svelte:18
 msgid "Skip"
 msgstr "Überspringen"
 
-#: src/cards.ts:631
-#~ msgid "Stash"
-#~ msgstr "Stash"
+#: src/LevelSelect.svelte:48
+msgid "Solved"
+msgstr "Gelöst"
+
+#: src/LevelSelect.svelte:46
+msgid "Solved without cards"
+msgstr "Ohne Karten gelöst"
+
+#: src/cards.ts:681
+msgid "Start a search for the commit that broke something."
+msgstr "Starte die Suche nach dem Commit, der etwas kaputt gemacht hat."
+
+#: src/progress.ts:59
+msgid "Stash"
+msgstr "Stash"
+
+#: src/cards.ts:543
+msgid "Stop a merge with conflicts, and go back to the state before."
+msgstr "Brich einen Merge mit Konflikten ab und kehre zum Zustand davor zurück."
+
+#: src/cards.ts:561
+msgid "Stop a rebase, and go back to the state before."
+msgstr "Brich einen Rebase ab und kehre zum Zustand davor zurück."
 
 #: src/cards.ts:626
 #~ msgid "Switch"
 #~ msgstr "Switch"
 
 #: src/cards.ts:588
-msgid "Tag Troll"
-msgstr "Tag-Troll"
+#~ msgid "Tag Troll"
+#~ msgstr "Tag-Troll"
+
+#: src/progress.ts:60
+msgid "Tags"
+msgstr "Tags"
+
+#: src/cards.ts:507
+msgid "Tell Git your email address. It is stored in every commit you make."
+msgstr "Sag Git deine E-Mail-Adresse. Sie wird in jedem deiner Commits gespeichert."
+
+#: src/achievements.ts:306
+msgid "Tell Git your name or email address"
+msgstr "Sag Git deinen Namen oder deine E-Mail-Adresse"
+
+#: src/cards.ts:501
+msgid "Tell Git your name. It is stored in every commit you make."
+msgstr "Sag Git deinen Namen. Er wird in jedem deiner Commits gespeichert."
+
+#: src/progress.ts:53
+msgid "The index"
+msgstr "Der Index"
 
 #: src/cards.ts:450
-msgid "the length of the current branch"
-msgstr "die Länge des aktuellen Branches"
+#~ msgid "the length of the current branch"
+#~ msgstr "die Länge des aktuellen Branches"
 
 #: src/cards.ts:451
-msgid "the number of branches in your repository"
-msgstr "die Anzahl von Branches in deinem Repository"
+#~ msgid "the number of branches in your repository"
+#~ msgstr "die Anzahl von Branches in deinem Repository"
 
 #: src/cards.ts:449
-msgid "the number of commits in your repository"
-msgstr "die Anzahl von Commits in deinem Repository"
+#~ msgid "the number of commits in your repository"
+#~ msgstr "die Anzahl von Commits in deinem Repository"
 
 #: src/cards.ts:448
-msgid "the number of tags in your repository"
-msgstr "die Anzahl von Tags in deinem Repository"
+#~ msgid "the number of tags in your repository"
+#~ msgstr "die Anzahl von Tags in deinem Repository"
+
+#: src/cards.ts:669
+msgid "Throw away all stashed changes."
+msgstr "Wirf alle gestashten Änderungen weg."
+
+#: src/achievements.ts:562
+msgid "Throw away changes with git reset --hard"
+msgstr "Wirf Änderungen mit git reset --hard weg"
+
+#: src/achievements.ts:608
+msgid "Throw away stashed changes"
+msgstr "Wirf gestashte Änderungen weg"
+
+#: src/cards.ts:663
+msgid "Throw away the last stashed changes."
+msgstr "Wirf die zuletzt gestashten Änderungen weg."
 
 #: src/cards.ts:532
-msgid "Time Snail"
-msgstr "Zeitschnecke"
+#~ msgid "Time Snail"
+#~ msgstr "Zeitschnecke"
 
 #: src/cards.ts:1518
-msgid "Tried to draw a card, but both draw and discard pile are empty."
-msgstr "Versuchte, eine Karte zu ziehen, aber Nachzieh- und Ablagestapel sind beide leer."
+#~ msgid "Tried to draw a card, but both draw and discard pile are empty."
+#~ msgstr "Versuchte, eine Karte zu ziehen, aber Nachzieh- und Ablagestapel sind beide leer."
 
-#: src/StateIndicator.svelte:35
+#: src/AchievementOverview.svelte:60
+msgid "Try it in the sandbox!"
+msgstr "Probier es im Sandkasten aus!"
+
+#: src/achievements.ts:615
+msgid "Turn stashed changes into a branch"
+msgstr "Mach aus gestashten Änderungen einen Branch"
+
+#: src/achievements.ts:569
+msgid "Undo a commit with a new commit (revert)"
+msgstr "Mach einen Commit mit einem neuen Commit rückgängig (revert)"
+
+#: src/StateIndicator.svelte:41
 msgid "Unknown placeholder"
 msgstr "Unbekannter Platzhalter"
 
-#: src/StateIndicator.svelte:39
+#: src/StateIndicator.svelte:44
 msgid "Unknown state :("
 msgstr "Unbekannter Zustand :("
 
@@ -481,47 +966,51 @@ msgstr "Unbekannter Zustand :("
 #~ msgid "Upcoming enemy cards"
 #~ msgstr "Angekündigte gegnerische Karten"
 
-#: src/StateIndicator.svelte:16
+#: src/StateIndicator.svelte:27
 msgid "Waiting..."
 msgstr "Warte..."
 
 #: src/cards.ts:67
-msgid "when this card dies"
-msgstr "wenn diese Karte stirbt"
+#~ msgid "when this card dies"
+#~ msgstr "wenn diese Karte stirbt"
 
 #: src/cards.ts:66
-msgid "when this card is played"
-msgstr "wenn diese Karte gespielt wird"
+#~ msgid "when this card is played"
+#~ msgstr "wenn diese Karte gespielt wird"
 
-#: src/Cards.svelte:63
+#: src/progress.ts:57
+msgid "Workflows"
+msgstr "Workflows"
+
+#: src/Cards.svelte:29
 msgid "Working directory"
 msgstr "Arbeitsverzeichnis"
 
 #: src/Cards.svelte:27
-msgid "You"
-msgstr "Du"
+#~ msgid "You"
+#~ msgstr "Du"
 
 #: src/cards.ts:1531
-msgid "You drew {0}."
-msgstr "Du hast {0} gezogen."
+#~ msgid "You drew {0}."
+#~ msgstr "Du hast {0} gezogen."
 
 #: src/cards.ts:1482
-msgid "You ended your turn"
-msgstr "Du hast deinen Zug beendet"
+#~ msgid "You ended your turn"
+#~ msgstr "Du hast deinen Zug beendet"
 
-#: src/cards.ts:1118
+#: src/cards.ts:832
 msgid "You may remove a card from your deck!"
 msgstr "Entferne eine Karte aus deinem Deck, wenn du möchtest!"
 
 #: src/cards.ts:1427
-msgid "Your {0} dealt {1} damage to {2}."
-msgstr "Dein {0} hat {2} {1} Schaden zugefügt."
+#~ msgid "Your {0} dealt {1} damage to {2}."
+#~ msgstr "Dein {0} hat {2} {1} Schaden zugefügt."
 
-#: src/Decision.svelte:41
+#: src/Decision.svelte:44
 msgid "Your current deck"
 msgstr "Dein aktuelles Deck"
 
-#: src/Path.svelte:47
+#: src/Path.svelte:59
 msgid "Your current deck:"
 msgstr "Dein aktuelles Deck:"
 
