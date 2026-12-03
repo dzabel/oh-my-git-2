@@ -3,7 +3,7 @@
     "compilerOptions": {
         "allowImportingTsExtensions": true,
         "typeRoots": ["typings", "node_modules/@types"],
-        "lib": ["es2015", "dom"],
+        "lib": ["es2022", "dom", "dom.iterable"],
         "allowJs": true
     },
     "include": ["src/**/*.ts", "src/**/*.svelte"]
