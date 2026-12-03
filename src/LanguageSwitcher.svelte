@@ -1,20 +1,21 @@
 <script lang="ts">
-    import {locale} from "svelte-i18n-lingui"
     import languages from "../languages.ts"
+    import {language, setLanguage} from "./i18n.ts"
 
-    let selected = "de"
-    $: setLocale(selected)
+    const names: Record<string, string> = {
+        en: "English",
+        de: "Deutsch",
+    }
 
-    async function setLocale(lang: string) {
-        const {messages} = await import(`./locales/${lang}.ts`)
-        locale.set(lang, messages)
+    function change(e: Event) {
+        setLanguage((e.target as HTMLSelectElement).value)
     }
 </script>
 
 <div id="lang-switch">
-    <select bind:value={selected}>
+    <select value={$language} on:change={change} aria-label="Language">
         {#each languages as l}
-            <option value={l}>{l}</option>
+            <option value={l}>{names[l] ?? l}</option>
         {/each}
     </select>
 </div>
