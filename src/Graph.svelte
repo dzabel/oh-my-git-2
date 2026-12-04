@@ -5,6 +5,7 @@
     import {Graph} from "./graph.ts"
     import {createEventDispatcher} from "svelte"
     import {t} from "svelte-i18n-lingui"
+    import {zoom} from "./zoom.ts"
     const dispatch = createEventDispatcher()
 
     export let repo: Repository = null
@@ -45,6 +46,9 @@
         graph = new Graph(repo, graphDiv)
         update()
     }
+
+    // The shapes grow with the interface.
+    $: ($zoom, graph?.fitView())
 
     export const update = () => {
         if (graph) {

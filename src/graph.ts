@@ -170,7 +170,9 @@ export class Graph {
     // Shows the whole graph, centered: in its real size if it fits, smaller
     // if it doesn't. There's some room at the top for the repo name. While a
     // node is dragged, the view stays still. Uses the current size of the
-    // panel, which changes with the window and the zoom (zoom.ts).
+    // panel, which changes with the window and the zoom (zoom.ts). The
+    // shapes grow with the interface: at a base font size of 16px, they
+    // have their real size.
     fitView() {
         let nodes: any[] = this.nodeGroup?.data() ?? []
         if (this.svg && nodes.length > 0 && !this.dragging) {
@@ -178,8 +180,12 @@ export class Graph {
             let x1 = d3.max(nodes, (d) => d.x + d.shape.w / 2)! + 30
             let y0 = d3.min(nodes, (d) => d.y - d.shape.h / 2)! - 50
             let y1 = d3.max(nodes, (d) => d.y + d.shape.h / 2)! + 30
-            let w = Math.max(this.div.clientWidth, 300, x1 - x0)
-            let h = Math.max(this.div.clientHeight, 200, y1 - y0)
+            let scale =
+                parseFloat(
+                    getComputedStyle(document.documentElement).fontSize,
+                ) / 16 || 1
+            let w = Math.max(this.div.clientWidth / scale, 300, x1 - x0)
+            let h = Math.max(this.div.clientHeight / scale, 200, y1 - y0)
             let x = (x0 + x1 - w) / 2
             let y = (y0 + y1 - h) / 2
             this.svg.attr("viewBox", [x, y, w, h])
