@@ -1,0 +1,13 @@
+.git
+node_modules
+dist
+tests
+helm
+deploy
+.env*
+.npmrc
+*.pem
+*.key
+.vscode
+.idea
+.DS_Store

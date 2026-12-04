@@ -9,6 +9,22 @@ This is a fork of [Oh My Git! 2.0](https://github.com/git-learning-game/oh-my-gi
 -   `npm install`
 -   `npm run dev`
 
+## Container
+
+The game is a static website, served by nginx on port 8080. It runs with any user ID, so it also works on OpenShift.
+
+The npm dependencies are built into their own image first. After that, the game image can be built without internet access:
+
+-   `docker build -f container/deps/Dockerfile -t localhost/oh-my-git-2-deps .`
+-   `docker build -t oh-my-git-2 .`
+-   `docker run -p 8080:8080 -e GAME_LANG=de oh-my-git-2`
+
+`GAME_LANG` (`en` or `de`) sets the default language. Without it, the browser language is used. To use images from your own registry, pass `--build-arg DEPS_IMAGE=...`, `--build-arg NODE_IMAGE=...` and `--build-arg RUNTIME_IMAGE=...`, and `--build-arg NPM_REGISTRY=...` for an npm mirror (without credentials in the URL, build arguments are visible in the image history).
+
+A Helm chart is in [helm/oh-my-git-2](helm/oh-my-git-2). It only uses standard Kubernetes objects (Deployment, Service, Ingress), so it works on Kubernetes and on OpenShift:
+
+-   `helm install oh-my-git-2 helm/oh-my-git-2 --set ingress.host=git.example.com`
+
 ## Credits
 
 This project uses the awesome [v86](https://github.com/copy/v86) library, which is released under the BSD-2-Clause license.

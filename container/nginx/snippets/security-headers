@@ -1,0 +1,11 @@
+# Security headers for every response. nginx drops server-level add_header
+# lines in locations that have their own add_header, so every location
+# includes this file.
+#
+# The game only loads files from its own server. v86 needs WebAssembly
+# ('wasm-unsafe-eval') and starts workers from blob: URLs; xterm and Svelte
+# set inline styles. Even manipulated code can't send data anywhere else.
+add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header Referrer-Policy "no-referrer" always;
+add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
