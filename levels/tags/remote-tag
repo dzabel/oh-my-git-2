@@ -49,6 +49,16 @@ git commit -am "Another idea"
 git push friend main
 git branch -u friend/main main
 
+[setup yours:de]
+
+echo "Zahnbürsten teilen" > project-ideas
+git add .
+git commit -m "Erste Idee"
+echo "App: Steht mein Handy auf dem Kopf?" >> project-ideas
+git commit -am "Noch eine Idee"
+git push friend main
+git branch -u friend/main main
+
 [setup friend]
 
 git tag v1 main~1

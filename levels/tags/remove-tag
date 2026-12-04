@@ -43,6 +43,22 @@ git tag v2 HEAD~1
 git tag v3
 git checkout --detach main
 
+[setup:de]
+
+echo "Ereignis 1" > feature-list
+git add .
+git commit -m "Feature 1 hinzufügen"
+echo "Ereignis 2" >> feature-list
+git add .
+git commit -m "Feature 2 hinzufügen"
+echo "Ereignis 3" >> feature-list
+git add .
+git commit -m "Feature 3 hinzufügen"
+git tag v1 HEAD~2
+git tag v2 HEAD~1
+git tag v3
+git checkout --detach main
+
 [win]
 
 # Remove all tags.

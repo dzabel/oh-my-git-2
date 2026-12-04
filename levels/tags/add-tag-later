@@ -44,10 +44,23 @@ git add .
 git commit -m "Adding feature 3"
 git checkout --detach main
 
+[setup:de]
+
+echo "Ereignis 1" > feature-list
+git add .
+git commit -m "Feature 1 hinzufügen"
+echo "Ereignis 2" >> feature-list
+git add .
+git commit -m "Feature 2 hinzufügen"
+echo "Ereignis 3" >> feature-list
+git add .
+git commit -m "Feature 3 hinzufügen"
+git checkout --detach main
+
 [win]
 
-# Tag the commit "Adding feature 2" with "v1".
-#de: Tagge den Commit „Adding feature 2“ mit „v1“.
+# Tag the commit of feature 2 with "v1".
+#de: Tagge den Commit von Feature 2 mit „v1“.
 test "$(git rev-parse "v1^{commit}")" = "$(git rev-parse main~1)"
 
 [congrats]

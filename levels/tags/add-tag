@@ -48,6 +48,19 @@ git add .
 git commit -m "Adding feature 3"
 git checkout --detach main
 
+[setup:de]
+
+echo "Ereignis 1" > feature-list
+git add .
+git commit -m "Feature 1 hinzufügen"
+echo "Ereignis 2" >> feature-list
+git add .
+git commit -m "Feature 2 hinzufügen"
+echo "Ereignis 3" >> feature-list
+git add .
+git commit -m "Feature 3 hinzufügen"
+git checkout --detach main
+
 [win]
 
 # Create a new tag.
