@@ -1,0 +1,45 @@
+# Every player runs the game in their own browser, so one pod can serve many
+# players. More replicas only add availability.
+replicaCount: 2
+
+image:
+  repository: quay.io/example/oh-my-git-2
+  tag: latest
+  pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+
+# Default language of the game: "en" or "de". Empty: the browser decides.
+language: ""
+
+service:
+  port: 8080
+
+ingress:
+  enabled: true
+  # For example "nginx" or "traefik". On OpenShift, leave it empty (or use
+  # "openshift-default"): the router then creates a Route for the Ingress.
+  className: ""
+  host: oh-my-git.example.com
+  annotations: {}
+    # On OpenShift, for TLS at the router without your own certificate:
+    # route.openshift.io/termination: edge
+  # Name of a TLS secret for the host. Empty: no tls section.
+  tlsSecretName: ""
+
+resources:
+  requests:
+    cpu: 10m
+    memory: 32Mi
+  limits:
+    memory: 128Mi
+
+autoscaling:
+  enabled: false
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 80
+
+nodeSelector: {}
+tolerations: []
+affinity: {}

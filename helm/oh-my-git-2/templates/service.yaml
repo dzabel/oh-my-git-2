@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "oh-my-git-2.fullname" . }}
+  labels:
+    {{- include "oh-my-git-2.labels" . | nindent 4 }}
+spec:
+  selector:
+    {{- include "oh-my-git-2.selectorLabels" . | nindent 4 }}
+  ports:
+    - name: http
+      port: {{ .Values.service.port }}
+      targetPort: http
