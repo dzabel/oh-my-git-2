@@ -95,19 +95,74 @@ git commit -m "You buy a donut"
 
 git checkout --detach main
 
+[setup:de]
+
+echo "Du hast kein Baguette.
+
+Du hast keinen Kaffee.
+
+Du hast keinen Donut." > you
+git add .
+git commit -m "Der Anfang"
+
+git checkout -b coffee
+echo "Du hast ein Baguette.
+
+Du hast keinen Kaffee.
+
+Du hast keinen Donut." > you
+git add .
+git commit -m "Du kaufst ein Baguette"
+
+echo "Du hast ein Baguette gegessen.
+
+Du hast keinen Kaffee.
+
+Du hast keinen Donut." > you
+git add .
+git commit -m "Du isst das Baguette"
+
+git checkout -b baguette main
+echo "Du hast kein Baguette.
+
+Du hast Kaffee.
+
+Du hast keinen Donut." > you
+git add .
+git commit -m "Du kaufst Kaffee"
+
+echo "Du hast kein Baguette.
+
+Du hast Kaffee getrunken.
+
+Du hast keinen Donut." > you
+git add .
+git commit -m "Du trinkst den Kaffee"
+
+git checkout -b donut main
+echo "Du hast kein Baguette.
+
+Du hast keinen Kaffee.
+
+Du hast einen Donut." > you
+git add .
+git commit -m "Du kaufst einen Donut"
+
+git checkout --detach main
+
 [win]
 
 # Did you eat a baguette on the baguette branch?
 #de: Hast du auf dem Branch „baguette“ ein Baguette gegessen?
-git show baguette:you | grep "You ate.*baguette"
+git show baguette:you | grep -e "You ate.*baguette" -e "Baguette gegessen"
 
 # Did you drink a coffee on the coffee branch?
 #de: Hast du auf dem Branch „coffee“ einen Kaffee getrunken?
-git show coffee:you | grep "You drank.*coffee"
+git show coffee:you | grep -e "You drank.*coffee" -e "Kaffee getrunken"
 
 # Did you eat a donut on the donut branch?
 #de: Hast du auf dem Branch „donut“ einen Donut gegessen?
-git show donut:you | grep "You ate.*donut"
+git show donut:you | grep -e "You ate.*donut" -e "Donut gegessen"
 
 [actions]
 
@@ -134,5 +189,5 @@ baguette_commit=$(git rev-parse coffee)
 git branch -f baguette "$baguette_commit"
 git branch -f coffee "$coffee_commit"
 git switch donut
-sed -i.bak 's/You have a donut./You ate a donut./' you && rm you.bak
+sed -i.bak -e 's/You have a donut./You ate a donut./' -e 's/Du hast einen Donut./Du hast einen Donut gegessen./' you && rm you.bak
 git commit -am "You eat the donut"

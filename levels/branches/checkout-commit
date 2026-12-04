@@ -50,11 +50,31 @@ git commit -m "Little sister does something"
 git checkout HEAD^^
 git branch -df main
 
+[setup:de]
+
+echo "Dieses Sparschwein gehört der großen Schwester.
+Es enthält 10 Münzen." > piggy_bank
+git add .
+git commit -m "Der Anfang"
+
+echo "Ein junges Mädchen mit braunen, lockigen Haaren." > little_sister
+git add .
+git commit -m "Die kleine Schwester kommt herein"
+
+echo "Hat 10 Münzen." >> little_sister
+echo "Dieses Sparschwein gehört der großen Schwester.
+Es ist leer." > piggy_bank
+git add .
+git commit -m "Die kleine Schwester stellt etwas an"
+
+git checkout HEAD^^
+git branch -df main
+
 [win]
 
 # Restore sisterly peace.
 #de: Stelle den Frieden zwischen den Schwestern wieder her.
-{ git show HEAD:piggy_bank | grep "10 coins"; } && { test $(git show HEAD:little_sister | wc -l) -eq $(git show HEAD:little_sister | grep -v "10 coins" | wc -l); } && { git rev-parse HEAD^^^; }
+{ git show HEAD:piggy_bank | grep -e "10 coins" -e "10 Münzen"; } && { test $(git show HEAD:little_sister | wc -l) -eq $(git show HEAD:little_sister | grep -v -e "10 coins" -e "10 Münzen" | wc -l); } && { git rev-parse HEAD^^^; }
 
 [congrats]
 
@@ -67,10 +87,21 @@ Wunderbar! Jetzt, wo du mit der Zeitmaschine vertrauter wirst, schauen wir uns e
 [solution]
 
 for c in $(git cat-file --batch-all-objects --batch-check='%(objectname) %(objecttype)' | awk '$2=="commit" {print $1}'); do
-    git log -1 --format=%s "$c" | grep -q 'does something' && last=$c
+    git log -1 --format=%s "$c" | grep -q -e 'does something' -e 'stellt etwas an' && last=$c
 done
 git switch --detach "$last"
 echo "This piggy bank belongs to the big sister.
 It contains 10 coins." > piggy_bank
 echo "A young girl with brown, curly hair." > little_sister
 git add . && git commit -m "Give the coins back"
+
+[solution:de]
+
+for c in $(git cat-file --batch-all-objects --batch-check='%(objectname) %(objecttype)' | awk '$2=="commit" {print $1}'); do
+    git log -1 --format=%s "$c" | grep -q -e 'does something' -e 'stellt etwas an' && last=$c
+done
+git switch --detach "$last"
+echo "Dieses Sparschwein gehört der großen Schwester.
+Es enthält 10 Münzen." > piggy_bank
+echo "Ein junges Mädchen mit braunen, lockigen Haaren." > little_sister
+git add . && git commit -m "Die Münzen zurückgeben"

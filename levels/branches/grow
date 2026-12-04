@@ -51,6 +51,28 @@ git checkout HEAD~1
 
 git branch -D main
 
+[setup:de]
+
+echo "Du packst das Geburtstagsgeschenk ein und schnappst dir dein Konzertticket." > you
+git add .
+git commit -m "Vorbereitungen für den Abend"
+
+echo "Du gehst zur Geburtstagsparty!" >> you
+git add .
+git commit -m "Zum Geburtstag gehen"
+git branch birthday
+
+git checkout HEAD~1
+
+echo "Du gehst zum Konzert!" > you
+git add .
+git commit -m "Zum Konzert gehen"
+git branch concert
+
+git checkout HEAD~1
+
+git branch -D main
+
 [win]
 
 # Travel directly to the last yellow commit of the birthday timeline, make a change to 'you', and make a commit
@@ -64,7 +86,7 @@ return 1
 
 # Travel to the blue 'concert' branch, make a change to 'you', and a commit.
 #de: Reise zum blauen Branch 'concert', ändere 'you' und mach einen Commit.
-git show concert^ | grep "Go to the concert"
+git show concert^ | grep -e "Go to the concert" -e "Zum Konzert gehen"
 
 [congrats]
 
@@ -82,3 +104,12 @@ git commit -am "Dance"
 git switch concert
 echo "You sing along." >> you
 git commit -am "Sing"
+
+[solution:de]
+
+git switch --detach birthday
+echo "Du tanzt die ganze Nacht." >> you
+git commit -am "Tanzen"
+git switch concert
+echo "Du singst mit." >> you
+git commit -am "Mitsingen"

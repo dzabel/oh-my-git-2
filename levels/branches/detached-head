@@ -47,11 +47,31 @@ git commit -am "Add flour"
 echo "- 300ml milk" >> recipe
 git commit -am "Add milk"
 
+[setup:de]
+
+echo "Ein Rezept für Pfannkuchen." > recipe
+git add .
+git commit -m "Rezept anfangen"
+
+echo "- 2 Eier" >> recipe
+git commit -am "Eier ergänzen"
+
+echo "- 1 Apfel" >> recipe
+git commit -am "Apfel ergänzen"
+
+git switch --detach HEAD~1
+
+echo "- 200 g Mehl" >> recipe
+git commit -am "Mehl ergänzen"
+
+echo "- 300 ml Milch" >> recipe
+git commit -am "Milch ergänzen"
+
 [win]
 
 # Create a branch called "rescue" that contains your two new commits.
 #de: Erstelle einen Branch namens „rescue“, der deine zwei neuen Commits enthält.
-git show rescue:recipe | grep -q "milk" && git show rescue:recipe | grep -q "flour"
+git show rescue:recipe | grep -q -e "milk" -e "Milch" && git show rescue:recipe | grep -q -e "flour" -e "Mehl"
 
 # Be on the "rescue" branch.
 #de: Sei auf dem Branch „rescue“.

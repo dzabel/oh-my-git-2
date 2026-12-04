@@ -67,6 +67,34 @@ git commit -m "Nap time!"
 git checkout --detach
 git branch -d main
 
+[setup:de]
+
+mkdir cage
+echo "Sieht sehr hungrig aus." > cage/lion
+echo "Ein kleines Kind.
+Es liebt Katzen über alles!" > child
+git add .
+git commit -m "Der Anfang"
+
+echo "Es hält einen Lutscher in der Hand." >> child
+git commit -am "Das Kind kauft etwas"
+
+mv child cage
+git add .
+git commit -m "Das Kind klettert irgendwo hinein"
+
+git rm cage/child
+echo "Sieht glücklich aus. :)" > cage/lion
+git add .
+git commit -m "Oh nein"
+
+echo "Es schläft." > cage/lion
+git add .
+git commit -m "Mittagsschlaf!"
+
+git checkout --detach
+git branch -d main
+
 [win]
 
 # Make sure that the child is happy.
@@ -75,7 +103,7 @@ git ls-tree --name-only -r HEAD | grep child
 
 # Make sure that the lion gets something to eat.
 #de: Sorg dafür, dass der Löwe etwas zu fressen bekommt.
-git show HEAD:cage/lion | grep -v "very hungry"
+git show HEAD:cage/lion | grep -v -e "very hungry" -e "sehr hungrig"
 
 [congrats]
 
@@ -98,3 +126,9 @@ Wenn du bereit bist: Unsere nächste Mission wartet schon …
 git switch --detach HEAD~3
 echo "Had a lollipop, and is very full." > cage/lion
 git add . && git commit -m "The lion gets the lollipop"
+
+[solution:de]
+
+git switch --detach HEAD~3
+echo "Hatte einen Lutscher und ist jetzt pappsatt." > cage/lion
+git add . && git commit -m "Der Löwe bekommt den Lutscher"

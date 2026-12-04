@@ -45,6 +45,37 @@ git commit -am "Yum"
 git branch -M main leap
 git checkout leap^^
 
+[setup:de]
+
+echo "Du verlässt dein Haus und machst dich auf den Weg zur Schule." > you
+git add .
+git commit -m "Guten Morgen!"
+
+echo "Du gehst auf der rechten Straßenseite." >> you
+git commit -am "Rechte Seite"
+
+echo "Du springst über einen Gullydeckel im Gehweg und kommst pünktlich in der Schule an." >> you
+git commit -am "Sprung"
+
+git checkout HEAD^ -b friend
+echo "Plötzlich fällst du hinunter, platschst in stinkendes Wasser und wirst von einem Alligator gefressen." >> you
+git commit -am "Ein neuer Freund"
+
+git checkout HEAD~2 -b music
+echo "Du gehst auf der linken Straßenseite." >> you
+git commit -am "Linke Seite"
+
+echo "Weil du etwas spät dran bist, fängst du an zu rennen. Jemand wirft ein Klavier aus dem Fenster, und es zerquetscht dich." >> you
+git commit -am "Klingt schön"
+
+git checkout HEAD^ -b ice-cream
+echo "Du hast keine Eile und gehst gemütlich. Unterwegs holst du dir sogar ein Eis. Du kommst zu spät zur Schule, deine Lehrerin ist wütend, und du fliegst von der Schule." >> you
+git commit -am "Lecker"
+
+git branch -M main leap
+
+git checkout leap^^
+
 [win]
 
 # Find the bad branches and delete them. Keep only the best one.

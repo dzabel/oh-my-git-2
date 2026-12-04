@@ -45,15 +45,35 @@ git checkout HEAD~1
 
 git branch -D main
 
+[setup:de]
+
+echo "Du packst das Geburtstagsgeschenk ein und schnappst dir dein Konzertticket." > you
+git add .
+git commit -m "Vorbereitungen für den Abend"
+
+echo "Du gehst zur Geburtstagsparty!" >> you
+git add .
+git commit -m "Zum Geburtstag gehen"
+
+git checkout HEAD~1
+
+echo "Du gehst zum Konzert!" > you
+git add .
+git commit -m "Zum Konzert gehen"
+
+git checkout HEAD~1
+
+git branch -D main
+
 [win]
 
 # Create a branch called 'birthday' that points to the birthday timeline.
 #de: Erstelle einen Branch namens 'birthday', der auf die Geburtstags-Zeitlinie zeigt.
-git show birthday | grep 'to the birthday'
+git show birthday | grep -e 'to the birthday' -e 'Zum Geburtstag'
 
 # Create a branch called 'concert' that points to the concert timeline.
 #de: Erstelle einen Branch namens 'concert', der auf die Konzert-Zeitlinie zeigt.
-git show concert | grep 'to the concert'
+git show concert | grep -e 'to the concert' -e 'Zum Konzert'
 
 [congrats]
 
@@ -71,7 +91,7 @@ Deine Freundin freut sich, dass du auf ihrer Geburtstagsparty warst, und dein Ko
 
 for c in $(git cat-file --batch-all-objects --batch-check='%(objectname) %(objecttype)' | awk '$2=="commit" {print $1}'); do
     case "$(git log -1 --format=%s "$c")" in
-        "Go to the birthday") git branch birthday "$c" ;;
-        "Go to the concert") git branch concert "$c" ;;
+        "Go to the birthday" | "Zum Geburtstag gehen") git branch birthday "$c" ;;
+        "Go to the concert" | "Zum Konzert gehen") git branch concert "$c" ;;
     esac
 done
