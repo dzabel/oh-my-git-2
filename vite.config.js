@@ -12,4 +12,8 @@ export default defineConfig({
         checker({typescript: true}),
         svelte(),
     ],
+    test: {
+        // The tests run real Git commands, which can take a while.
+        testTimeout: 120000,
+    },
 })
