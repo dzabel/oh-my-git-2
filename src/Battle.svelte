@@ -386,11 +386,11 @@
         flex: 1;
         display: grid;
         grid-template-columns: 2fr 1fr 30em;
-        grid-template-rows: 2fr 1fr;
+        grid-template-rows: 1fr 1.4fr;
         grid-template-areas:
             "repos repos log"
             "repos repos screen";
-        background: lightgreen;
+        background: var(--bg);
         overflow: hidden;
     }
 
@@ -404,7 +404,14 @@
 
     #screen {
         grid-area: screen;
-        font-family: Iosevka;
+        font-family: var(--code-font);
+        background: var(--terminal);
+        padding: 8px;
+    }
+    #screen :global(.xterm-viewport),
+    #screen :global(.xterm-screen),
+    #screen :global(.xterm-rows) {
+        background-color: var(--terminal) !important;
     }
 
     #repos {
@@ -413,7 +420,7 @@
         gap: 2px;
         flex-direction: column;
         overflow: hidden;
-        background: black;
+        background: var(--border);
     }
 
     #log,
@@ -428,7 +435,7 @@
         position: absolute;
         top: 0;
         left: 0;
-        background-color: blue;
+        background-color: var(--bg);
         z-index: 10;
     }
     #refreshing {
@@ -436,8 +443,10 @@
         left: 1em;
         bottom: 1em;
         padding: 1em;
-        border-radius: 1em;
-        background-color: rgba(0, 0, 0, 0.5);
-        color: white;
+        border-radius: 10px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-sm);
+        color: var(--muted);
     }
 </style>

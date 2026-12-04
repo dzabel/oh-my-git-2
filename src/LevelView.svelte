@@ -45,6 +45,20 @@
     let loading = true
     let messages: string[] = []
 
+    // The level text can be collapsed, to give the terminal more room.
+    let collapsed = false
+    try {
+        collapsed = localStorage.getItem("omg.levelTextCollapsed") === "true"
+    } catch (_) {
+        // No storage (e.g. blocked cookies): the text starts expanded.
+    }
+    function toggleText() {
+        collapsed = !collapsed
+        try {
+            localStorage.setItem("omg.levelTextCollapsed", String(collapsed))
+        } catch (_) {}
+    }
+
     let battle = new Battle([], () => {})
     let cards = level.cards
         .filter((name) => levelCards[name] !== undefined)
@@ -104,6 +118,7 @@
             }
             if (!solved && goals.length > 0 && goals.every(([_, ok]) => ok)) {
                 solved = true
+                collapsed = false
                 saveSolved(level.id(), usedCards)
             }
         } while (updateAgain)
@@ -208,17 +223,30 @@
             />
         {/each}
     </div>
-    <div id="level">
-        <h2>{level.title}</h2>
-        {@html format(level.description[0])}
-        {#each level.description.slice(1, shownTips + 1) as tip}
-            <div class="tip">{@html format(tip)}</div>
-        {/each}
-        {#if shownTips < level.description.length - 1}
-            <button on:click={() => shownTips++}>💡 {$t`Show a tip`}</button>
-        {/if}
-        {#if level.cli !== ""}
-            <div class="cli">{@html format(level.cli)}</div>
+    <div id="level" class:collapsed>
+        <div class="level-head">
+            <h2>{level.title}</h2>
+            <button
+                class="toggle"
+                title={collapsed ? $t`Show the text` : $t`Hide the text`}
+                on:click={toggleText}
+            >
+                {collapsed ? "▾" : "▴"}
+            </button>
+        </div>
+        {#if !collapsed}
+            {@html format(level.description[0])}
+            {#each level.description.slice(1, shownTips + 1) as tip}
+                <div class="tip">{@html format(tip)}</div>
+            {/each}
+            {#if shownTips < level.description.length - 1}
+                <button on:click={() => shownTips++}>
+                    💡 {$t`Show a tip`}
+                </button>
+            {/if}
+            {#if level.cli !== ""}
+                <div class="cli">{@html format(level.cli)}</div>
+            {/if}
         {/if}
 
         {#if goals.length > 0}
@@ -226,14 +254,14 @@
             <ul class="goals">
                 {#each goals as [description, ok]}
                     <li class:ok>
-                        {ok ? "✅" : "⬜"}
-                        {@html formatLine(description)}
+                        <span class="check">{ok ? "✓" : ""}</span>
+                        <span>{@html formatLine(description)}</span>
                     </li>
                 {/each}
             </ul>
         {/if}
 
-        {#if level.achievements.length > 0}
+        {#if level.achievements.length > 0 && !collapsed}
             <h3>{$t`Achievements in this level`}</h3>
             <ul class="achievements">
                 {#each level.achievements as id}
@@ -251,7 +279,7 @@
                 {:else}
                     <p>{$t`Good job, you solved the level!`}</p>
                 {/if}
-                <button on:click={() => dispatch("nextLevel")}>
+                <button class="primary" on:click={() => dispatch("nextLevel")}>
                     {$t`Next level`} ➡️
                 </button>
             </div>
@@ -280,49 +308,79 @@
     #grid {
         flex: 1;
         display: grid;
-        grid-template-columns: 2fr 30em;
-        grid-template-rows: 3fr 2fr auto;
+        grid-template-columns: 1fr minmax(32em, 40%);
+        grid-template-rows: auto 1fr auto;
         grid-template-areas:
             "repos level"
             "repos screen"
-            "hand hand";
+            "hand screen";
         overflow: hidden;
         min-height: 0;
     }
     #repos {
         grid-area: repos;
         display: flex;
-        gap: 2px;
+        gap: 1px;
         flex-direction: column;
         overflow: hidden;
-        background: black;
+        background: var(--border);
         position: relative;
     }
     #loading {
-        color: white;
+        color: var(--muted);
+        background: var(--surface);
         padding: 1em;
+        flex: 1;
     }
     #level {
         grid-area: level;
         overflow: auto;
-        background: lightgrey;
-        padding: 0.5em 1em;
+        background: var(--surface);
+        border-left: 1px solid var(--border);
+        padding: 0.75em 1.25em;
+        line-height: 1.6;
+        max-height: 40vh;
+        border-bottom: 1px solid var(--border);
+    }
+    .level-head {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.5em;
+    }
+    .level-head h2 {
+        flex: 1;
+    }
+    .toggle {
+        font-size: 1rem;
+        line-height: 1.2;
+        margin: 0.3em 0 0 0;
+        padding: 0.1em 0.55em;
+        color: var(--muted);
+    }
+    #level.collapsed h3 {
+        margin-top: 0.2em;
     }
     #level h2 {
-        font-size: 1.6em;
-        margin-bottom: 0.5em;
+        font-size: 1.4em;
+        margin: 0.2em 0 0.4em 0;
     }
     #level h3 {
-        font-weight: bold;
-        margin-top: 1em;
+        font-size: 0.8em;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--muted);
+        margin-top: 1.2em;
     }
     #level :global(p) {
         margin: 0.5em 0;
     }
     #level :global(code) {
-        font-family: Iosevka, monospace;
-        background: rgba(255, 255, 255, 0.6);
-        padding: 0 0.2em;
+        font-family: var(--code-font);
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        padding: 0 0.25em;
     }
     #level :global(code.block) {
         display: block;
@@ -330,68 +388,106 @@
     }
     .tip,
     .cli {
-        border-left: 0.3em solid grey;
-        padding-left: 0.5em;
-        margin: 0.5em 0;
+        background: var(--accent-soft);
+        border-left: 3px solid var(--accent);
+        border-radius: 0 8px 8px 0;
+        padding: 0.4em 0.8em;
+        margin: 0.6em 0;
     }
     .cli {
-        color: #444;
+        background: var(--surface-2);
+        border-left-color: var(--muted);
+        color: var(--muted);
     }
     ul {
         list-style: none;
         padding: 0;
     }
+    .goals li {
+        display: flex;
+        gap: 0.6em;
+        align-items: baseline;
+        margin: 0.3em 0;
+    }
+    .check {
+        flex-shrink: 0;
+        width: 1.1em;
+        height: 1.1em;
+        line-height: 1.1em;
+        border: 2px solid var(--border);
+        border-radius: 50%;
+        text-align: center;
+        font-size: 0.85em;
+        font-weight: bold;
+        color: white;
+        position: relative;
+        top: 0.15em;
+    }
+    .goals li.ok .check {
+        background: var(--success);
+        border-color: var(--success);
+    }
     .goals li.ok {
-        color: darkgreen;
+        color: var(--muted);
     }
     .congrats {
-        background: #b6e3a8;
-        padding: 0.5em;
-        border-radius: 0.5em;
+        background: var(--success-soft);
+        border: 1px solid #bbf7d0;
+        padding: 0.6em 1em;
+        border-radius: var(--radius);
         margin-top: 1em;
     }
     button {
-        font-size: 1rem;
+        font-size: 0.95rem;
         margin: 0.3em 0;
-        padding: 0.3em 0.8em;
-        border-radius: 0.4em;
-        border: none;
-        cursor: pointer;
+        padding: 0.35em 0.9em;
     }
     #screen {
         grid-area: screen;
-        font-family: Iosevka;
+        font-family: var(--code-font);
         overflow: auto;
+        background: var(--terminal);
+        padding: 8px;
+    }
+    #screen :global(.xterm-viewport),
+    #screen :global(.xterm-screen),
+    #screen :global(.xterm-rows) {
+        background-color: var(--terminal) !important;
     }
     #hand {
         grid-area: hand;
-        padding-top: 2.5em;
         display: flex;
         gap: 1em;
         justify-content: center;
         overflow-x: auto;
-        background: #b59e77;
-        padding: 0.5em;
+        background: var(--surface-2);
+        border-top: 1px solid var(--border);
+        padding: 1em 0.5em 0.75em;
+        font-size: 0.85em;
     }
-    /* Cards are played by clicking. Only grow them a little on hover, so
-       they still fit into the hand. */
+    /* Cards are played by clicking. They lift a little on hover, so their
+       title always stays visible. */
     #hand :global(.card.playable) {
         cursor: pointer;
+        transition:
+            transform 0.15s ease-out,
+            box-shadow 0.15s;
     }
     #hand :global(.card.playable:hover) {
-        transform: scale(1.08);
+        transform: translateY(-6px);
+        box-shadow: var(--shadow);
     }
     #state {
         position: absolute;
-        left: 50%;
+        left: 30%;
         transform: translateX(-50%);
         bottom: 14.3em;
         z-index: 999;
     }
     #messages {
         position: absolute;
-        top: 3em;
-        left: 50%;
+        top: 4.5em;
+        left: 30%;
         transform: translateX(-50%);
         z-index: 1000;
         display: flex;
@@ -399,10 +495,14 @@
         gap: 0.5em;
     }
     .message {
-        background: #227a38;
-        color: white;
-        padding: 0.5em 1em;
-        border-radius: 0.5em;
-        font-size: 1.2em;
+        background: var(--surface);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-left: 4px solid var(--success);
+        box-shadow: var(--shadow);
+        padding: 0.6em 1em;
+        border-radius: 10px;
+        font-size: 1.05em;
+        max-width: 40em;
     }
 </style>

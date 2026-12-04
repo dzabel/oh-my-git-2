@@ -37,6 +37,13 @@ git() {
     { echo "git $*" >> "$(command git rev-parse --git-dir 2>/dev/null || echo /dev/null)/omg-commands"; } 2>/dev/null || true
     command git "$@"
 }
+# The prompt shows the folder and the current branch, like "yours (main) $".
+# It uses "command git", so it isn't logged as a command of the player.
+omg_branch() {
+    local b
+    b=$(command git branch --show-current 2>/dev/null) && [ -n "$b" ] && printf " (%s)" "$b"
+}
+PS1='\\[\\033[36m\\]\\W\\[\\033[33m\\]$(omg_branch)\\[\\033[0m\\] $ '
 `
 
 export class LevelRunner {
