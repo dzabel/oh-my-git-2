@@ -19,6 +19,10 @@ This is totally optional! But this will be a super useful skill in the real worl
 
 echo "The glass is full of water." > glass
 
+[setup:de]
+
+echo "Das Glas ist voller Wasser." > glass
+
 [win]
 
 # Make a snapshot of the glass (a "commit")
@@ -27,11 +31,11 @@ git rev-parse HEAD
 
 # Change the contents of the glass!
 #de: Verändere den Inhalt des Glases!
-! test "$(cat glass)" = "The glass is full of water."
+! grep -qx -e "The glass is full of water." -e "Das Glas ist voller Wasser." glass
 
 # And make a second commit!
 #de: Und mach einen zweiten Commit!
-git rev-parse HEAD^ && ! test "$(git show main:glass)" = "The glass is full of water."
+git rev-parse HEAD^ && ! git show main:glass | grep -qx -e "The glass is full of water." -e "Das Glas ist voller Wasser."
 
 [congrats]
 
@@ -62,3 +66,9 @@ Tipp: Eine gute Commit-Nachricht ist kurz und sagt, was der Commit tut – zum B
 git add . && git commit -m "Fill the glass" -q
 echo "The glass is empty." > glass
 git add . && git commit -m "Drink the water" -q
+
+[solution:de]
+
+git add . && git commit -m "Glas füllen" -q
+echo "Das Glas ist leer." > glass
+git add . && git commit -m "Wasser trinken" -q

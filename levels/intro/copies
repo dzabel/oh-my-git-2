@@ -37,6 +37,27 @@ echo "~ Why I want to learn Git ~
 
 cp form2_final.txt form2_really_final.txt
 
+[setup:de]
+
+rm -rf .git
+
+echo "~ Warum ich Git lernen will ~
+
+(Das muss ich noch schreiben.)" >> form.txt
+
+
+echo "~ Warum ich Git lernen will ~
+
+- Damit ich Fehler rückgängig machen kann" >> form2.txt
+
+
+echo "~ Warum ich Git lernen will ~
+
+- Damit ich Fehler rückgängig machen kann
+- Um meine Projekte über die Zeit zu verfolgen" >> form2_final.txt
+
+cp form2_final.txt form2_really_final.txt
+
 [win]
 
 # Add another line to form2_really_final.txt!
@@ -60,3 +81,7 @@ Du kannst es kaum erwarten, diese Zeitmaschinen auszuprobieren!
 [solution]
 
 echo "- To work together with others" >> form2_really_final.txt
+
+[solution:de]
+
+echo "- Um mit anderen zusammenzuarbeiten" >> form2_really_final.txt

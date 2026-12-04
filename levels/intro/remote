@@ -26,6 +26,15 @@ git push -u teacher main
 
 git update-ref -d refs/remotes/teacher/main
 
+[setup:de]
+
+echo "~ Liste der aktuellen Schülerinnen und Schüler ~" > students
+git add .
+git commit -m "Erste Version"
+git push -u teacher main
+
+git update-ref -d refs/remotes/teacher/main
+
 [setup teacher]
 
 git reset --hard main
@@ -36,6 +45,17 @@ echo "
 
 git add .
 git commit -m "Added two students"
+
+[setup teacher:de]
+
+git reset --hard main
+
+echo " 
+- Sam
+- Alex" >> students
+
+git add .
+git commit -m "Zwei Schüler hinzugefügt"
 
 [win]
 
@@ -76,4 +96,11 @@ Willkommen an der Zeitreise-Schule! :) Wir sehen uns morgen zur ersten Stunde!
 git pull
 echo "- Alex" >> students
 git add . && git commit -m "Add Alex to the students"
+git push
+
+[solution:de]
+
+git pull
+echo "- Alex" >> students
+git add . && git commit -m "Alex in die Liste eintragen"
 git push

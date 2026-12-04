@@ -28,9 +28,23 @@ echo "~ Why I want to learn Git ~
 - So that I can undo mistakes
 - To track my projects over time" >> form.txt
 
+[setup:de]
+
+rm -rf .git
+
+echo "~ Warum ich Git lernen will ~
+
+- Damit ich Fehler rückgängig machen kann
+- Um meine Projekte über die Zeit zu verfolgen" >> form.txt
+
 [actions]
 
-test "$(cat form.txt | wc -l )" -ge 5 && echo "(Has been stolen by your cat.)
+if test "$OMG_LANG" = de; then
+    STOLEN="(Wurde von deiner Katze geklaut.)"
+else
+    STOLEN="(Has been stolen by your cat.)"
+fi
+test "$(cat form.txt | wc -l )" -ge 5 && echo "$STOLEN
 
 
 
@@ -63,3 +77,7 @@ Du brauchst eindeutig eine bessere Lösung.
 [solution]
 
 echo "- To work together with others" >> form.txt
+
+[solution:de]
+
+echo "- Um mit anderen zusammenzuarbeiten" >> form.txt

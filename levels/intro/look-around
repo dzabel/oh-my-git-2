@@ -61,6 +61,20 @@ git add shopping_list
 
 echo "Get the bike from the repair shop!" > todo
 
+[setup:de]
+
+echo "- Milch" > shopping_list
+git add .
+git commit -m "Einkaufsliste anfangen"
+
+echo "- Brot" >> shopping_list
+git commit -am "Brot ergänzen"
+
+echo "- Käse" >> shopping_list
+git add shopping_list
+
+echo "Fahrrad aus der Werkstatt holen!" > todo
+
 [win]
 
 # Use `git status` to see what's going on.
@@ -77,7 +91,7 @@ grep -Eq '^ *git +diff' .git/omg-commands
 
 # Commit the prepared change (the cheese) - but not the new file.
 #de: Committe die vorbereitete Änderung (den Käse) – aber nicht die neue Datei.
-git show HEAD:shopping_list | grep -q Cheese && ! git cat-file -e HEAD:todo 2>/dev/null
+git show HEAD:shopping_list | grep -q -e Cheese -e Käse && ! git cat-file -e HEAD:todo 2>/dev/null
 
 [congrats]
 
@@ -98,3 +112,11 @@ git status && echo "git status" >> .git/omg-commands
 git log --oneline --graph --all && echo "git log --oneline --graph --all" >> .git/omg-commands
 git diff --staged && echo "git diff --staged" >> .git/omg-commands
 git commit -m "Add cheese"
+
+[solution:de]
+
+# Im Spiel werden getippte Befehle automatisch protokolliert.
+git status && echo "git status" >> .git/omg-commands
+git log --oneline --graph --all && echo "git log --oneline --graph --all" >> .git/omg-commands
+git diff --staged && echo "git diff --staged" >> .git/omg-commands
+git commit -m "Käse ergänzen"
