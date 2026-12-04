@@ -80,11 +80,75 @@ git commit -m "You eat the donut"
 git checkout --detach main
 
 
+[setup:de]
+
+echo "Du hast kein Baguette.
+
+Du hast keinen Kaffee.
+
+Du hast keinen Donut." > you
+
+git add .
+git commit -m "Der Anfang"
+
+git checkout -b baguette main
+echo "Du hast ein Baguette.
+
+Du hast keinen Kaffee.
+
+Du hast keinen Donut." > you
+git add .
+git commit -m "Du kaufst ein Baguette"
+
+echo "Du hast ein Baguette gegessen.
+
+Du hast keinen Kaffee.
+
+Du hast keinen Donut." > you
+git add .
+git commit -m "Du isst das Baguette"
+
+git checkout -b coffee main
+echo "Du hast kein Baguette.
+
+Du hast Kaffee.
+
+Du hast keinen Donut." > you
+git add .
+git commit -m "Du kaufst Kaffee"
+
+echo "Du hast kein Baguette.
+
+Du hast Kaffee getrunken.
+
+Du hast keinen Donut." > you
+git add .
+git commit -m "Du trinkst den Kaffee"
+
+git checkout -b donut main
+echo "Du hast kein Baguette.
+
+Du hast keinen Kaffee.
+
+Du hast einen Donut." > you
+git add .
+git commit -m "Du kaufst einen Donut"
+
+echo "Du hast kein Baguette.
+
+Du hast keinen Kaffee.
+
+Du hast einen Donut gegessen." > you
+git add .
+git commit -m "Du isst den Donut"
+
+git checkout --detach main
+
 [win]
 
 # Order all three branches into one and move the main branch ref
 #de: Ordne alle drei Branches in einer Zeitlinie an und verschiebe den Branch main dorthin
-{ git show main:you | grep "You ate.*baguette"; } && { git show main:you | grep "You drank.*coffee"; } && { git show main:you | grep "You ate.*donut"; } && { test "$(git log main --oneline | wc -l)" -eq 7; }
+{ git show main:you | grep -e "You ate.*baguette" -e "Baguette gegessen"; } && { git show main:you | grep -e "You drank.*coffee" -e "Kaffee getrunken"; } && { git show main:you | grep -e "You ate.*donut" -e "Donut gegessen"; } && { test "$(git log main --oneline | wc -l)" -eq 7; }
 
 [congrats]
 

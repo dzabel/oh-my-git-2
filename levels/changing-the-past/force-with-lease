@@ -50,11 +50,30 @@ git reset --hard main
 echo "A time machine app, now without typos." > app
 git commit -am "Fix a typo"
 
+[setup yours:de]
+
+echo "Eine Zeitmaschinen-App." > app
+git add .
+git commit -m "Erster Commit"
+git push team main
+
+git switch -c feature
+echo "Zeigt das aktuelle Jahr an." > clock
+git add clock
+git commit -m "Eine Uhr hinzufügen"
+git push -u team feature
+
+[setup team:de]
+
+git reset --hard main
+echo "Eine Zeitmaschinen-App, jetzt ohne Tippfehler." > app
+git commit -am "Tippfehler beheben"
+
 [win]
 
 # Put your feature on top of the team's newest main.
 #de: Setz dein Feature oben auf den neuesten main-Stand des Teams.
-git merge-base --is-ancestor team/main feature && git log -1 --format=%s team/main | grep -q "typo"
+git merge-base --is-ancestor team/main feature && git log -1 --format=%s team/main | grep -q -e "typo" -e "Tippfehler"
 
 [win team]
 
@@ -64,7 +83,7 @@ git merge-base --is-ancestor main feature && git cat-file -e feature:clock
 
 # The team's main branch was not changed.
 #de: Der main-Branch des Teams wurde nicht verändert.
-test "$(git log -1 --format=%s main)" = "Fix a typo"
+git log -1 --format=%s main | grep -qx -e "Fix a typo" -e "Tippfehler beheben"
 
 [congrats]
 

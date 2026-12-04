@@ -46,6 +46,25 @@ git commit -am "Decide on the beach"
 
 git switch plans
 
+[setup:de]
+
+echo "Reiseziel: ???" > trip
+git add .
+git commit -m "Die Reise planen"
+
+git switch -c plans
+echo "Reiseziel: die Berge" > trip
+git commit -am "In die Berge fahren"
+echo "Mitnehmen: Wanderschuhe, Regenjacke" > packing
+git add packing
+git commit -m "Eine Packliste schreiben"
+
+git switch main
+echo "Reiseziel: der Strand" > trip
+git commit -am "Für den Strand entscheiden"
+
+git switch plans
+
 [win]
 
 # Put the plans on top of main.
@@ -73,5 +92,13 @@ Gut gemacht! Deine Zeitlinie ist jetzt schön linear – als hättest du erst na
 git rebase main || true
 omg_tick
 echo "Destination: the beach - and the mountains next year" > trip
+git add trip
+git rebase --continue
+
+[solution:de]
+
+git rebase main || true
+omg_tick
+echo "Reiseziel: der Strand – und nächstes Jahr die Berge" > trip
 git add trip
 git rebase --continue

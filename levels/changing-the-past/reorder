@@ -70,11 +70,70 @@ You are wearing a shirt.
 You are wearing shoes." > you
 git commit -am "Put on shirt"
 
+[setup:de]
+
+echo "Du bist gerade aufgewacht.
+
+Du trägst KEINE Unterhose.
+
+Du trägst KEINE Hose.
+
+Du trägst KEIN Hemd.
+
+Du trägst KEINE Schuhe." > you
+git add .
+
+git commit -m "Der Anfang"
+
+echo "Du bist gerade aufgewacht.
+
+Du trägst KEINE Unterhose.
+
+Du trägst KEINE Hose.
+
+Du trägst KEIN Hemd.
+
+Du trägst Schuhe." > you
+git commit -am "Schuhe anziehen"
+
+echo "Du bist gerade aufgewacht.
+
+Du trägst KEINE Unterhose.
+
+Du trägst eine Hose.
+
+Du trägst KEIN Hemd.
+
+Du trägst Schuhe." > you
+git commit -am "Hose anziehen"
+
+echo "Du bist gerade aufgewacht.
+
+Du trägst eine Unterhose.
+
+Du trägst eine Hose.
+
+Du trägst KEIN Hemd.
+
+Du trägst Schuhe." > you
+git commit -am "Unterhose anziehen"
+
+echo "Du bist gerade aufgewacht.
+
+Du trägst eine Unterhose.
+
+Du trägst eine Hose.
+
+Du trägst ein Hemd.
+
+Du trägst Schuhe." > you
+git commit -am "Hemd anziehen"
+
 [win]
 
 # Reorder the commits to dress yourself in the correct way
 #de: Sortiere die Commits so um, dass du dich in der richtigen Reihenfolge anziehst
-{ git log main --oneline | tr '\n' ' ' | grep -q 'shoes.*pants.*underwear'; } && { test "$(git log main --oneline | wc -l)" -eq 5; }
+{ git log main --oneline | tr '\n' ' ' | grep -q -e 'shoes.*pants.*underwear' -e 'Schuhe.*Hose.*Unterhose'; } && { test "$(git log main --oneline | wc -l)" -eq 5; }
 
 [congrats]
 
@@ -97,10 +156,10 @@ Setz das Level gern zurück und probier den anderen Weg aus! Welcher gefällt di
 # Reorder the todo list of an interactive rebase: underwear, pants, shirt, shoes.
 cat > ../reorder-todo <<'TODO'
 #!/bin/sh
-grep -E "underwear" "$1" > "$1.new"
-grep -E "pants" "$1" >> "$1.new"
-grep -E "shirt" "$1" >> "$1.new"
-grep -E "shoes" "$1" >> "$1.new"
+grep -E "underwear|Unterhose" "$1" > "$1.new"
+grep -E "pants|Hose anziehen" "$1" >> "$1.new"
+grep -E "shirt|Hemd" "$1" >> "$1.new"
+grep -E "shoes|Schuhe" "$1" >> "$1.new"
 mv "$1.new" "$1"
 TODO
 chmod +x ../reorder-todo
