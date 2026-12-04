@@ -1,4 +1,4 @@
-import type {Terminal} from "linux-browser-shell"
+import type {Terminal} from "../shell.ts"
 import {Level} from "./level.ts"
 import {decodeUTF8} from "../repository.ts"
 

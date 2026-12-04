@@ -1,4 +1,4 @@
-import type {Terminal} from "linux-browser-shell"
+import type {Terminal} from "./shell.ts"
 import {cloneDeep} from "lodash"
 
 export type ObjectID = string
@@ -343,12 +343,12 @@ export class Repository {
 
     async getFileList(): Promise<string[]> {
         let output = await this.terminal.run("ls -1 --color=none")
-        return output.split("\n")
+        return decodeUTF8(output).split("\n")
     }
 
     async updateRefs(): Promise<void> {
         let output = await this.terminal.run("git show-ref || true")
-        let lines = output.split("\n")
+        let lines = decodeUTF8(output).split("\n")
         for (let line of lines) {
             let [_, name] = line.split(" ")
             if (name) {
@@ -391,7 +391,7 @@ export class Repository {
 
     async updateIndex(): Promise<void> {
         let output = await this.terminal.run("git ls-files -s")
-        let lines = output.split("\n")
+        let lines = decodeUTF8(output).split("\n")
         this.index.entries = []
         for (let line of lines) {
             if (line !== "") {
@@ -410,7 +410,9 @@ export class Repository {
         var output = await this.terminal.run(
             "find . -type f -not -path '*/\\.git/*'",
         )
-        let lines = output.split("\n")
+        // Names are sent back to the VM in commands, so they are decoded
+        // first (the terminal returns one character per byte).
+        let lines = decodeUTF8(output).split("\n")
         this.workingDirectory.entries = []
         this.files = {}
         for (let line of lines) {

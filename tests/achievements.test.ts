@@ -18,7 +18,7 @@ import {
     type AchievementID,
 } from "../src/achievements.ts"
 
-// Implements the part of linux-browser-shell's Terminal that the game uses.
+// Implements the part of the shell's Terminal (src/shell.ts) that the game uses.
 class NodeTerminal {
     cwd = "/"
 

@@ -8,7 +8,7 @@
     import LevelSelect from "./LevelSelect.svelte"
     import LevelView from "./LevelView.svelte"
     import AchievementOverview from "./AchievementOverview.svelte"
-    import {LinuxBrowserShell} from "linux-browser-shell"
+    import {LinuxBrowserShell} from "./shell.ts"
 
     import {Battle, Adventure, Decision, Win} from "./cards.ts"
     import {t} from "svelte-i18n-lingui"
@@ -58,7 +58,6 @@
         initLanguage()
 
         shell = new LinuxBrowserShell({
-            wasm: "./v86/v86.wasm",
             bios: "./v86/seabios.bin",
             vga_bios: "./v86/vgabios.bin",
             cdrom: "./v86/image.iso",

@@ -4,6 +4,8 @@
 [core]
 	editor = nano
 	pager = less -FRX
+	# Show file names with umlauts as they are, not as "\303\274ber.txt".
+	quotePath = false
 [init]
 	defaultBranch = main
 [log]

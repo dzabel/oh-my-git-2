@@ -10,7 +10,7 @@
     import RepoAdder from "./RepoAdder.svelte"
     import Win from "./Win.svelte"
 
-    import {Terminal} from "linux-browser-shell"
+    import {Terminal} from "./shell.ts"
     import {Repository, GitBlob} from "./repository.ts"
     import {
         AchievementTracker,

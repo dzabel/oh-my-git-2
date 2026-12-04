@@ -9,7 +9,7 @@
     import CardSvelte from "./Card.svelte"
     import StateIndicator from "./StateIndicator.svelte"
 
-    import {Terminal} from "linux-browser-shell"
+    import {Terminal} from "./shell.ts"
     import {Repository} from "./repository.ts"
     import {
         Achievement,

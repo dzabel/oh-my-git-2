@@ -1,7 +1,7 @@
 <script context="module" lang="ts">
-    import {Terminal} from "linux-browser-shell"
+    import {Terminal} from "./shell.ts"
 
-    // linux-browser-shell can attach a terminal only once, and can't detach
+    // A terminal can be attached only once, and can't detach
     // it again. So every terminal gets its own div, which we move to the
     // component that currently shows it.
     const terminalDivs = new Map<Terminal, HTMLDivElement>()
