@@ -145,7 +145,7 @@ msgstr "Change the order of commits with an interactive rebase"
 msgid "Changing the past"
 msgstr "Changing the past"
 
-#: src/LevelSelect.svelte:45
+#: src/LevelSelect.svelte:75
 msgid "Chapter mastered"
 msgstr "Chapter mastered"
 
@@ -625,7 +625,7 @@ msgstr "Levels"
 #~ msgstr "Library"
 
 #: src/About.svelte:38
-#: src/LevelSelect.svelte:88
+#: src/LevelSelect.svelte:131
 msgid "License"
 msgstr "License"
 
@@ -756,6 +756,10 @@ msgstr "Overwrite a remote branch safely, with --force-with-lease"
 #: src/cards.ts:646
 msgid "Overwrite the branch on the remote - but only if nobody else changed it in the meantime."
 msgstr "Overwrite the branch on the remote - but only if nobody else changed it in the meantime."
+
+#: src/LevelSelect.svelte:105
+msgid "Partly known"
+msgstr "Partly known"
 
 #: src/Decision.svelte:11
 #~ msgid "Pick a card!"
@@ -972,7 +976,7 @@ msgstr "Show the text"
 msgid "Show where HEAD has been before. Helps to find lost commits."
 msgstr "Show where HEAD has been before. Helps to find lost commits."
 
-#: src/LevelSelect.svelte:34
+#: src/LevelSelect.svelte:58
 msgid "Show your Git diploma"
 msgstr "Show your Git diploma"
 
@@ -988,11 +992,11 @@ msgstr "Signed: {0}"
 msgid "Skip"
 msgstr "Skip"
 
-#: src/LevelSelect.svelte:74
+#: src/LevelSelect.svelte:117
 msgid "Solved"
 msgstr "Solved"
 
-#: src/LevelSelect.svelte:69
+#: src/LevelSelect.svelte:112
 msgid "Solved without cards"
 msgstr "Solved without cards"
 
@@ -1140,6 +1144,14 @@ msgstr "Working directory"
 #~ msgid "You"
 #~ msgstr "You"
 
+#: src/LevelSelect.svelte:64
+msgid "You already unlocked the achievements of these levels, for example in the game. Play them to solve them."
+msgstr "You already unlocked the achievements of these levels, for example in the game. Play them to solve them."
+
+#: src/LevelSelect.svelte:31
+msgid "You already unlocked: {0}"
+msgstr "You already unlocked: {0}"
+
 #: src/cards.ts:1531
 #~ msgid "You drew {0}."
 #~ msgstr "You drew {0}."
@@ -1147,6 +1159,11 @@ msgstr "Working directory"
 #: src/cards.ts:1482
 #~ msgid "You ended your turn"
 #~ msgstr "You ended your turn"
+
+#: src/LevelSelect.svelte:63
+#: src/LevelSelect.svelte:104
+msgid "You know this"
+msgstr "You know this"
 
 #: src/cards.ts:839
 msgid "You may remove a card from your deck!"

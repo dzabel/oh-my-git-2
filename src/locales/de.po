@@ -141,7 +141,7 @@ msgstr "Ändere die Reihenfolge von Commits mit einem interaktiven Rebase"
 msgid "Changing the past"
 msgstr "Die Vergangenheit ändern"
 
-#: src/LevelSelect.svelte:45
+#: src/LevelSelect.svelte:75
 msgid "Chapter mastered"
 msgstr "Kapitel gemeistert"
 
@@ -605,7 +605,7 @@ msgstr "Levels"
 #~ msgstr "Bibliothek"
 
 #: src/About.svelte:38
-#: src/LevelSelect.svelte:88
+#: src/LevelSelect.svelte:131
 msgid "License"
 msgstr "Lizenz"
 
@@ -732,6 +732,10 @@ msgstr "Überschreibe einen Remote-Branch sicher, mit --force-with-lease"
 #: src/cards.ts:646
 msgid "Overwrite the branch on the remote - but only if nobody else changed it in the meantime."
 msgstr "Überschreibe den Branch auf dem Remote – aber nur, wenn ihn niemand sonst inzwischen geändert hat."
+
+#: src/LevelSelect.svelte:105
+msgid "Partly known"
+msgstr "Teilweise bekannt"
 
 #: src/Decision.svelte:11
 #~ msgid "Pick a card!"
@@ -940,7 +944,7 @@ msgstr "Text ausklappen"
 msgid "Show where HEAD has been before. Helps to find lost commits."
 msgstr "Zeig, wo HEAD vorher war. Hilft, verlorene Commits zu finden."
 
-#: src/LevelSelect.svelte:34
+#: src/LevelSelect.svelte:58
 msgid "Show your Git diploma"
 msgstr "Zeig dein Git-Diplom"
 
@@ -956,11 +960,11 @@ msgstr "Unterschrift: {0}"
 msgid "Skip"
 msgstr "Überspringen"
 
-#: src/LevelSelect.svelte:74
+#: src/LevelSelect.svelte:117
 msgid "Solved"
 msgstr "Gelöst"
 
-#: src/LevelSelect.svelte:69
+#: src/LevelSelect.svelte:112
 msgid "Solved without cards"
 msgstr "Ohne Karten gelöst"
 
@@ -1108,6 +1112,14 @@ msgstr "Arbeitsverzeichnis"
 #~ msgid "You"
 #~ msgstr "Du"
 
+#: src/LevelSelect.svelte:64
+msgid "You already unlocked the achievements of these levels, for example in the game. Play them to solve them."
+msgstr "Die Achievements dieser Levels hast du schon freigeschaltet, zum Beispiel im Spiel. Gelöst sind sie, wenn du sie spielst."
+
+#: src/LevelSelect.svelte:31
+msgid "You already unlocked: {0}"
+msgstr "Schon freigeschaltet: {0}"
+
 #: src/cards.ts:1531
 #~ msgid "You drew {0}."
 #~ msgstr "Du hast {0} gezogen."
@@ -1115,6 +1127,11 @@ msgstr "Arbeitsverzeichnis"
 #: src/cards.ts:1482
 #~ msgid "You ended your turn"
 #~ msgstr "Du hast deinen Zug beendet"
+
+#: src/LevelSelect.svelte:63
+#: src/LevelSelect.svelte:104
+msgid "You know this"
+msgstr "Kannst du schon"
 
 #: src/cards.ts:839
 msgid "You may remove a card from your deck!"

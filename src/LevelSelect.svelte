@@ -3,13 +3,37 @@
     import {createEventDispatcher} from "svelte"
     import Win from "./Win.svelte"
     import Credits from "./Credits.svelte"
-    import {Chapter} from "./levels/level.ts"
+    import {Chapter, Level} from "./levels/level.ts"
+    import {getAchievements, loadUnlocked} from "./achievements.ts"
     import {loadSolved, isMastered, chapterNames} from "./progress.ts"
     const dispatch = createEventDispatcher()
 
     export let chapters: Chapter[]
 
     let solved = loadSolved()
+    let unlocked = loadUnlocked()
+    let achievements: Record<string, any> = getAchievements()
+
+    // The achievements of an unsolved level that the player already
+    // unlocked somewhere else, for example in the game. The level is only
+    // marked, it doesn't count as solved.
+    function known(level: Level): string[] {
+        if (solved[level.id()] !== undefined) {
+            return []
+        }
+        return level.achievements.filter(
+            (id) => unlocked.includes(id) && achievements[id],
+        )
+    }
+
+    function knownTooltip(level: Level): string {
+        let names = known(level).map((id) => $t(achievements[id].description))
+        return $t`You already unlocked: ${names.join(", ")}`
+    }
+
+    $: anyKnown = chapters.some((c) =>
+        c.levels.some((l) => known(l).length > 0),
+    )
     let showDiploma = false
 
     $: allMastered = chapters
@@ -34,6 +58,12 @@
                 🎓 {$t`Show your Git diploma`}
             </button>
         {/if}
+        {#if anyKnown}
+            <p class="legend">
+                <span class="known-chip">{$t`You know this`}</span>
+                {$t`You already unlocked the achievements of these levels, for example in the game. Play them to solve them.`}
+            </p>
+        {/if}
         {#each chapters as chapter, c}
             <section class="chapter">
                 <div class="chapter-head">
@@ -57,12 +87,25 @@
                 </div>
                 <div class="levels">
                     {#each chapter.levels as level, l}
+                        {@const knownCount = known(level).length}
                         <button
                             class:solved={solved[level.id()] !== undefined}
+                            class:known={knownCount > 0}
+                            title={knownCount > 0 ? knownTooltip(level) : null}
                             on:click={() => dispatch("openLevel", level)}
                         >
                             <span class="number">{c + 1}.{l + 1}</span>
-                            <span class="title">{level.title}</span>
+                            <span class="title">
+                                {level.title}
+                                {#if knownCount > 0}
+                                    <span class="known-chip">
+                                        {knownCount ===
+                                        level.achievements.length
+                                            ? $t`You know this`
+                                            : $t`Partly known`}
+                                    </span>
+                                {/if}
+                            </span>
                             {#if solved[level.id()] === "cli"}
                                 <span
                                     class="badge"
@@ -197,6 +240,29 @@
     .levels button.solved .number {
         background: var(--success-soft);
         color: var(--success);
+    }
+    .levels button.known {
+        border: 1px dashed var(--accent);
+    }
+    .known-chip {
+        display: inline-block;
+        margin-left: 0.3em;
+        padding: 0 0.5em;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 0.75em;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+    .legend {
+        max-width: 80rem;
+        margin: 0 auto 1.5em auto;
+        color: var(--muted);
+        font-size: 0.9em;
+    }
+    .legend .known-chip {
+        margin: 0 0.4em 0 0;
     }
     footer {
         max-width: 80rem;
