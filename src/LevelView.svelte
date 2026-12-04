@@ -5,6 +5,7 @@
     import {get} from "svelte/store"
 
     import TerminalSvelte from "./Terminal.svelte"
+    import Splitter from "./Splitter.svelte"
     import RepositorySvelte from "./Repository.svelte"
     import CardSvelte from "./Card.svelte"
     import StateIndicator from "./StateIndicator.svelte"
@@ -47,6 +48,15 @@
 
     // The level text can be collapsed, to give the terminal more room.
     let collapsed = false
+
+    // The player can drag the width of the right column, and the height of
+    // the level text. null is the default size.
+    let rightWidth: number | null = null
+    let levelHeight: number | null = null
+    let levelDiv: HTMLDivElement
+    let screenDiv: HTMLDivElement
+    $: columns = `1fr 6px ${rightWidth === null ? "minmax(32em, 40%)" : rightWidth + "px"}`
+    $: rows = `${levelHeight === null || collapsed ? "auto" : levelHeight + "px"} 6px 1fr auto`
     try {
         collapsed = localStorage.getItem("omg.levelTextCollapsed") === "true"
     } catch (_) {
@@ -206,7 +216,11 @@
     {/each}
 </div>
 
-<div id="grid">
+<div
+    id="grid"
+    style:grid-template-columns={columns}
+    style:grid-template-rows={rows}
+>
     <div id="repos">
         {#if loading}
             <div id="loading">{$t`Setting up the level...`}</div>
@@ -223,7 +237,20 @@
             />
         {/each}
     </div>
-    <div id="level" class:collapsed>
+    <Splitter
+        bind:size={rightWidth}
+        sign={-1}
+        min={320}
+        max={Math.max(window.innerWidth - 300, 320)}
+        measure={() => screenDiv.offsetWidth}
+        storageKey="omg.layout.rightWidth"
+    />
+    <div
+        id="level"
+        class:collapsed
+        class:sized={levelHeight !== null}
+        bind:this={levelDiv}
+    >
         <div class="level-head">
             <h2>{level.title}</h2>
             <button
@@ -285,7 +312,17 @@
             </div>
         {/if}
     </div>
-    <div id="screen">
+    <div class="hsplit">
+        <Splitter
+            bind:size={levelHeight}
+            direction="row"
+            min={80}
+            max={Math.max(window.innerHeight - 250, 80)}
+            measure={() => levelDiv.offsetHeight}
+            storageKey="omg.layout.levelHeight"
+        />
+    </div>
+    <div id="screen" bind:this={screenDiv}>
         <TerminalSvelte terminal={foregroundTerminal} />
     </div>
     {#if cards.length > 0}
@@ -308,12 +345,11 @@
     #grid {
         flex: 1;
         display: grid;
-        grid-template-columns: 1fr minmax(32em, 40%);
-        grid-template-rows: auto 1fr auto;
         grid-template-areas:
-            "repos level"
-            "repos screen"
-            "hand screen";
+            "repos vsplit level"
+            "repos vsplit hsplit"
+            "repos vsplit screen"
+            "hand vsplit screen";
         overflow: hidden;
         min-height: 0;
     }
@@ -336,11 +372,20 @@
         grid-area: level;
         overflow: auto;
         background: var(--surface);
-        border-left: 1px solid var(--border);
         padding: 0.75em 1.25em;
         line-height: 1.6;
         max-height: 40vh;
-        border-bottom: 1px solid var(--border);
+    }
+    #level.sized:not(.collapsed) {
+        max-height: none;
+    }
+    #grid > :global(.splitter.column) {
+        grid-area: vsplit;
+    }
+    .hsplit {
+        grid-area: hsplit;
+        display: flex;
+        flex-direction: column;
     }
     .level-head {
         display: flex;

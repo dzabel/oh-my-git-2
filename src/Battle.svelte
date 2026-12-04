@@ -3,6 +3,11 @@
     import {t} from "svelte-i18n-lingui"
 
     import TerminalSvelte from "./Terminal.svelte"
+    import Splitter from "./Splitter.svelte"
+
+    // The player can drag the width of the right column.
+    let rightWidth: number | null = null
+    let screenDiv: HTMLDivElement
     import Hand from "./Hand.svelte"
     import StateIndicator from "./StateIndicator.svelte"
     import Achievements from "./Achievements.svelte"
@@ -340,7 +345,12 @@
     />
 {/if}
 
-<div id="grid">
+<div
+    id="grid"
+    style:grid-template-columns="1fr 6px {rightWidth === null
+        ? '30em'
+        : rightWidth + 'px'}"
+>
     <div id="repos">
         {#each repos as repo}
             <RepositorySvelte
@@ -360,6 +370,14 @@
             <div id="refreshing">Refreshing...</div>
         {/if}
     </div>
+    <Splitter
+        bind:size={rightWidth}
+        sign={-1}
+        min={320}
+        max={Math.max(window.innerWidth - 300, 320)}
+        measure={() => screenDiv.offsetWidth}
+        storageKey="omg.layout.gameRightWidth"
+    />
     <div id="log">
         <Achievements
             tracker={achievementTracker}
@@ -368,7 +386,7 @@
             }}
         />
     </div>
-    <div id="screen">
+    <div id="screen" bind:this={screenDiv}>
         <TerminalSvelte terminal={foregroundTerminal} />
     </div>
     <!--<div id="hand">
@@ -385,13 +403,15 @@
     #grid {
         flex: 1;
         display: grid;
-        grid-template-columns: 2fr 1fr 30em;
         grid-template-rows: 1fr 1.4fr;
         grid-template-areas:
-            "repos repos log"
-            "repos repos screen";
+            "repos vsplit log"
+            "repos vsplit screen";
         background: var(--bg);
         overflow: hidden;
+    }
+    #grid > :global(.splitter) {
+        grid-area: vsplit;
     }
 
     #state {

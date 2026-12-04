@@ -28,8 +28,6 @@
             wrapper.appendChild(terminalDiv)
             terminal.attach(terminalDiv)
             terminalDivs.set(terminal, terminalDiv)
-            // TODO: hack...
-            terminal.send(`stty rows 20 cols 20\nstty rows 21 cols 50\n`)
         }
     })
 </script>

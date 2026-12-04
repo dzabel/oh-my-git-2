@@ -89,6 +89,13 @@
         await writeFile(backgroundTerminal, `${LEVEL_ROOT}/profile`, PROFILE)
 
         let foregroundTerminal = shell.getTerminal(1)
+        // The size of the player's terminal is set from the background
+        // terminal, so the player doesn't see a command for it.
+        foregroundTerminal.onResize((cols, rows) => {
+            backgroundTerminal
+                .run(`stty -F /dev/ttyS1 rows ${rows} cols ${cols}`)
+                .catch((e) => console.error(e))
+        })
         await foregroundTerminal.send(`. ${LEVEL_ROOT}/profile && clear\n`)
     }
 

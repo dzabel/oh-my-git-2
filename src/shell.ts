@@ -15,6 +15,8 @@ export class Terminal {
     private mutex = new Mutex()
     private mutex2 = new Mutex()
     private onUserCommandCallback = () => {}
+    private onResizeCallback = (_cols: number, _rows: number) => {}
+    private resizeTimer?: ReturnType<typeof setTimeout>
     private xterm?: XTerm
 
     // Output of the VM, one byte at a time.
@@ -58,7 +60,16 @@ export class Terminal {
             }
         })
         this.emulator.add_listener(this.outputEvent, this.byteCallback)
-        new ResizeObserver(() => fitAddon.fit()).observe(div)
+        new ResizeObserver(() => {
+            fitAddon.fit()
+            // Tell the VM the new size a bit later, not while dragging.
+            clearTimeout(this.resizeTimer)
+            this.resizeTimer = setTimeout(() => {
+                if (this.xterm && this.xterm.cols > 0 && this.xterm.rows > 0) {
+                    this.onResizeCallback(this.xterm.cols, this.xterm.rows)
+                }
+            }, 200)
+        }).observe(div)
     }
 
     // Sends text to the VM, as if it was typed.
@@ -172,6 +183,11 @@ export class Terminal {
 
     onUserCommand(callback: () => void) {
         this.onUserCommandCallback = callback
+    }
+
+    // Called with the number of columns and rows when the size changes.
+    onResize(callback: (cols: number, rows: number) => void) {
+        this.onResizeCallback = callback
     }
 
     focus(doFocus = true): void {
