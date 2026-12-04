@@ -1,6 +1,8 @@
-# Oh My Git 2.0 - in your browser!
+# Git Time Travel
 
-A prototype for an interactive Git learning game, using a tiny Linux VM in your browser!
+An interactive Git learning game, using a tiny Linux VM in your browser. It has a learning path of levels in English and German, achievements, and a free play mode.
+
+This is a fork of [Oh My Git! 2.0](https://github.com/git-learning-game/oh-my-git-2) by [bleeptrack](https://bleeptrack.de) and [blinry](https://blinry.org), with a new look, levels from the original [Oh My Git!](https://ohmygit.org), translations, and a container image.
 
 ## Development setup
 

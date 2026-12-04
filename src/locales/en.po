@@ -25,7 +25,7 @@ msgstr ""
 #~ msgid "{0} equal to {1}"
 #~ msgstr "{0} equal to {1}"
 
-#: src/AchievementOverview.svelte:44
+#: src/AchievementOverview.svelte:45
 msgid "{0} of {1} achievements unlocked."
 msgstr "{0} of {1} achievements unlocked."
 
@@ -37,11 +37,15 @@ msgstr "{0} of {1} achievements unlocked."
 #~ msgid "{num, plural, one {draw a card} other {draw # cards}}"
 #~ msgstr "{num, plural, one {draw a card} other {draw # cards}}"
 
+#: src/Menu.svelte:37
+msgid "About"
+msgstr "About"
+
 #: src/Menu.svelte:33
 msgid "Achievements"
 msgstr "Achievements"
 
-#: src/LevelView.svelte:237
+#: src/LevelView.svelte:258
 msgid "Achievements in this level"
 msgstr "Achievements in this level"
 
@@ -101,6 +105,10 @@ msgstr "Automatically creating a commit."
 #~ msgid "Bandaid"
 #~ msgstr "Bandaid"
 
+#: src/Credits.svelte:5
+msgid "Based on"
+msgstr "Based on"
+
 #: src/progress.ts:58
 msgid "Bisect"
 msgstr "Bisect"
@@ -121,6 +129,10 @@ msgstr "bleeptrack & blinry"
 msgid "Branches"
 msgstr "Branches"
 
+#: src/Credits.svelte:13
+msgid "by"
+msgstr "by"
+
 #: src/achievements.ts:541
 msgid "Change the last commit (amend)"
 msgstr "Change the last commit (amend)"
@@ -133,7 +145,7 @@ msgstr "Change the order of commits with an interactive rebase"
 msgid "Changing the past"
 msgstr "Changing the past"
 
-#: src/LevelSelect.svelte:35
+#: src/LevelSelect.svelte:45
 msgid "Chapter mastered"
 msgstr "Chapter mastered"
 
@@ -156,6 +168,10 @@ msgstr "Clone a repository"
 #: src/cards.ts:548
 #~ msgid "Clone Warrior"
 #~ msgstr "Clone Warrior"
+
+#: src/About.svelte:60
+msgid "Close"
+msgstr "Close"
 
 #: src/cards.ts:580
 #~ msgid "Collab Centaur"
@@ -335,6 +351,10 @@ msgstr "Create tags on different commits"
 msgid "Creating and cloning repositories"
 msgstr "Creating and cloning repositories"
 
+#: src/About.svelte:22
+msgid "Credits"
+msgstr "Credits"
+
 #: src/Win.svelte:37
 msgid "Date: {0}"
 msgstr "Date: {0}"
@@ -499,6 +519,11 @@ msgstr "Get the new commits, and remove remote branches that were deleted on the
 msgid "Git Diploma"
 msgstr "Git Diploma"
 
+#: src/About.svelte:18
+#: src/Menu.svelte:15
+msgid "Git Time Travel"
+msgstr "Git Time Travel"
+
 #: src/cards.ts:417
 #~ msgid "give all allies +{0}/{1}"
 #~ msgstr "give all allies +{0}/{1}"
@@ -511,11 +536,11 @@ msgstr "Git Diploma"
 msgid "Go back to where you have been before, with the reflog"
 msgstr "Go back to where you have been before, with the reflog"
 
-#: src/LevelView.svelte:225
+#: src/LevelView.svelte:246
 msgid "Goals"
 msgstr "Goals"
 
-#: src/LevelView.svelte:252
+#: src/LevelView.svelte:273
 msgid "Good job, you solved the level!"
 msgstr "Good job, you solved the level!"
 
@@ -543,6 +568,10 @@ msgstr "Good job, you solved the level!"
 #~ msgid "Health potion"
 #~ msgstr "Health potion"
 
+#: src/LevelView.svelte:224
+msgid "Hide the text"
+msgstr "Hide the text"
+
 #: src/cards.ts:383
 #~ msgid "increase its own attack by {0}"
 #~ msgstr "increase its own attack by {0}"
@@ -559,6 +588,10 @@ msgstr "Good job, you solved the level!"
 msgid "Index"
 msgstr "Index"
 
+#: src/Graph.svelte:69
+msgid "Index & working directory"
+msgstr "Index & working directory"
+
 #: src/cards.ts:770
 #~ msgid "Inspiration"
 #~ msgstr "Inspiration"
@@ -571,7 +604,11 @@ msgstr "Introduction"
 msgid "Joker! Run an arbitrary command."
 msgstr "Joker! Run an arbitrary command."
 
-#: src/AchievementOverview.svelte:58
+#: src/About.svelte:20
+msgid "Learn Git step by step, with a small Linux that runs right in your browser."
+msgstr "Learn Git step by step, with a small Linux that runs right in your browser."
+
+#: src/AchievementOverview.svelte:71
 msgid "Learn it in: {0}"
 msgstr "Learn it in: {0}"
 
@@ -582,6 +619,15 @@ msgstr "Levels"
 #: src/cards.ts:754
 #~ msgid "Library"
 #~ msgstr "Library"
+
+#: src/About.svelte:38
+#: src/LevelSelect.svelte:88
+msgid "License"
+msgstr "License"
+
+#: src/About.svelte:48
+msgid "Linux in the browser"
+msgstr "Linux in the browser"
 
 #: src/achievements.ts:311
 msgid "Look around with git status, git log and git diff"
@@ -687,7 +733,7 @@ msgstr "Move the current branch to a commit. Keep the changes in the index."
 msgid "Move the current branch to a commit. Keep the changes in the working directory."
 msgstr "Move the current branch to a commit. Keep the changes in the working directory."
 
-#: src/LevelView.svelte:255
+#: src/LevelView.svelte:276
 msgid "Next level"
 msgstr "Next level"
 
@@ -882,7 +928,7 @@ msgstr "Set HEAD to a branch, and reset the working directory and index to that 
 msgid "Set HEAD to a commit, and reset the working directory and index to that commit."
 msgstr "Set HEAD to a commit, and reset the working directory and index to that commit."
 
-#: src/LevelView.svelte:197
+#: src/LevelView.svelte:205
 msgid "Setting up the level..."
 msgstr "Setting up the level..."
 
@@ -890,7 +936,7 @@ msgstr "Setting up the level..."
 msgid "Shit happens"
 msgstr "Shit happens"
 
-#: src/LevelView.svelte:218
+#: src/LevelView.svelte:237
 msgid "Show a tip"
 msgstr "Show a tip"
 
@@ -914,11 +960,15 @@ msgstr "Show the list of stashed changes."
 msgid "Show the status of the working directory and index."
 msgstr "Show the status of the working directory and index."
 
+#: src/LevelView.svelte:224
+msgid "Show the text"
+msgstr "Show the text"
+
 #: src/cards.ts:603
 msgid "Show where HEAD has been before. Helps to find lost commits."
 msgstr "Show where HEAD has been before. Helps to find lost commits."
 
-#: src/LevelSelect.svelte:25
+#: src/LevelSelect.svelte:34
 msgid "Show your Git diploma"
 msgstr "Show your Git diploma"
 
@@ -934,17 +984,25 @@ msgstr "Signed: {0}"
 msgid "Skip"
 msgstr "Skip"
 
-#: src/LevelSelect.svelte:48
+#: src/LevelSelect.svelte:74
 msgid "Solved"
 msgstr "Solved"
 
-#: src/LevelSelect.svelte:46
+#: src/LevelSelect.svelte:69
 msgid "Solved without cards"
 msgstr "Solved without cards"
+
+#: src/About.svelte:28
+msgid "Source code"
+msgstr "Source code"
 
 #: src/cards.ts:681
 msgid "Start a search for the commit that broke something."
 msgstr "Start a search for the commit that broke something."
+
+#: src/App.svelte:141
+msgid "Starting the virtual machine…"
+msgstr "Starting the virtual machine…"
 
 #: src/progress.ts:59
 msgid "Stash"
@@ -1022,11 +1080,15 @@ msgstr "Throw away the last stashed changes."
 #~ msgid "Time Snail"
 #~ msgstr "Time Snail"
 
+#: src/Graph.svelte:64
+msgid "Trees & blobs"
+msgstr "Trees & blobs"
+
 #: src/cards.ts:1518
 #~ msgid "Tried to draw a card, but both draw and discard pile are empty."
 #~ msgstr "Tried to draw a card, but both draw and discard pile are empty."
 
-#: src/AchievementOverview.svelte:60
+#: src/AchievementOverview.svelte:73
 msgid "Try it in the sandbox!"
 msgstr "Try it in the sandbox!"
 

@@ -22,13 +22,16 @@
 
 <style>
     #lang-switch {
-        font-size: 100%;
         z-index: 10;
-        margin: 0.5rem;
     }
     select {
-        padding: 0.2em;
-        border-radius: 0.4em;
-        border-width: 0;
+        font-size: 0.9rem;
+        font-family: var(--ui-font);
+        color: var(--text);
+        background: var(--surface);
+        padding: 0.3em 0.5em;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        cursor: pointer;
     }
 </style>
