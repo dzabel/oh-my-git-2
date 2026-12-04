@@ -58,6 +58,17 @@ echo "Server stopped." >> server.log
 echo "Debugging the time machine..." > debug.log
 echo "API_KEY=super-secret-do-not-share" > .env
 
+[setup:de]
+
+echo "print('Hallo, Zeitreisende!')" > app.py
+echo "Server gestartet." > server.log
+git add .
+git commit -m "Die App hinzufügen"
+
+echo "Server gestoppt." >> server.log
+echo "Fehlersuche in der Zeitmaschine ..." > debug.log
+echo "API_KEY=super-geheim-nicht-weitergeben" > .env
+
 [win]
 
 # Make Git ignore all .log files and the .env file.
@@ -94,3 +105,10 @@ printf '*.log\n.env\n' > .gitignore
 git rm --cached server.log
 git add .gitignore
 git commit -m "Ignore log files and secrets"
+
+[solution:de]
+
+printf '*.log\n.env\n' > .gitignore
+git rm --cached server.log
+git add .gitignore
+git commit -m "Logdateien und Geheimnisse ignorieren"

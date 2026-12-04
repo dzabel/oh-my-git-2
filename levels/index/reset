@@ -43,19 +43,32 @@ echo "It's been blown out." > green_candle
 echo "It's been blown out." > blue_candle
 git add .
 
+[setup:de]
+
+echo "Sie brennt!" > red_candle
+echo "Sie brennt!" > green_candle
+echo "Sie brennt!" > blue_candle
+git add .
+git commit -m "Der Anfang"
+
+echo "Sie wurde ausgeblasen." > red_candle
+echo "Sie wurde ausgeblasen." > green_candle
+echo "Sie wurde ausgeblasen." > blue_candle
+git add .
+
 [win]
 
 # Take the changes in the green and blue candles out of the index!
 #de: Nimm die Änderungen an der grünen und blauen Kerze wieder aus dem Index!
-git show :green_candle | grep burning &&
-git show :blue_candle | grep burning &&
-git show :red_candle | grep -v burning
+git show :green_candle | grep -e burning -e brennt &&
+git show :blue_candle | grep -e burning -e brennt &&
+git show :red_candle | grep -v -e burning -e brennt
 
 # And make a commit!
 #de: Und mach einen Commit!
-git show main:green_candle | grep burning &&
-git show main:blue_candle | grep burning &&
-git show main:red_candle | grep -v burning
+git show main:green_candle | grep -e burning -e brennt &&
+git show main:blue_candle | grep -e burning -e brennt &&
+git show main:red_candle | grep -v -e burning -e brennt
 
 [congrats]
 
@@ -69,3 +82,8 @@ Gut gemacht! Beachte, dass die grüne und die blaue Kerze in deinem Arbeitsverze
 
 git restore --staged green_candle blue_candle
 git commit -m "Blow out the red candle"
+
+[solution:de]
+
+git restore --staged green_candle blue_candle
+git commit -m "Die rote Kerze ausblasen"

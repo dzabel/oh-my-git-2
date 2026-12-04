@@ -21,6 +21,10 @@ You can use tab completion in the terminal! Start typing a filename, then press 
 
 echo "The candle is burning with a blue flame." > candle
 
+[setup:de]
+
+echo "Die Kerze brennt mit blauer Flamme." > candle
+
 [win]
 
 # Add the candle.
@@ -54,3 +58,9 @@ Super! Du hast deine erste Datei über den Index committet.
 git add candle
 omg_tick
 git commit -m "Add a candle"
+
+[solution:de]
+
+git add candle
+omg_tick
+git commit -m "Eine Kerze hinzufügen"

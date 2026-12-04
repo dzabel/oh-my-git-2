@@ -50,11 +50,37 @@ git commit -am "The book blows out the candle"
 
 git checkout HEAD~3
 
+[setup:de]
+
+echo "Eine kleine, aber schwere Glaskugel." > ball
+echo "Ein dünnes Buch, das aufrecht steht." > book
+echo "Eine Kerze, die mit blauer Flamme brennt." > candle
+echo "Ein Rauchmelder. Er ist völlig still." > smoke_detector
+git add .
+git commit -m "Der Anfang"
+
+git branch -M all-at-once
+echo "Die Kugel berührt jetzt das Buch." > ball
+echo "Das Buch ist umgefallen." > book
+echo "Die Kerze ist ausgeblasen." > candle
+git commit -am "Das Ende"
+
+git checkout HEAD^
+git checkout -b step-by-step
+echo "Die Kugel berührt jetzt das Buch." > ball
+git commit -am "Die Kugel rollt zum Buch"
+echo "Das Buch ist umgefallen." > book
+git commit -am "Das Buch fällt um"
+echo "Die Kerze ist ausgeblasen." > candle
+git commit -am "Das Buch bläst die Kerze aus"
+
+git checkout HEAD~3
+
 [win]
 
 # Pick the timeline that's clearer, and make the alarm go off!
 #de: Wähle die übersichtlichere Zeitlinie und lass den Alarm losgehen!
-git show step-by-step:smoke_detector | tail -n 1 | grep -v "absolutely silent"
+git show step-by-step:smoke_detector | tail -n 1 | grep -v -e "absolutely silent" -e "völlig still"
 
 [description:de]
 
@@ -75,3 +101,9 @@ Genau! Wenn jede Änderung in einem eigenen Commit steckt, versteht man viel lei
 git switch step-by-step
 echo "It's beeping loudly!" > smoke_detector
 git commit -am "The smoke detector goes off"
+
+[solution:de]
+
+git switch step-by-step
+echo "Er piept laut!" > smoke_detector
+git commit -am "Der Rauchmelder geht los"

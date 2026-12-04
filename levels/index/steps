@@ -19,6 +19,14 @@ echo "A white sugar cube." > sugar_cube
 git add .
 git commit -m "The beginning"
 
+[setup:de]
+
+echo "Ein Hammer, der auf seinem Stiel balanciert." > hammer
+echo "Eine Flasche mit einer klaren Flüssigkeit." > bottle
+echo "Ein weißer Zuckerwürfel." > sugar_cube
+git add .
+git commit -m "Der Anfang"
+
 [win]
 
 # Make changes to all three objects, to form a logical sequence of events!
@@ -83,3 +91,17 @@ git add bottle
 git commit -m "The bottle breaks"
 git add sugar_cube
 git commit -m "The sugar cube dissolves"
+
+[solution:de]
+
+echo "Der Hammer fällt um." > hammer
+echo "Die Flasche zerbricht, die Flüssigkeit läuft aus." > bottle
+echo "Der Zuckerwürfel löst sich auf." > sugar_cube
+omg_tick
+git add hammer
+omg_tick
+git commit -m "Der Hammer fällt um"
+git add bottle
+git commit -m "Die Flasche zerbricht"
+git add sugar_cube
+git commit -m "Der Zuckerwürfel löst sich auf"

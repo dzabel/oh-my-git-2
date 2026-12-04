@@ -24,6 +24,12 @@ echo "The candle is burning with a blue flame." > candle
 git add .
 git commit -m "The beginning"
 
+[setup:de]
+
+echo "Die Kerze brennt mit blauer Flamme." > candle
+git add .
+git commit -m "Der Anfang"
+
 [win]
 
 # Make a change to the candle.
@@ -53,3 +59,11 @@ omg_tick
 git add candle
 omg_tick
 git commit -m "Change the flame color"
+
+[solution:de]
+
+echo "Die Kerze brennt mit grüner Flamme." > candle
+omg_tick
+git add candle
+omg_tick
+git commit -m "Die Farbe der Flamme ändern"
