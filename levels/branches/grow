@@ -76,7 +76,7 @@ git branch -D main
 [win]
 
 # Travel directly to the last yellow commit of the birthday timeline, make a change to 'you', and make a commit
-#de: Reise direkt zum letzten gelben Commit der Geburtstags-Zeitlinie, ändere 'you' und mach einen Commit
+#de: Reise direkt zum letzten gelben Commit der Geburtstags-Zeitlinie, ändere „you“ und mach einen Commit
 for commit in $(git cat-file --batch-check='%(objectname) %(objecttype)' --batch-all-objects | grep 'commit$' | cut -f1 -d' '); do
     if test $(git rev-parse $commit^) = $(git rev-parse birthday); then
         return 0
@@ -85,7 +85,7 @@ done
 return 1
 
 # Travel to the blue 'concert' branch, make a change to 'you', and a commit.
-#de: Reise zum blauen Branch 'concert', ändere 'you' und mach einen Commit.
+#de: Reise zum blauen Branch „concert“, ändere „you“ und mach einen Commit.
 git show concert^ | grep -e "Go to the concert" -e "Zum Konzert gehen"
 
 [congrats]
@@ -94,7 +94,7 @@ Did you notice the difference? When you were on the 'concert' branch, it moved f
 
 [congrats:de]
 
-Hast du den Unterschied bemerkt? Als du auf dem Branch 'concert' warst, ist er mit deinem neuen Commit mitgewandert. Der Commit, den du „detached“ gemacht hast, liegt auf keinem Branch – deshalb nennt Git diesen Zustand „detached HEAD“ (losgelöster HEAD).
+Hast du den Unterschied bemerkt? Als du auf dem Branch „concert“ warst, ist er mit deinem neuen Commit mitgewandert. Der Commit, den du „detached“ gemacht hast, liegt auf keinem Branch – deshalb nennt Git diesen Zustand „detached HEAD“ (losgelöster HEAD).
 
 [solution]
 

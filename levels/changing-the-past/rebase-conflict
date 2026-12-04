@@ -15,7 +15,7 @@ This time, there will be a conflict, because you both changed the destination. J
 
 Du planst auf dem Branch „plans“ einen Klassenausflug. Aber in der Zwischenzeit hat deine Lehrerin auf dem Branch „main“ entschieden, wohin es geht!
 
-Setz deine Pläne oben auf den neuesten Stand von main (mit `git rebase main`, während du auf „plans“ bist).
+Setz deine Pläne auf den neuesten Stand von main auf (mit `git rebase main`, während du auf „plans“ bist).
 
 Diesmal gibt es einen Konflikt, weil ihr beide das Reiseziel geändert habt. Genau wie beim Mergen hält Git an und lässt dich entscheiden: Bearbeite die Datei, entferne die Konfliktmarkierungen, füge die Datei mit `git add` hinzu und mach dann mit `git rebase --continue` weiter.
 
@@ -68,7 +68,7 @@ git switch plans
 [win]
 
 # Put the plans on top of main.
-#de: Setz die Pläne oben auf main.
+#de: Setz die Pläne auf main auf.
 git merge-base --is-ancestor main plans && test "$(git rev-list --count main..plans)" -eq 2 && test -z "$(git rev-list --merges main..plans)"
 
 # Resolve the conflict, and remove all conflict markers.

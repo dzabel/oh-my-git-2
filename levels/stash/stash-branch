@@ -60,7 +60,7 @@ git stash push
 test "$(git branch --show-current)" = "experiment"
 
 # Have the stashed changes in your recipe, and an empty stash.
-#de: Hab die beiseitegelegten Änderungen in deinem Rezept und einen leeren Stash.
+#de: Hol die beiseitegelegten Änderungen in dein Rezept und leere den Stash.
 grep -q -e "Flour" -e "Mehl" recipe && test "$(git stash list | wc -l)" -eq 0
 
 [congrats]

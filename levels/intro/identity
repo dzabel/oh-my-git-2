@@ -19,7 +19,7 @@ Jeder Schnappschuss, den du mit deiner Zeitmaschine machst (wir nennen sie „Co
 Stell dich also vor, bevor es losgeht! Spiel die Karten oder tippe:
 
     git config --global user.name "Dein Name"
-    git config --global user.email "deine@mail.de"
+    git config --global user.email "du@example.com"
 
 [cli]
 

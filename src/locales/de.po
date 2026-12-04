@@ -95,7 +95,7 @@ msgstr "Hänge deinen losgelösten HEAD wieder an einen Branch"
 
 #: src/cards.ts:1043
 msgid "Automatically creating a commit."
-msgstr "Erstelle automatisch einen Commit."
+msgstr "Commit wird automatisch erstellt …"
 
 #: src/cards.ts:761
 #~ msgid "Bandaid"
@@ -287,7 +287,7 @@ msgstr "Erzeuge einen Merge-Konflikt"
 
 #: src/cards.ts:520
 msgid "Create a new branch at the HEAD commit, and switch to it."
-msgstr "Erstelle einen neuen Branch beim HEAD-Commit und wechsle zu ihm."
+msgstr "Erstelle am HEAD-Commit einen neuen Branch und wechsle auf ihn."
 
 #: src/cards.ts:424
 #: src/cards.ts:712
@@ -345,7 +345,7 @@ msgstr "Erstelle Tags auf verschiedenen Commits"
 
 #: src/Win.svelte:26
 msgid "Creating and cloning repositories"
-msgstr "Erstellen und Klonen von Repositories"
+msgstr "Erstellen und Klonen von Repositorys"
 
 #: src/About.svelte:22
 msgid "Credits"
@@ -397,7 +397,7 @@ msgstr "Löse deinen HEAD (von einem Branch)"
 
 #: src/Win.svelte:27
 msgid "Detaching HEADs"
-msgstr "HEADs detachen"
+msgstr "HEAD loslösen (detached HEAD)"
 
 #: src/Hand.svelte:23
 #~ msgid "Discard pile"
@@ -465,7 +465,7 @@ msgstr "Finde einen fehlerhaften Commit mit git bisect"
 
 #: src/Win.svelte:24
 msgid "For mastering the following skills:"
-msgstr "Für das Meistern der folgenden Skills:"
+msgstr "Für das Meistern der folgenden Fähigkeiten:"
 
 #: src/cards.ts:279
 #~ msgid "gain {0}"
@@ -699,7 +699,7 @@ msgstr "Verschiebe einen bestehenden Branch auf den HEAD-Commit."
 
 #: src/achievements.ts:550
 msgid "Move back in time with git reset"
-msgstr "Geh mit git reset zurück in der Zeit"
+msgstr "Geh mit git reset in der Zeit zurück"
 
 #: src/achievements.ts:73
 msgid "Move files"
@@ -827,7 +827,7 @@ msgstr "Ersetze den letzten Commit durch einen neuen, mit den Änderungen aus de
 
 #: src/achievements.ts:499
 msgid "Resolve a conflict during a rebase"
-msgstr "Löse einen Konflikt während eines Rebase"
+msgstr "Löse einen Konflikt während eines Rebases"
 
 #: src/achievements.ts:403
 msgid "Resolve a merge conflict"
@@ -870,7 +870,7 @@ msgstr "Stelle Dateien aus dem Index wieder her"
 #: src/cards.ts:993
 #: src/cards.ts:1019
 msgid "Running \"{0}\""
-msgstr "Führe \"{0}\" aus"
+msgstr "Führe „{0}“ aus"
 
 #: src/progress.ts:61
 msgid "Sandbox"
@@ -902,7 +902,7 @@ msgstr "Schicke die Commits des aktuellen Branches zum Remote."
 
 #: src/cards.ts:640
 msgid "Send the current branch to the remote \"origin\", and remember the connection."
-msgstr "Schicke den aktuellen Branch zum Remote \"origin\" und merke dir die Verbindung."
+msgstr "Schicke den aktuellen Branch zum Remote „origin“ und merke dir die Verbindung."
 
 #: src/cards.ts:442
 msgid "Set HEAD to a branch, and reset the working directory and index to that commit."
@@ -914,7 +914,7 @@ msgstr "Setze HEAD auf den angegebenen Commit, und setze Arbeitsverzeichnis und 
 
 #: src/LevelView.svelte:229
 msgid "Setting up the level..."
-msgstr "Das Level wird vorbereitet..."
+msgstr "Das Level wird vorbereitet …"
 
 #: src/progress.ts:56
 msgid "Shit happens"
@@ -1106,7 +1106,7 @@ msgstr "Unbekannter Zustand :("
 
 #: src/StateIndicator.svelte:27
 msgid "Waiting..."
-msgstr "Warte..."
+msgstr "Warte …"
 
 #: src/cards.ts:67
 #~ msgid "when this card dies"

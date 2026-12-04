@@ -23,7 +23,7 @@ Deine Freundin hat ein Problem! So würdest du ihr in einem echten Projekt helfe
 3. Behebe das Problem und committe es.
 4. Pushe deinen Branch: `git push -u origin solution`
 
-Danach würdest du auf der Hosting-Plattform einen „Pull Request“ (bei GitLab: „Merge Request“) öffnen. Deine Freundin prüft deine Änderung und merged sie in main. In diesem Level macht sie das, sobald dein Branch ankommt!
+Danach würdest du auf der Hosting-Plattform einen „Pull Request“ (bei GitLab: „Merge Request“) öffnen. Deine Freundin prüft deine Änderung und mergt sie in main. In diesem Level macht sie das, sobald dein Branch ankommt!
 
 [cli]
 

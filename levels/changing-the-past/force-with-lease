@@ -23,7 +23,7 @@ Rebasen verändert die Geschichte: Es erzeugt *neue* Commits und wirft die alten
 
 **Schreib niemals Commits um, auf denen andere schon aufbauen** – zum Beispiel den main-Branch deines Teams!
 
-Auf deinem eigenen Feature-Branch ist das aber in Ordnung. Hier hast du deinen Branch „feature“ schon zu deinem Team gepusht. In der Zwischenzeit hat jemand einen Fix zu main hinzugefügt. Hol ihn dir mit `git fetch` und setze dein Feature mit `git rebase team/main` oben auf den neuesten Stand von main.
+Auf deinem eigenen Feature-Branch ist das aber in Ordnung. Hier hast du deinen Branch „feature“ schon zu deinem Team gepusht. In der Zwischenzeit hat jemand einen Fix zu main hinzugefügt. Hol ihn dir mit `git fetch` und setze dein Feature mit `git rebase team/main` auf den neuesten Stand von main auf.
 
 Dann pushe deinen Branch erneut. Ein normaler Push wird abgelehnt, weil sich die Geschichte geändert hat. Benutze
 
@@ -72,13 +72,13 @@ git commit -am "Tippfehler beheben"
 [win]
 
 # Put your feature on top of the team's newest main.
-#de: Setz dein Feature oben auf den neuesten main-Stand des Teams.
+#de: Setz dein Feature auf den neuesten main-Stand des Teams auf.
 git merge-base --is-ancestor team/main feature && git log -1 --format=%s team/main | grep -q -e "typo" -e "Tippfehler"
 
 [win team]
 
 # The team's feature branch contains the rebased feature.
-#de: Der feature-Branch im Team enthält das gerebaste Feature.
+#de: Der feature-Branch im Team enthält das per Rebase aktualisierte Feature.
 git merge-base --is-ancestor main feature && git cat-file -e feature:clock
 
 # The team's main branch was not changed.

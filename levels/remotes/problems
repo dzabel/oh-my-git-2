@@ -29,7 +29,7 @@ Some teams prefer `git pull --rebase`, which puts your commits on top of your fr
 
 Wenn `git pull` zu einem Konflikt führt, bearbeite die Datei, entferne die Konfliktmarkierungen und committe das Ergebnis – genau wie beim Mergen.
 
-Manche Teams bevorzugen `git pull --rebase`: Dabei werden deine Commits oben auf die deiner Freundin gesetzt, statt einen Merge-Commit zu erzeugen.
+Manche Teams bevorzugen `git pull --rebase`: Dabei werden deine Commits hinter die deiner Freundin gesetzt, statt einen Merge-Commit zu erzeugen.
 
 [setup yours]
 

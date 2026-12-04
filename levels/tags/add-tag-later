@@ -25,7 +25,7 @@ Kein Problem! Du kannst auch ältere Commits taggen:
 
     git tag <tag-name> <commit>
 
-Tagge den Commit „Adding feature 2“ mit dem Namen „v1“!
+Tagge den Commit „Feature 2 hinzufügen“ mit dem Namen „v1“!
 ---
 Tipp: Mit den Karten reist du zuerst zu dem Commit (mit „switch --detach“) und spielst dann die Karte „git tag“.
 ---

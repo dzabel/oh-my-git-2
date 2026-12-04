@@ -72,7 +72,7 @@ git checkout main
 [win]
 
 # Make a breakfast compromise in the 'main' branch.
-#de: Finde im Branch 'main' einen Frühstücks-Kompromiss.
+#de: Finde im Branch „main“ einen Frühstücks-Kompromiss.
 git rev-parse main^ && test "$(git rev-parse main^1^^)" = "$(git rev-parse main^2^^)"
 
 [congrats]
@@ -85,7 +85,7 @@ Manchmal widersprechen sich Zeitlinien.
 
 In diesem Fall möchte zum Beispiel einer unserer Kunden, dass diese Zeitlinien zusammengeführt werden – aber in beiden hat er etwas anderes gefrühstückt.
 
-Versuch, sie zu mergen! Du wirst merken, dass es einen Konflikt gibt! Die Zeitmaschine überlässt es dir, wie es weitergeht: Bearbeite die betroffene Datei, sie zeigt dir die widersprüchlichen Abschnitte. Du kannst eine der beiden Versionen behalten – oder eine Kombination daraus bauen! Entferne die Markierungen >>>, <<< und === und mach einen neuen Commit, um den Merge abzuschließen!
+Versuch, sie zu mergen! Du wirst merken, dass es einen Konflikt gibt! Die Zeitmaschine überlässt es dir, wie es weitergeht: Bearbeite die betroffene Datei, sie zeigt dir die widersprüchlichen Abschnitte. Du kannst eine der beiden Versionen behalten – oder eine Kombination daraus bauen! Entferne die Markierungszeilen mit <<<<<<<, ======= und >>>>>>> und mach einen neuen Commit, um den Merge abzuschließen!
 
 Deine fertige Zeitlinie soll die „main“-Zeitlinie sein.
 

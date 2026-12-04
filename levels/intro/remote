@@ -55,7 +55,7 @@ echo "
 - Alex" >> students
 
 git add .
-git commit -m "Zwei Schüler hinzugefügt"
+git commit -m "Zwei Schüler hinzufügen"
 
 [win]
 
@@ -81,7 +81,7 @@ test "$(git show main:students |wc -l)" -ge 5
 
 Lass uns deinen Namen in unsere Liste der Schülerinnen und Schüler eintragen!
 
-Ich habe schon einen zweiten Commit davon in meiner Zeitmaschine – lass uns zusammenarbeiten!
+Ich habe in meiner Zeitmaschine schon einen zweiten Commit dazu – lass uns zusammenarbeiten!
 
 [cli:de]
 

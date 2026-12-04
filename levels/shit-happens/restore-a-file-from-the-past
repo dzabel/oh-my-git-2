@@ -41,7 +41,7 @@ echo "gute Version" > essay
 git add .
 git commit -m "Erster Commit"
 echo "schlechte Version" > essay
-git commit -am "Aufsatz \"verbessern\""
+git commit -am "Aufsatz „verbessern“"
 
 [win]
 

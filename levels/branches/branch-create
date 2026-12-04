@@ -68,11 +68,11 @@ git branch -D main
 [win]
 
 # Create a branch called 'birthday' that points to the birthday timeline.
-#de: Erstelle einen Branch namens 'birthday', der auf die Geburtstags-Zeitlinie zeigt.
+#de: Erstelle einen Branch namens „birthday“, der auf die Geburtstags-Zeitlinie zeigt.
 git show birthday | grep -e 'to the birthday' -e 'Zum Geburtstag'
 
 # Create a branch called 'concert' that points to the concert timeline.
-#de: Erstelle einen Branch namens 'concert', der auf die Konzert-Zeitlinie zeigt.
+#de: Erstelle einen Branch namens „concert“, der auf die Konzert-Zeitlinie zeigt.
 git show concert | grep -e 'to the concert' -e 'Zum Konzert'
 
 [congrats]
@@ -85,7 +85,7 @@ Your friend is happy that you made it to the birthday party and you also got you
 
 Jetzt kannst du ganz einfach zwischen diesen Branches hin- und herreisen (mit `git switch`) – probier es aus!
 
-Deine Freundin freut sich, dass du auf ihrer Geburtstagsparty warst, und dein Konzertticket hast du auch signiert bekommen. Juhu!
+Deine Freundin freut sich, dass du auf ihrer Geburtstagsparty warst, und auf deinem Konzertticket hast du sogar ein Autogramm bekommen. Juhu!
 
 [solution]
 

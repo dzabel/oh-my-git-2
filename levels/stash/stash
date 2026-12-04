@@ -58,7 +58,7 @@ echo "- 500 g Mehl" >> recipe
 test "$(git stash list | wc -l)" -ge 1
 
 # Have a clean working directory.
-#de: Hab ein sauberes Arbeitsverzeichnis.
+#de: Sorg für ein sauberes Arbeitsverzeichnis.
 test -z "$(git status --porcelain)"
 
 [congrats]
