@@ -37,11 +37,11 @@ msgstr "{0} of {1} achievements unlocked."
 #~ msgid "{num, plural, one {draw a card} other {draw # cards}}"
 #~ msgstr "{num, plural, one {draw a card} other {draw # cards}}"
 
-#: src/Menu.svelte:37
+#: src/Menu.svelte:54
 msgid "About"
 msgstr "About"
 
-#: src/Menu.svelte:33
+#: src/Menu.svelte:34
 msgid "Achievements"
 msgstr "Achievements"
 
@@ -491,7 +491,7 @@ msgstr "For mastering the following skills:"
 #~ msgid "Gain {0} energy"
 #~ msgstr "Gain {0} energy"
 
-#: src/Menu.svelte:27
+#: src/Menu.svelte:28
 msgid "Game"
 msgstr "Game"
 
@@ -524,7 +524,7 @@ msgid "Git Diploma"
 msgstr "Git Diploma"
 
 #: src/About.svelte:18
-#: src/Menu.svelte:15
+#: src/Menu.svelte:16
 msgid "Git Time Travel"
 msgstr "Git Time Travel"
 
@@ -608,6 +608,10 @@ msgstr "Introduction"
 msgid "Joker! Run an arbitrary command."
 msgstr "Joker! Run an arbitrary command."
 
+#: src/Menu.svelte:47
+msgid "Larger"
+msgstr "Larger"
+
 #: src/About.svelte:20
 msgid "Learn Git step by step, with a small Linux that runs right in your browser."
 msgstr "Learn Git step by step, with a small Linux that runs right in your browser."
@@ -616,7 +620,7 @@ msgstr "Learn Git step by step, with a small Linux that runs right in your brows
 msgid "Learn it in: {0}"
 msgstr "Learn it in: {0}"
 
-#: src/Menu.svelte:21
+#: src/Menu.svelte:22
 msgid "Levels"
 msgstr "Levels"
 
@@ -996,6 +1000,10 @@ msgstr "Signed: {0}"
 msgid "Skip"
 msgstr "Skip"
 
+#: src/Menu.svelte:40
+msgid "Smaller"
+msgstr "Smaller"
+
 #: src/LevelSelect.svelte:127
 msgid "Solved"
 msgstr "Solved"
@@ -1012,7 +1020,7 @@ msgstr "Source code"
 msgid "Start a search for the commit that broke something."
 msgstr "Start a search for the commit that broke something."
 
-#: src/App.svelte:149
+#: src/App.svelte:139
 msgid "Starting the virtual machine…"
 msgstr "Starting the virtual machine…"
 

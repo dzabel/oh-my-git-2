@@ -13,6 +13,7 @@
     import {Battle, Adventure, Decision, Win} from "./cards.ts"
     import {t} from "svelte-i18n-lingui"
     import {language, initLanguage} from "./i18n.ts"
+    import {zoom} from "./zoom.ts"
     import {loadChapters, Level} from "./levels/level.ts"
     import {writeFile, PROFILE, LEVEL_ROOT} from "./levels/engine.ts"
     import gitconfig from "./levels/gitconfig?raw"
@@ -56,7 +57,6 @@
     }
 
     onMount(() => {
-        transformToFitScreen()
         initLanguage()
 
         shell = new LinuxBrowserShell({
@@ -110,24 +110,14 @@
         }
     }
 
-    function transformToFitScreen() {
-        return
-        // apply css transform style to the container, so that it fits in the screen, centered in the screen
-        const container = document.getElementById("container")
-        if (container) {
-            const scale = Math.min(
-                window.innerWidth / container.offsetWidth,
-                window.innerHeight / container.offsetHeight,
-            )
-            let yShift =
-                window.innerHeight / 2 - (container.offsetHeight * scale) / 2
-            let xShift =
-                window.innerWidth / 2 - (container.offsetWidth * scale) / 2
-            // set transform so that the container is centered in the screen
-            container.style.transformOrigin = "top left"
-            container.style.transform = `translate(${xShift}px, ${yShift}px) scale(${scale}) `
+    // The terminal font grows with the interface: with the window, and with
+    // the zoom the player chose (zoom.ts).
+    function updateTerminalSize() {
+        for (let id of [0, 1, 2, 3]) {
+            shell?.getTerminal(id).updateSize()
         }
     }
+    $: ($zoom, updateTerminalSize())
 
     function keydown(e: KeyboardEvent) {}
 
@@ -204,7 +194,7 @@
     {/if}
 </div>
 
-<svelte:window on:resize={transformToFitScreen} on:keydown={keydown} />
+<svelte:window on:resize={updateTerminalSize} on:keydown={keydown} />
 
 <style>
     :global(body) {

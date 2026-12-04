@@ -27,6 +27,12 @@
     font-style: normal;
 }
 
+/* The interface grows with the window: 14px on small laptops, 20px on big
+   screens. --zoom is the size the player chose with A− and A+ (zoom.ts). */
+html {
+    font-size: calc(clamp(14px, 0.5vw + 8px, 20px) * var(--zoom, 1));
+}
+
 body {
     font-family: var(--ui-font);
     overflow: hidden;

@@ -348,7 +348,7 @@
 <div
     id="grid"
     style:grid-template-columns="1fr 6px {rightWidth === null
-        ? '30em'
+        ? 'min(30em, 45vw)'
         : rightWidth + 'px'}"
 >
     <div id="repos">

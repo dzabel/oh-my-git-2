@@ -58,7 +58,7 @@
     let levelHeight: number | null = null
     let levelDiv: HTMLDivElement
     let screenDiv: HTMLDivElement
-    $: columns = `1fr 6px ${rightWidth === null ? "minmax(32em, 40%)" : rightWidth + "px"}`
+    $: columns = `1fr 6px ${rightWidth === null ? "minmax(min(32em, 45vw), 40%)" : rightWidth + "px"}`
     $: rows = `${levelHeight === null || collapsed ? "auto" : levelHeight + "px"} 6px 1fr auto`
     try {
         collapsed = localStorage.getItem("omg.levelTextCollapsed") === "true"
@@ -525,7 +525,9 @@
         grid-area: hand;
         display: flex;
         gap: 1em;
-        justify-content: center;
+        /* "safe": if the cards don't fit, they scroll instead of being cut
+           off on the left. */
+        justify-content: safe center;
         overflow-x: auto;
         background: var(--surface-2);
         border-top: 1px solid var(--border);

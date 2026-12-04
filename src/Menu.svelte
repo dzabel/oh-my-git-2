@@ -4,6 +4,7 @@
     import LanguageSwitcher from "./LanguageSwitcher.svelte"
     import Logo from "./Logo.svelte"
     import About from "./About.svelte"
+    import {zoom, canZoom, changeZoom} from "./zoom.ts"
     const dispatch = createEventDispatcher()
 
     export let screen: string
@@ -34,6 +35,22 @@
         </button>
     </nav>
     <span class="filler"></span>
+    <div class="zoom">
+        <button
+            title={$t`Smaller`}
+            disabled={!canZoom($zoom, -1)}
+            on:click={() => changeZoom(-1)}
+        >
+            A−
+        </button>
+        <button
+            title={$t`Larger`}
+            disabled={!canZoom($zoom, 1)}
+            on:click={() => changeZoom(1)}
+        >
+            A+
+        </button>
+    </div>
     <button class="icon" title={$t`About`} on:click={() => about.open()}>
         ⓘ
     </button>
@@ -55,7 +72,7 @@
         display: flex;
         align-items: center;
         gap: 1em;
-        height: 56px;
+        height: 3.5rem;
         padding: 0 1em;
         flex-shrink: 0;
     }
@@ -92,6 +109,33 @@
     }
     .filler {
         flex: 1;
+    }
+    .zoom {
+        display: flex;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+    .zoom button {
+        font-size: 0.85rem;
+        font-weight: 600;
+        border: none;
+        border-radius: 0;
+        background: var(--surface);
+        color: var(--muted);
+        padding: 0.3em 0.6em;
+        margin: 0;
+    }
+    .zoom button + button {
+        border-left: 1px solid var(--border);
+    }
+    .zoom button:hover:not(:disabled) {
+        background: var(--surface-2);
+        color: var(--text);
+    }
+    .zoom button:disabled {
+        opacity: 0.4;
+        cursor: default;
     }
     .icon {
         font-size: 1.1rem;

@@ -54,6 +54,10 @@
 
     onMount(() => {
         createGraphIfPossible()
+        // Fit the graph again when the panel changes its size.
+        let observer = new ResizeObserver(() => graph?.fitView())
+        observer.observe(graphDiv)
+        return () => observer.disconnect()
     })
 </script>
 

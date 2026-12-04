@@ -1,6 +1,7 @@
 <script lang="ts">
     import {onMount} from "svelte"
     import {createEventDispatcher} from "svelte"
+    import {zoom} from "./zoom.ts"
     let dispatch = createEventDispatcher()
 
     export let name: string
@@ -23,6 +24,9 @@
         textAreaAdjust(textArea)
     })
 
+    // The font grows with the window and the zoom (zoom.ts).
+    $: ($zoom, textArea && textAreaAdjust(textArea))
+
     function textAreaAdjust(element: HTMLTextAreaElement) {
         element.style.height = "1px"
         element.style.height = element.scrollHeight + "px"
@@ -33,6 +37,8 @@
         return text.endsWith("\n") ? text : text + "\n"
     }
 </script>
+
+<svelte:window on:resize={() => textArea && textAreaAdjust(textArea)} />
 
 <div id="wrapper" on:click>
     <textarea

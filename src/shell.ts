@@ -18,6 +18,7 @@ export class Terminal {
     private onResizeCallback = (_cols: number, _rows: number) => {}
     private resizeTimer?: ReturnType<typeof setTimeout>
     private xterm?: XTerm
+    private fit = () => {}
 
     // Output of the VM, one byte at a time.
     private byteCallback = (byte: number) => {
@@ -42,7 +43,7 @@ export class Terminal {
 
         this.xterm = new XTerm({
             fontFamily: this.options.font || "monospace",
-            fontSize: 14,
+            fontSize: this.fontSize(),
             theme: {
                 background: "#0f172a",
                 foreground: "#e2e8f0",
@@ -60,8 +61,14 @@ export class Terminal {
             }
         })
         this.emulator.add_listener(this.outputEvent, this.byteCallback)
-        new ResizeObserver(() => {
+        this.fit = () => {
+            if (this.xterm && this.xterm.options.fontSize !== this.fontSize()) {
+                this.xterm.options.fontSize = this.fontSize()
+            }
             fitAddon.fit()
+        }
+        new ResizeObserver(() => {
+            this.fit()
             // Tell the VM the new size a bit later, not while dragging.
             clearTimeout(this.resizeTimer)
             this.resizeTimer = setTimeout(() => {
@@ -70,6 +77,20 @@ export class Terminal {
                 }
             }, 200)
         }).observe(div)
+    }
+
+    // The font size follows the size of the interface (see zoom.ts): 14px
+    // at a base font size of 16px.
+    private fontSize(): number {
+        let base = parseFloat(
+            getComputedStyle(document.documentElement).fontSize,
+        )
+        return Math.round((base || 16) * 0.875)
+    }
+
+    // Adapts the terminal to a new size of the interface.
+    updateSize() {
+        this.fit()
     }
 
     // Sends text to the VM, as if it was typed.
