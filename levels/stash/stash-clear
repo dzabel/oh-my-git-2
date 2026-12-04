@@ -58,6 +58,21 @@ git stash push
 echo "- Pinch of Salt" >> recipe
 git stash push
 
+[setup:de]
+
+echo "Apfelkuchen:" > recipe
+git add .
+git commit -m "Ein Rezept anlegen"
+echo "- 4 Äpfel" >> recipe
+git add .
+git commit -m "Zutaten ergänzen"
+echo "- 500 g Mehl" >> recipe
+git stash push
+echo "- 200 g Zucker" >> recipe
+git stash push
+echo "- Eine Prise Salz" >> recipe
+git stash push
+
 [win]
 
 # Clear your stash stack.

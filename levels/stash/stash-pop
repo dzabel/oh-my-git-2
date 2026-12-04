@@ -38,11 +38,22 @@ git commit -m "Adding ingredients"
 echo "- 500g Flour" >> recipe
 git stash push
 
+[setup:de]
+
+echo "Apfelkuchen:" > recipe
+git add .
+git commit -m "Ein Rezept anlegen"
+echo "- 4 Äpfel" >> recipe
+git add .
+git commit -m "Zutaten ergänzen"
+echo "- 500 g Mehl" >> recipe
+git stash push
+
 [win]
 
 # Get the flour back into your recipe.
 #de: Hol das Mehl zurück in dein Rezept.
-grep -q "Flour" recipe
+grep -q -e "Flour" -e "Mehl" recipe
 
 # Leave the stash stack empty.
 #de: Hinterlass einen leeren Stash-Stapel.

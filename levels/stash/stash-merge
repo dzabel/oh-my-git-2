@@ -43,11 +43,24 @@ git stash push
 echo "- Pinch of Salt" >> recipe
 git add recipe
 
+[setup:de]
+
+echo "Apfelkuchen:" > recipe
+git add .
+git commit -m "Ein Rezept anlegen"
+echo "- 4 Äpfel" >> recipe
+git add .
+git commit -m "Zutaten ergänzen"
+echo "- 500 g Mehl" >> recipe
+git stash push
+echo "- Eine Prise Salz" >> recipe
+git add recipe
+
 [win]
 
 # Resolve the conflict, and commit a recipe with flour and salt.
 #de: Löse den Konflikt und committe ein Rezept mit Mehl und Salz.
-git show HEAD:recipe | grep -q "Flour" && git show HEAD:recipe | grep -q "Salt" && ! git show HEAD:recipe | grep -qE '^(<<<<<<<|=======|>>>>>>>)'
+git show HEAD:recipe | grep -q -e "Flour" -e "Mehl" && git show HEAD:recipe | grep -q -e "Salt" -e "Salz" && ! git show HEAD:recipe | grep -qE '^(<<<<<<<|=======|>>>>>>>)'
 
 # Clear the stash stack.
 #de: Leere den Stash-Stapel.
@@ -67,4 +80,12 @@ git stash pop || true
 printf 'Apple Pie:\n- 4 Apples\n- 500g Flour\n- Pinch of Salt\n' > recipe
 git add recipe
 git commit -m "Add flour and salt"
+git stash drop
+
+[solution:de]
+
+git stash pop || true
+printf 'Apfelkuchen:\n- 4 Äpfel\n- 500 g Mehl\n- Eine Prise Salz\n' > recipe
+git add recipe
+git commit -m "Mehl und Salz ergänzen"
 git stash drop

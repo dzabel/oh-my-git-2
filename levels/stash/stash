@@ -41,6 +41,16 @@ git add .
 git commit -m "Adding ingredients"
 echo "- 500g Flour" >> recipe
 
+[setup:de]
+
+echo "Apfelkuchen:" > recipe
+git add .
+git commit -m "Ein Rezept anlegen"
+echo "- 4 Äpfel" >> recipe
+git add .
+git commit -m "Zutaten ergänzen"
+echo "- 500 g Mehl" >> recipe
+
 [win]
 
 # Put your current changes onto the stash.

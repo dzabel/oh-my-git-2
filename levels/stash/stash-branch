@@ -42,6 +42,17 @@ git commit -m "Adding ingredients"
 echo "- 500g Flour" >> recipe
 git stash push
 
+[setup:de]
+
+echo "Apfelkuchen:" > recipe
+git add .
+git commit -m "Ein Rezept anlegen"
+echo "- 4 Äpfel" >> recipe
+git add .
+git commit -m "Zutaten ergänzen"
+echo "- 500 g Mehl" >> recipe
+git stash push
+
 [win]
 
 # Be on a new branch called "experiment".
@@ -50,7 +61,7 @@ test "$(git branch --show-current)" = "experiment"
 
 # Have the stashed changes in your recipe, and an empty stash.
 #de: Hab die beiseitegelegten Änderungen in deinem Rezept und einen leeren Stash.
-grep -q "Flour" recipe && test "$(git stash list | wc -l)" -eq 0
+grep -q -e "Flour" -e "Mehl" recipe && test "$(git stash list | wc -l)" -eq 0
 
 [congrats]
 
