@@ -75,11 +75,76 @@ git commit -m "You eat the donut"
 git checkout --detach
 git branch -D main
 
+[setup:de]
+
+echo "Du hast kein Baguette.
+
+Du hast keinen Kaffee.
+
+Du hast keinen Donut." > you
+git add .
+git commit -m "Der Anfang"
+
+echo "Du hast ein Baguette.
+
+Du hast keinen Kaffee.
+
+Du hast keinen Donut." > you
+git add .
+git commit -m "Du kaufst ein Baguette"
+
+echo "Du hast ein Baguette gegessen.
+
+Du hast keinen Kaffee.
+
+Du hast keinen Donut." > you
+git add .
+git commit -m "Du isst das Baguette"
+
+git checkout HEAD~2
+
+echo "Du hast kein Baguette.
+
+Du hast Kaffee.
+
+Du hast keinen Donut." > you
+git add .
+git commit -m "Du kaufst Kaffee"
+
+echo "Du hast kein Baguette.
+
+Du hast Kaffee getrunken.
+
+Du hast keinen Donut." > you
+git add .
+git commit -m "Du trinkst den Kaffee"
+
+git checkout HEAD~2
+
+echo "Du hast kein Baguette.
+
+Du hast keinen Kaffee.
+
+Du hast einen Donut." > you
+git add .
+git commit -m "Du kaufst einen Donut"
+
+echo "Du hast kein Baguette.
+
+Du hast keinen Kaffee.
+
+Du hast einen Donut gegessen." > you
+git add .
+git commit -m "Du isst den Donut"
+
+git checkout --detach
+git branch -D main
+
 [win]
 
 # Build a situation where you consumed a baguette, a coffee, *and* a donut.
 #de: Bau eine Situation, in der du ein Baguette, einen Kaffee *und* einen Donut verzehrt hast.
-{ git show HEAD:you | grep "You ate.*baguette"; } && { git show HEAD:you | grep "You drank.*coffee"; } && { git show HEAD:you | grep "You ate.*donut"; }
+{ git show HEAD:you | grep -e "You ate.*baguette" -e "Baguette gegessen"; } && { git show HEAD:you | grep -e "You drank.*coffee" -e "Kaffee getrunken"; } && { git show HEAD:you | grep -e "You ate.*donut" -e "Donut gegessen"; }
 
 # Be on a merge commit.
 #de: Sei auf einem Merge-Commit.
@@ -105,8 +170,8 @@ Ich frage mich, ob man entspannter ist, wenn man in parallelen Zeitlinien *schl√
 
 for c in $(git cat-file --batch-all-objects --batch-check='%(objectname) %(objecttype)' | awk '$2=="commit" {print $1}'); do
     case "$(git log -1 --format=%s "$c")" in
-        "You eat the baguette") baguette=$c ;;
-        "You drink the coffee") coffee=$c ;;
+        "You eat the baguette" | "Du isst das Baguette") baguette=$c ;;
+        "You drink the coffee" | "Du trinkst den Kaffee") coffee=$c ;;
     esac
 done
 git merge --no-edit "$baguette"

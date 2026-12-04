@@ -43,6 +43,32 @@ git commit -am "Go to work"
 
 git checkout main
 
+[setup:de]
+
+echo "Gerade aufgewacht. Hat Hunger." > sam
+git add .
+git commit -m "Der Anfang"
+
+git checkout -b pancakes
+echo "Hatte zum Frühstück Blaubeer-Pfannkuchen mit Ahornsirup." > sam
+git add .
+git commit -m "Pfannkuchen!"
+
+echo "
+Ist bei der Arbeit." >> sam
+git commit -am "Zur Arbeit gehen"
+
+git checkout -b muesli main
+echo "Hatte zum Frühstück Müsli mit Haferflocken und Erdbeeren." > sam
+git add .
+git commit -m "Müsli!"
+
+echo "
+Ist bei der Arbeit." >> sam
+git commit -am "Zur Arbeit gehen"
+
+git checkout main
+
 [win]
 
 # Make a breakfast compromise in the 'main' branch.
@@ -77,5 +103,14 @@ git merge pancakes
 git merge muesli || true
 omg_tick
 printf 'Had pancakes and muesli for breakfast.\n\nIs at work.\n' > sam
+git add sam
+git commit --no-edit
+
+[solution:de]
+
+git merge pancakes
+git merge muesli || true
+omg_tick
+printf 'Hatte zum Frühstück Pfannkuchen und Müsli.\n\nIst bei der Arbeit.\n' > sam
 git add sam
 git commit --no-edit
