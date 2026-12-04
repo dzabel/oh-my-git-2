@@ -26,11 +26,6 @@
         )
     }
 
-    function knownTooltip(level: Level): string {
-        let names = known(level).map((id) => $t(achievements[id].description))
-        return $t`You already unlocked: ${names.join(", ")}`
-    }
-
     $: anyKnown = chapters.some((c) =>
         c.levels.some((l) => known(l).length > 0),
     )
@@ -91,7 +86,6 @@
                         <button
                             class:solved={solved[level.id()] !== undefined}
                             class:known={knownCount > 0}
-                            title={knownCount > 0 ? knownTooltip(level) : null}
                             on:click={() => dispatch("openLevel", level)}
                         >
                             <span class="number">{c + 1}.{l + 1}</span>
@@ -103,6 +97,22 @@
                                         level.achievements.length
                                             ? $t`You know this`
                                             : $t`Partly known`}
+                                    </span>
+                                    <!-- What is already unlocked, and what is missing. -->
+                                    <span class="known-list">
+                                        {#each level.achievements.filter((id) => achievements[id]) as id}
+                                            <span
+                                                class:unlocked={unlocked.includes(
+                                                    id,
+                                                )}
+                                            >
+                                                <span class="trophy">🏆</span>
+                                                {$t(
+                                                    achievements[id]
+                                                        .description,
+                                                )}
+                                            </span>
+                                        {/each}
                                     </span>
                                 {/if}
                             </span>
@@ -254,6 +264,31 @@
         font-size: 0.75em;
         font-weight: 600;
         white-space: nowrap;
+    }
+    .known-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.15em;
+        margin-top: 0.35em;
+        font-size: 0.78em;
+        font-weight: 400;
+        line-height: 1.3;
+        color: var(--muted);
+    }
+    .known-list > span {
+        display: flex;
+        gap: 0.35em;
+    }
+    .known-list .trophy {
+        filter: grayscale(1);
+        opacity: 0.45;
+    }
+    .known-list .unlocked {
+        color: var(--text);
+    }
+    .known-list .unlocked .trophy {
+        filter: none;
+        opacity: 1;
     }
     .legend {
         max-width: 80rem;

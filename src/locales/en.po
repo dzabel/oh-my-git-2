@@ -145,7 +145,7 @@ msgstr "Change the order of commits with an interactive rebase"
 msgid "Changing the past"
 msgstr "Changing the past"
 
-#: src/LevelSelect.svelte:75
+#: src/LevelSelect.svelte:70
 msgid "Chapter mastered"
 msgstr "Chapter mastered"
 
@@ -625,7 +625,7 @@ msgstr "Levels"
 #~ msgstr "Library"
 
 #: src/About.svelte:38
-#: src/LevelSelect.svelte:131
+#: src/LevelSelect.svelte:141
 msgid "License"
 msgstr "License"
 
@@ -757,7 +757,7 @@ msgstr "Overwrite a remote branch safely, with --force-with-lease"
 msgid "Overwrite the branch on the remote - but only if nobody else changed it in the meantime."
 msgstr "Overwrite the branch on the remote - but only if nobody else changed it in the meantime."
 
-#: src/LevelSelect.svelte:105
+#: src/LevelSelect.svelte:99
 msgid "Partly known"
 msgstr "Partly known"
 
@@ -976,7 +976,7 @@ msgstr "Show the text"
 msgid "Show where HEAD has been before. Helps to find lost commits."
 msgstr "Show where HEAD has been before. Helps to find lost commits."
 
-#: src/LevelSelect.svelte:58
+#: src/LevelSelect.svelte:53
 msgid "Show your Git diploma"
 msgstr "Show your Git diploma"
 
@@ -992,11 +992,11 @@ msgstr "Signed: {0}"
 msgid "Skip"
 msgstr "Skip"
 
-#: src/LevelSelect.svelte:117
+#: src/LevelSelect.svelte:127
 msgid "Solved"
 msgstr "Solved"
 
-#: src/LevelSelect.svelte:112
+#: src/LevelSelect.svelte:122
 msgid "Solved without cards"
 msgstr "Solved without cards"
 
@@ -1144,13 +1144,9 @@ msgstr "Working directory"
 #~ msgid "You"
 #~ msgstr "You"
 
-#: src/LevelSelect.svelte:64
+#: src/LevelSelect.svelte:59
 msgid "You already unlocked the achievements of these levels, for example in the game. Play them to solve them."
 msgstr "You already unlocked the achievements of these levels, for example in the game. Play them to solve them."
-
-#: src/LevelSelect.svelte:31
-msgid "You already unlocked: {0}"
-msgstr "You already unlocked: {0}"
 
 #: src/cards.ts:1531
 #~ msgid "You drew {0}."
@@ -1160,8 +1156,8 @@ msgstr "You already unlocked: {0}"
 #~ msgid "You ended your turn"
 #~ msgstr "You ended your turn"
 
-#: src/LevelSelect.svelte:63
-#: src/LevelSelect.svelte:104
+#: src/LevelSelect.svelte:58
+#: src/LevelSelect.svelte:98
 msgid "You know this"
 msgstr "You know this"
 
