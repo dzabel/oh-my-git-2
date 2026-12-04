@@ -23,6 +23,8 @@
     // Which screen is shown: "levels", "level", "achievements" or "game".
     let screen = "levels"
     let currentLevel: Level | null = null
+    // Counts restarts of the current level, to create it again.
+    let restarts = 0
 
     // The levels are loaded in the current language.
     $: chapters = loadChapters($language)
@@ -166,12 +168,13 @@
                 }}
             />
         {:else if screen === "level" && currentLevel}
-            {#key currentLevel.id()}
+            {#key `${currentLevel.id()}#${restarts}`}
                 <LevelView
                     level={currentLevel}
                     backgroundTerminal={shell.getTerminal(0)}
                     foregroundTerminal={shell.getTerminal(1)}
                     on:nextLevel={nextLevel}
+                    on:restart={() => restarts++}
                 />
             {/key}
         {:else if screen === "achievements"}

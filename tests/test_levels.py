@@ -20,6 +20,11 @@ It also checks the German translation: every level needs `title:de` and
 needs a `#de: ...` line below it. The same is checked for [cli] and
 [congrats], if they exist.
 
+Levels can have their files in German ([setup:de], [solution:de]). The player
+can switch the language during a level, and the files stay as they are. So
+these levels are checked with every combination: the setup in one language,
+the solution (and $OMG_LANG for the [actions]) in another.
+
 The scripts run with `sh` (set OMG_SHELL to change it). The VM in the
 browser only has BusyBox `sh`, so run this in a container that has the same:
 
@@ -99,9 +104,10 @@ def win_conditions(body):
 
 
 class LevelRun:
-    def __init__(self, path):
+    def __init__(self, path, setup_lang="en", lang="en"):
         self.path = path
         self.config = parse(path)
+        self.setup_lang = setup_lang
         self.tmp = tempfile.mkdtemp(prefix="omg-test-")
         self.home = os.path.join(self.tmp, "home")
         os.makedirs(os.path.join(self.home, "bin"))
@@ -115,11 +121,14 @@ class LevelRun:
             "PATH": os.path.join(self.home, "bin") + ":" + os.environ["PATH"],
             "GIT_EDITOR": "true",
             "GIT_SEQUENCE_EDITOR": "true",
-            "OMG_LANG": "en",
+            "OMG_LANG": lang,
             "LC_ALL": "C",
         })
         self.repos = {}
+        self.lang = lang
         for key in self.config:
+            if ":" in key:
+                continue
             for prefix in ("setup", "win", "actions"):
                 if key.startswith(prefix) and (key == prefix or key[len(prefix)] == " "):
                     self.repos.setdefault(repo_of(key, prefix), {})
@@ -151,7 +160,7 @@ class LevelRun:
             key = "setup" if name == "yours" else "setup " + name
             if key not in self.config and name == "yours" and "setup yours" in self.config:
                 key = "setup yours"
-            script = self.config.get(key, "")
+            script = self.config.get(key + ":" + self.setup_lang, self.config.get(key, ""))
             # Like in the game, errors in the setup don't abort the setup, but
             # we want to know about them: run with -e semantics per line is too
             # strict for some levels, so only report a non-zero exit code of
@@ -192,7 +201,7 @@ class LevelRun:
         return states
 
     def solve(self):
-        solution = self.config["solution"]
+        solution = self.config.get("solution:" + self.lang, self.config["solution"])
         script = self.tick_script() + "set -e\n" + solution + "\nomg_tick\n"
         r = self.sh(self.repos["yours"]["path"], script)
         if r.returncode != 0:
@@ -202,7 +211,7 @@ class LevelRun:
         shutil.rmtree(self.tmp, ignore_errors=True)
 
 
-KNOWN_KEYS = re.compile(r"^(title|cards|achievements|description|cli|congrats|solution)(:[a-z]{2})?$|^(setup|win|actions)( [a-z-]+)?$")
+KNOWN_KEYS = re.compile(r"^(title|cards|achievements|description|cli|congrats|solution)(:[a-z]{2})?$|^(win|actions)( [a-z-]+)?$|^setup( [a-z-]+)?(:[a-z]{2})?$")
 
 
 def check_keys(config):
@@ -214,6 +223,10 @@ def check_keys(config):
 
 def check_translations(name, config):
     problems = []
+    for key in config:
+        m = re.match(r"^(setup( [a-z-]+)?):[a-z]{2}$", key)
+        if m and m.group(1) not in config:
+            problems.append("[%s] has no English [%s]" % (key, m.group(1)))
     for lang in LANGUAGES:
         if "title:" + lang not in config:
             problems.append("missing title:%s" % lang)
@@ -248,32 +261,50 @@ def all_levels():
     return levels
 
 
+def combinations(config):
+    """(setup language, player language) pairs to check."""
+    if not any(re.match(r"^setup( [a-z-]+)?:[a-z]{2}$", k) for k in config):
+        return [("en", "en")]
+    langs = ["en"] + LANGUAGES
+    return [(a, b) for a in langs for b in langs]
+
+
+def check_level(path, setup_lang, lang):
+    errors = []
+    run = LevelRun(path, setup_lang, lang)
+    try:
+        run.construct()
+        states = run.check_win()
+        if states and all(states.values()):
+            errors.append("level is already solved after the setup")
+        if "solution" in run.config:
+            run.solve()
+            states = run.check_win()
+            unmet = [d for d, ok in states.items() if not ok]
+            if unmet:
+                errors.append("solution does not meet: %s" % "; ".join(unmet))
+        elif states and "/sandbox/" not in path:
+            errors.append("WARN no [solution]")
+    except Exception as e:  # noqa: BLE001
+        errors.append(str(e))
+    finally:
+        run.cleanup()
+    return errors
+
+
 def main():
     selected = sys.argv[1:] or all_levels()
     failures = 0
     for name in selected:
         path = os.path.join(LEVELS, name)
-        errors = []
-        run = LevelRun(path)
-        try:
-            errors += check_keys(run.config)
-            errors += check_translations(name, run.config)
-            run.construct()
-            states = run.check_win()
-            if states and all(states.values()):
-                errors.append("level is already solved after the setup")
-            if "solution" in run.config:
-                run.solve()
-                states = run.check_win()
-                unmet = [d for d, ok in states.items() if not ok]
-                if unmet:
-                    errors.append("solution does not meet: %s" % "; ".join(unmet))
-            elif states and not name.startswith("sandbox/"):
-                errors.append("WARN no [solution]")
-        except Exception as e:  # noqa: BLE001
-            errors.append(str(e))
-        finally:
-            run.cleanup()
+        config = parse(path)
+        errors = check_keys(config) + check_translations(name, config)
+        for setup_lang, lang in combinations(config):
+            for e in check_level(path, setup_lang, lang):
+                if (setup_lang, lang) != ("en", "en"):
+                    e = "[setup %s, player %s] %s" % (setup_lang, lang, e)
+                if e not in errors:
+                    errors.append(e)
         real = [e for e in errors if not e.startswith("WARN")]
         status = "FAIL" if real else ("warn" if errors else "ok")
         print("%-4s %s" % (status, name))

@@ -4,6 +4,11 @@
 // in the original Oh My Git!: a few "key = value" lines, and [sections] with
 // Markdown-ish text or shell scripts. Translations use a ":de" suffix, like
 // "title:de = ..." or "[description:de]".
+//
+// A [setup] can be translated too ("[setup:de]", "[setup friend:de]"), so
+// that the files in the level are in the player's language. [win] and
+// [actions] are not translated: they must work with the files of every
+// language, because the player can switch the language during a level.
 
 const levelFiles = import.meta.glob("/levels/**/*", {
     query: "?raw",
@@ -28,6 +33,8 @@ export class Level {
     cards: string[]
     achievements: string[]
     solution: string
+    // Whether the files of this level depend on the language.
+    localizedSetup = false
     repos: Record<string, LevelRepo> = {}
 
     constructor(
@@ -46,11 +53,23 @@ export class Level {
         this.congrats = localized(config, "congrats", lang, "")
         this.cards = words(config["cards"])
         this.achievements = words(config["achievements"])
-        this.solution = config["solution"] ?? ""
+        this.solution = localized(config, "solution", lang, "")
 
         for (let key of Object.keys(config)) {
-            let [section, repoName] = key.split(" ")
+            let [name, keyLang] = key.split(":")
+            let [section, repoName] = name.split(" ")
             if (!["setup", "win", "actions"].includes(section)) {
+                continue
+            }
+            if (keyLang !== undefined) {
+                if (section !== "setup") {
+                    continue
+                }
+                this.localizedSetup = true
+                if (keyLang !== lang) {
+                    continue
+                }
+            } else if (section === "setup" && `${key}:${lang}` in config) {
                 continue
             }
             let repo = this.repo(repoName ?? "yours")

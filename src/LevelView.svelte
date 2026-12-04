@@ -37,6 +37,9 @@
     let runner = new LevelRunner(level, backgroundTerminal, get(language))
     // Show texts in the new language when the player switches it.
     $: runner.level = level
+    $: runner.lang = $language
+    // The files of the level stay in the language they were created in.
+    let setupLanguage = get(language)
 
     let repos: Repository[] = []
     let goals: [string, boolean][] = []
@@ -261,6 +264,14 @@
                 {collapsed ? "▾" : "▴"}
             </button>
         </div>
+        {#if level.localizedSetup && $language !== setupLanguage}
+            <div class="notice">
+                {$t`The files are still in the previous language. Restart the level to get them in the new one.`}
+                <button on:click={() => dispatch("restart")}>
+                    ↻ {$t`Restart level`}
+                </button>
+            </div>
+        {/if}
         {#if !collapsed}
             {@html format(level.description[0])}
             {#each level.description.slice(1, shownTips + 1) as tip}
@@ -438,6 +449,17 @@
         border-radius: 0 8px 8px 0;
         padding: 0.4em 0.8em;
         margin: 0.6em 0;
+    }
+    .notice {
+        background: #fffbeb;
+        border-left: 3px solid var(--head);
+        border-radius: 0 8px 8px 0;
+        padding: 0.4em 0.8em;
+        margin: 0.6em 0;
+    }
+    .notice button {
+        display: block;
+        margin-top: 0.4em;
     }
     .cli {
         background: var(--surface-2);

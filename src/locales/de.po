@@ -41,7 +41,7 @@ msgstr "Über das Spiel"
 msgid "Achievements"
 msgstr "Achievements"
 
-#: src/LevelView.svelte:292
+#: src/LevelView.svelte:303
 msgid "Achievements in this level"
 msgstr "Achievements in diesem Level"
 
@@ -524,11 +524,11 @@ msgstr "Git-Zeitreise"
 msgid "Go back to where you have been before, with the reflog"
 msgstr "Kehre mit dem Reflog dorthin zurück, wo du vorher warst"
 
-#: src/LevelView.svelte:280
+#: src/LevelView.svelte:291
 msgid "Goals"
 msgstr "Ziele"
 
-#: src/LevelView.svelte:307
+#: src/LevelView.svelte:318
 msgid "Good job, you solved the level!"
 msgstr "Gut gemacht, du hast das Level gelöst!"
 
@@ -556,7 +556,7 @@ msgstr "Gut gemacht, du hast das Level gelöst!"
 #~ msgid "Health potion"
 #~ msgstr "Heiltrank"
 
-#: src/LevelView.svelte:258
+#: src/LevelView.svelte:261
 msgid "Hide the text"
 msgstr "Text einklappen"
 
@@ -713,7 +713,7 @@ msgstr "Verschiebe den aktuellen Branch auf einen Commit. Die Änderungen bleibe
 msgid "Move the current branch to a commit. Keep the changes in the working directory."
 msgstr "Verschiebe den aktuellen Branch auf einen Commit. Die Änderungen bleiben im Arbeitsverzeichnis."
 
-#: src/LevelView.svelte:310
+#: src/LevelView.svelte:321
 msgid "Next level"
 msgstr "Nächstes Level"
 
@@ -829,6 +829,10 @@ msgstr "Löse einen Konflikt während eines Rebase"
 msgid "Resolve a merge conflict"
 msgstr "Löse einen Merge-Konflikt"
 
+#: src/LevelView.svelte:271
+msgid "Restart level"
+msgstr "Level neu starten"
+
 #: src/cards.ts:576
 #: src/cards.ts:588
 #~ msgid "Restore"
@@ -904,7 +908,7 @@ msgstr "Setze HEAD auf den angegebenen Branch, und setze Arbeitsverzeichnis und 
 msgid "Set HEAD to a commit, and reset the working directory and index to that commit."
 msgstr "Setze HEAD auf den angegebenen Commit, und setze Arbeitsverzeichnis und Index auf diesen zurück."
 
-#: src/LevelView.svelte:226
+#: src/LevelView.svelte:229
 msgid "Setting up the level..."
 msgstr "Das Level wird vorbereitet..."
 
@@ -912,7 +916,7 @@ msgstr "Das Level wird vorbereitet..."
 msgid "Shit happens"
 msgstr "Shit happens – Fehler beheben"
 
-#: src/LevelView.svelte:271
+#: src/LevelView.svelte:282
 msgid "Show a tip"
 msgstr "Zeig einen Tipp"
 
@@ -936,7 +940,7 @@ msgstr "Zeig die Liste der gestashten Änderungen."
 msgid "Show the status of the working directory and index."
 msgstr "Zeig den Status von Arbeitsverzeichnis und Index."
 
-#: src/LevelView.svelte:258
+#: src/LevelView.svelte:261
 msgid "Show the text"
 msgstr "Text ausklappen"
 
@@ -976,7 +980,7 @@ msgstr "Quellcode"
 msgid "Start a search for the commit that broke something."
 msgstr "Starte die Suche nach dem Commit, der etwas kaputt gemacht hat."
 
-#: src/App.svelte:147
+#: src/App.svelte:149
 msgid "Starting the virtual machine…"
 msgstr "Die virtuelle Maschine startet …"
 
@@ -1015,6 +1019,10 @@ msgstr "Sag Git deinen Namen oder deine E-Mail-Adresse"
 #: src/cards.ts:508
 msgid "Tell Git your name. It is stored in every commit you make."
 msgstr "Sag Git deinen Namen. Er wird in jedem deiner Commits gespeichert."
+
+#: src/LevelView.svelte:269
+msgid "The files are still in the previous language. Restart the level to get them in the new one."
+msgstr "Die Dateien sind noch in der bisherigen Sprache. Starte das Level neu, um sie in der neuen Sprache zu bekommen."
 
 #: src/progress.ts:53
 msgid "The index"
