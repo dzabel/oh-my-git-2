@@ -27,17 +27,45 @@
     font-style: normal;
 }
 
-@font-face {
-    font-family: "Fira Sans";
-    src: url("/fonts/FiraSans-Bold.ttf");
-    font-weight: bold;
-}
-
 body {
-    font-family: Roboto, sans-serif, "Noto Color Emoji";
+    font-family: var(--ui-font);
     overflow: hidden;
-    --title-font: "Fira Sans", "Noto Color Emoji", sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    --ui-font:
+        system-ui, -apple-system, "Segoe UI", Roboto, sans-serif,
+        "Noto Color Emoji";
+    --title-font: var(--ui-font);
     --code-font: "Iosevka", monospace;
+
+    /* Surfaces and text */
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --success: #16a34a;
+    --success-soft: #dcfce7;
+    --terminal: #0f172a;
+    --radius: 12px;
+    --shadow-sm:
+        0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.08);
+    --shadow:
+        0 4px 6px rgba(15, 23, 42, 0.05), 0 10px 24px rgba(15, 23, 42, 0.1);
+
+    /* Every Git thing has its own color */
+    --commit: #3b82f6;
+    --branch: #10b981;
+    --head: #f59e0b;
+    --tag: #f97316;
+    --remote: #64748b;
+    --tree: #14b8a6;
+    --blob: #94a3b8;
+    --index: #0ea5e9;
+    --wd: #334155;
 }
 
 svg {
@@ -52,21 +80,39 @@ h4,
 h5,
 h6 {
     font-family: var(--title-font);
-    font-weight: bold;
+    font-weight: 650;
 }
 
 button {
     padding: 0.4em 0.8em;
-    border-radius: 0.2em;
-    border: none;
-    background: white;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
     cursor: pointer;
-    font-weight: bold;
+    font-weight: 600;
     font-size: 60%;
     position: relative;
 
     margin: 0 0.5em;
     display: inline-block;
-    font-family: var(--title-font);
-    transition: transform 0.1s ease-in-out;
+    font-family: var(--ui-font);
+    transition:
+        background 0.15s,
+        box-shadow 0.15s,
+        transform 0.1s ease-in-out;
+}
+
+button:hover {
+    background: var(--surface-2);
+}
+
+button.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+}
+
+button.primary:hover {
+    background: #1d4ed8;
 }

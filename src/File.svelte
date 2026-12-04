@@ -66,19 +66,22 @@
         margin: 0.5em;
         margin-bottom: 0.2em;
         width: 100%;
-        background-color: #f0f0f0;
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-sm);
         display: flex;
         flex-grow: 1;
         font-size: var(--font-size);
         font-family: var(--code-font);
         white-space: pre-wrap;
         overflow-wrap: anywhere;
-        color: black;
-        border-width: 0;
+        color: var(--text);
         resize: none;
     }
 
     #name {
-        font-size: 1.1em;
+        font-size: 0.9em;
+        color: var(--muted);
+        font-family: var(--code-font);
     }
 </style>

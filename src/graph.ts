@@ -13,6 +13,136 @@ import {
 
 import * as d3 from "d3"
 
+// How a node is drawn: its shape, size and colors.
+type Shape = {
+    kind: "circle" | "rect"
+    w: number
+    h: number
+    fill: string
+    stroke: string
+    text: string
+    dashed: boolean
+    color: string // of arrows that start at this node
+}
+
+const LINK_COLOR = "#94a3b8"
+
+// "refs/heads/main" is shown as "main", "refs/remotes/origin/main" as
+// "origin/main".
+function shortRefName(name: string): string {
+    for (let prefix of ["refs/heads/", "refs/tags/", "refs/remotes/"]) {
+        if (name.startsWith(prefix)) {
+            return name.substring(prefix.length)
+        }
+    }
+    return name
+}
+
+function displayLabel(d: GitNode): string {
+    if (d instanceof GitRef) {
+        return shortRefName(d.label)
+    }
+    return d.label
+}
+
+function pill(label: string, fill: string, stroke = fill, text = "white") {
+    let shape: Shape = {
+        kind: "rect",
+        w: label.length * 9 + 26,
+        h: 30,
+        fill,
+        stroke,
+        text,
+        dashed: false,
+        color: stroke,
+    }
+    return shape
+}
+
+function nodeShape(d: GitNode): Shape {
+    let label = displayLabel(d)
+    if (d instanceof GitCommit) {
+        return {
+            kind: "circle",
+            w: 40,
+            h: 40,
+            fill: "var(--commit)",
+            stroke: "white",
+            text: "white",
+            dashed: false,
+            color: LINK_COLOR,
+        }
+    } else if (d instanceof GitRef) {
+        if (d.id() === "HEAD") {
+            return pill(label, "var(--head)")
+        } else if (d.id().startsWith("refs/tags/")) {
+            return pill(label, "var(--tag)")
+        } else if (d.id().startsWith("refs/remotes/")) {
+            return pill(label, "white", "var(--remote)", "var(--remote)")
+        } else {
+            return pill(label, "var(--branch)")
+        }
+    }
+    let shape = pill(label, "var(--blob)")
+    shape.color = LINK_COLOR
+    if (d instanceof GitTree) {
+        shape.fill = shape.stroke = "var(--tree)"
+    } else if (d instanceof GitIndex) {
+        shape.fill = shape.stroke = "var(--index)"
+    } else if (d instanceof WorkingDirectory) {
+        shape.fill = shape.stroke = "var(--wd)"
+    } else if (d instanceof UnAddedFile || !(d instanceof GitBlob)) {
+        // Files that Git doesn't know yet, and objects we couldn't read.
+        shape.fill = "white"
+        shape.stroke = "var(--blob)"
+        shape.text = "var(--muted)"
+        shape.dashed = true
+    }
+    return shape
+}
+
+// Arrows that start at a ref have the color of the ref.
+const markerColors: {[name: string]: string} = {
+    default: LINK_COLOR,
+    head: "var(--head)",
+    tag: "var(--tag)",
+    remote: "var(--remote)",
+    branch: "var(--branch)",
+}
+
+function markerName(d: GitNode): string {
+    if (!(d instanceof GitRef)) {
+        return "default"
+    } else if (d.id() === "HEAD") {
+        return "head"
+    } else if (d.id().startsWith("refs/tags/")) {
+        return "tag"
+    } else if (d.id().startsWith("refs/remotes/")) {
+        return "remote"
+    }
+    return "branch"
+}
+
+// The point where a link from (x, y) reaches the border of node d, so the
+// arrowhead sits at the border instead of below the node.
+function borderPoint(d: any, x: number, y: number): [number, number] {
+    let dx = x - d.x
+    let dy = y - d.y
+    let length = Math.hypot(dx, dy)
+    if (length === 0) {
+        return [d.x, d.y]
+    }
+    let shape: Shape = d.shape
+    let distance = shape.w / 2
+    if (shape.kind === "rect") {
+        let tx = dx === 0 ? Infinity : shape.w / 2 / Math.abs(dx / length)
+        let ty = dy === 0 ? Infinity : shape.h / 2 / Math.abs(dy / length)
+        distance = Math.min(tx, ty)
+    }
+    distance = Math.min(distance + 3, length)
+    return [d.x + (dx / length) * distance, d.y + (dy / length) * distance]
+}
+
 export class Graph {
     repo: Repository
     div: HTMLDivElement
@@ -29,6 +159,10 @@ export class Graph {
     >
 
     nodeGroup: d3.Selection<any, any, any, any>
+    svg: any
+    dragging = false
+    // Every graph needs its own marker ids, there can be several on a page.
+    markerPrefix = `arrowhead-${Math.random().toString(36).slice(2)}`
     linkGroup: d3.Selection<any, any, any, any>
 
     onClickNode = (_node: string) => {}
@@ -37,16 +171,24 @@ export class Graph {
         this.repo = repo
         this.div = div
 
-        const width = 928
-        const height = 600
+        // Draw in the real size of the panel, so nodes and labels keep
+        // their size instead of being scaled down.
+        const width = Math.max(div.clientWidth, 300)
+        const height = Math.max(div.clientHeight, 200)
 
         let ticked = () => {
             this.linkGroup
                 .select("line")
                 .attr("x1", (d) => d.source.x)
                 .attr("y1", (d) => d.source.y)
-                .attr("x2", (d) => d.target.x)
-                .attr("y2", (d) => d.target.y)
+                .attr(
+                    "x2",
+                    (d) => borderPoint(d.target, d.source.x, d.source.y)[0],
+                )
+                .attr(
+                    "y2",
+                    (d) => borderPoint(d.target, d.source.x, d.source.y)[1],
+                )
 
             this.linkGroup.select("text").attr("transform", (d) => {
                 let x = (d.source.x + d.target.x) / 2
@@ -57,6 +199,22 @@ export class Graph {
             this.nodeGroup.attr("transform", (d) => {
                 return `translate(${d.x}, ${d.y})`
             })
+
+            // Show the whole graph, centered: in its real size if it fits,
+            // smaller if it doesn't. There's some room at the top for the
+            // repo name. While a node is dragged, the view stays still.
+            let nodes: any[] = this.nodeGroup.data()
+            if (this.svg && nodes.length > 0 && !this.dragging) {
+                let x0 = d3.min(nodes, (d) => d.x - d.shape.w / 2)! - 30
+                let x1 = d3.max(nodes, (d) => d.x + d.shape.w / 2)! + 30
+                let y0 = d3.min(nodes, (d) => d.y - d.shape.h / 2)! - 50
+                let y1 = d3.max(nodes, (d) => d.y + d.shape.h / 2)! + 30
+                let w = Math.max(width, x1 - x0)
+                let h = Math.max(height, y1 - y0)
+                let x = (x0 + x1 - w) / 2
+                let y = (y0 + y1 - h) / 2
+                this.svg.attr("viewBox", [x, y, w, h])
+            }
         }
 
         enum Direction {
@@ -251,6 +409,7 @@ export class Graph {
             .attr("width", width)
             .attr("height", height)
             .attr("viewBox", [0, 0, width, height])
+        this.svg = svg
 
         const g = svg.append("g")
 
@@ -269,28 +428,23 @@ export class Graph {
                 .on("zoom", zoomed) as any,
         )
 
-        // Add a marker for the arrowhead.
-        let markerBoxWidth = 10
-        let markerBoxHeight = 10
-        let refX = 13
-        let refY = 2.5
-        let arrowPoints: [number, number][] = [
-            [0, 0],
-            [0, 5],
-            [5, 2.5],
-        ]
-        svg.append("defs")
-            .append("marker")
-            .attr("id", "arrowhead")
-            .attr("viewBox", [0, 0, markerBoxWidth, markerBoxHeight])
-            .attr("refX", refX)
-            .attr("refY", refY)
-            .attr("markerWidth", markerBoxWidth)
-            .attr("markerHeight", markerBoxHeight)
-            .attr("orient", "auto-start-reverse")
-            .append("path")
-            .attr("d", d3.line()(arrowPoints))
-            .attr("fill", "#111")
+        // Arrowheads, one for each color of arrow. The tip is at the end of
+        // the line.
+        let defs = svg.append("defs")
+        for (let [name, color] of Object.entries(markerColors)) {
+            defs.append("marker")
+                .attr("id", `${this.markerPrefix}-${name}`)
+                .attr("viewBox", [0, 0, 10, 10])
+                .attr("refX", 9)
+                .attr("refY", 5)
+                .attr("markerUnits", "userSpaceOnUse")
+                .attr("markerWidth", 12)
+                .attr("markerHeight", 12)
+                .attr("orient", "auto-start-reverse")
+                .append("path")
+                .attr("d", "M0,0 L10,5 L0,10 z")
+                .style("fill", color)
+        }
 
         this.linkGroup = g.append("g").selectAll()
 
@@ -397,6 +551,10 @@ export class Graph {
         let linkForce: any = this.simulation.force("link")
         linkForce.links(links)
 
+        for (let node of nodes) {
+            ;(node as any).shape = nodeShape(node)
+        }
+
         let layoutForce: any = this.simulation.force("layoutForce")
         layoutForce.initialize(nodes)
 
@@ -409,30 +567,29 @@ export class Graph {
                 (enter) => {
                     let g = enter.append("g").style("cursor", "pointer")
 
-                    g.append("svg:image")
-                        .attr("x", -15)
-                        .attr("y", -15)
-                        .attr("width", 30)
-                        .attr("height", 30)
-                        .attr("xlink:href", (d) => {
-                            if (d instanceof GitBlob) {
-                                return "images/blob.png"
-                            } else if (d instanceof GitTree) {
-                                return "images/tree.png"
-                            } else if (d instanceof GitCommit) {
-                                return "images/commit.png"
-                            } else if (d instanceof GitRef) {
-                                return "images/ref.png"
-                            } else if (d instanceof GitIndex) {
-                                return "images/index.png"
-                            } else if (d instanceof WorkingDirectory) {
-                                return "images/wd.png"
-                            } else if (d instanceof UnAddedFile) {
-                                return "images/file.png"
-                            } else {
-                                return "images/generic.png"
-                            }
-                        })
+                    g.each(function (d: any) {
+                        let shape: Shape = d.shape
+                        let node = d3.select(this)
+                        let el: d3.Selection<any, unknown, null, undefined>
+                        if (shape.kind === "circle") {
+                            el = node.append("circle").attr("r", shape.w / 2)
+                        } else {
+                            el = node
+                                .append("rect")
+                                .attr("x", -shape.w / 2)
+                                .attr("y", -shape.h / 2)
+                                .attr("width", shape.w)
+                                .attr("height", shape.h)
+                                .attr("rx", shape.h / 2)
+                        }
+                        el.attr("class", "shape")
+                            .style("fill", shape.fill)
+                            .style("stroke", shape.stroke)
+                            .style("stroke-width", 2)
+                        if (shape.dashed) {
+                            el.style("stroke-dasharray", "4 3")
+                        }
+                    })
 
                     g.on("mouseover", function (_, __) {
                         d3.select(this)
@@ -450,13 +607,23 @@ export class Graph {
                     })
 
                     g.append("text")
-                        .attr("transform", "translate(-16, 5)")
-                        .text((d) => d.label)
+                        .attr("class", "label")
+                        .attr("text-anchor", "middle")
+                        .attr("dominant-baseline", "central")
+                        .style("fill", (d: any) => d.shape.text)
+                        .style("font-size", (d) =>
+                            d instanceof GitCommit ? "13px" : "15px",
+                        )
+                        .text((d) => displayLabel(d))
 
                     let tooltip = g
                         .append("g")
                         .attr("class", "tooltip")
-                        .attr("transform", "translate(-16, 20)")
+                        .attr(
+                            "transform",
+                            (d: any) =>
+                                `translate(${-d.shape.w / 2}, ${d.shape.h / 2 + 6})`,
+                        )
                         .style("visibility", "hidden")
 
                     tooltip
@@ -467,16 +634,12 @@ export class Graph {
                         .text((d) => {
                             return d.tooltip
                         })
-                        .style("color", "black")
-                        .style("white-space", "pre")
-                        .style("background-color", "rgba(255, 255, 255, 0.8)")
-                        .style("border-radius", "5px")
-                        .style("padding", "5px")
+                        .attr("class", "tooltip-text")
 
                     return g
                 },
                 (update) => {
-                    update.select("text").text((d) => d.label)
+                    update.select("text.label").text((d) => displayLabel(d))
                     update.select("title").text((d) => d.tooltip)
                     update.select(".tooltip p").text((d) => d.tooltip)
                     return update
@@ -492,16 +655,19 @@ export class Graph {
                 let g = enter.append("g")
 
                 g.append("line")
-                    .attr("stroke", "#111")
-                    .attr("stroke-width", 2)
-                    .attr("marker-end", "url(#arrowhead)")
+                    .style("stroke", (d: any) => d.source.shape.color)
+                    .attr("stroke-width", 2.5)
+                    .attr(
+                        "marker-end",
+                        (d: any) =>
+                            `url(#${this.markerPrefix}-${markerName(d.source)})`,
+                    )
 
                 g.filter((d: any) => d.label !== undefined)
                     .append("text")
                     .attr("text-anchor", "middle")
                     .attr("dominant-baseline", "middle")
-                    .attr("font-style", "italic")
-                    .attr("fill", "#444")
+                    .attr("class", "link-label")
                     .text((d: any) => d.label)
 
                 return g
@@ -516,6 +682,7 @@ export class Graph {
             d3
                 .drag()
                 .on("start", (event) => {
+                    this.dragging = true
                     //if (!event.active)
                     //    this.simulation.alphaTarget(0.3).restart()
                     event.subject.fx = event.subject.x
@@ -526,6 +693,7 @@ export class Graph {
                     event.subject.fy = event.y
                 })
                 .on("end", (event) => {
+                    this.dragging = false
                     //if (!event.active) this.simulation.alphaTarget(0)
                     event.subject.fx = null
                     event.subject.fy = null

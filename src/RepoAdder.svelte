@@ -40,6 +40,23 @@
     #wrapper {
         display: flex;
         gap: 0.5em;
-        background: #ffe6c4;
+        align-items: center;
+        padding: 0.4em 0.8em;
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        font-family: var(--code-font);
+        color: var(--muted);
+    }
+    input[type="text"] {
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 0.25em 0.5em;
+        font-family: var(--code-font);
+    }
+    input[type="checkbox"] {
+        accent-color: var(--accent);
+    }
+    button {
+        font-size: 0.9rem;
     }
 </style>

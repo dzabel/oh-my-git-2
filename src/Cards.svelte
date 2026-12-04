@@ -67,11 +67,13 @@
         display: flex;
         flex-direction: row-reverse;
         gap: 1em;
-        overflow: scroll;
+        overflow: auto;
         flex: 1;
+        align-items: flex-start;
     }
     .group {
         overflow: hidden;
+        max-height: 100%;
         display: flex;
         flex-direction: column;
     }
@@ -83,16 +85,19 @@
         overflow-y: auto;
     }
     .column-title {
-        font-weight: bold;
+        font-weight: 600;
         text-align: center;
         margin-bottom: 0.5em;
         height: 1.5em;
-        font-size: 120%;
+        font-size: 0.8em;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--muted);
     }
     .index {
-        background: blue;
-        padding: 1em;
-        border-radius: 1em;
-        color: white;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        padding: 0.8em;
+        border-radius: var(--radius);
     }
 </style>

@@ -40,59 +40,133 @@
 </script>
 
 <div id="wrapper">
-    <p>
-        {$t`${unlocked.length} of ${Object.keys(achievements).length} achievements unlocked.`}
-    </p>
-    {#each groups as [slug, ids]}
-        <h2>
-            {chapterNames[slug] ? $t(chapterNames[slug]) : slug}
-        </h2>
-        <ul>
-            {#each ids as id}
-                <li class:unlocked={unlocked.includes(id)}>
-                    {unlocked.includes(id) ? "🏆" : "🔒"}
-                    {$t(achievements[id].description)}
-                    {#if !unlocked.includes(id)}
-                        <span class="where">
-                            {#if whereToLearn(id)}
-                                – {$t`Learn it in: ${whereToLearn(id)?.[1] ?? ""}`}
-                            {:else}
-                                – {$t`Try it in the sandbox!`}
-                            {/if}
-                        </span>
-                    {/if}
-                </li>
-            {/each}
-        </ul>
-    {/each}
+    <div class="summary">
+        <p>
+            {$t`${unlocked.length} of ${Object.keys(achievements).length} achievements unlocked.`}
+        </p>
+        <div class="bar">
+            <div
+                style="width: {(100 * unlocked.length) /
+                    Object.keys(achievements).length}%"
+            ></div>
+        </div>
+    </div>
+    <div class="groups">
+        {#each groups as [slug, ids]}
+            <section>
+                <h2>
+                    {chapterNames[slug] ? $t(chapterNames[slug]) : slug}
+                </h2>
+                <ul>
+                    {#each ids as id}
+                        <li class:unlocked={unlocked.includes(id)}>
+                            <span class="icon">
+                                {unlocked.includes(id) ? "🏆" : "🔒"}
+                            </span>
+                            <span class="text">
+                                {$t(achievements[id].description)}
+                                {#if !unlocked.includes(id)}
+                                    <span class="where">
+                                        {#if whereToLearn(id)}
+                                            {$t`Learn it in: ${whereToLearn(id)?.[1] ?? ""}`}
+                                        {:else}
+                                            {$t`Try it in the sandbox!`}
+                                        {/if}
+                                    </span>
+                                {/if}
+                            </span>
+                        </li>
+                    {/each}
+                </ul>
+            </section>
+        {/each}
+    </div>
 </div>
 
 <style>
     #wrapper {
         flex: 1;
         overflow: auto;
-        background: #ffe6c4;
-        padding: 1em 2em;
-        font-size: 1.1em;
+        background: var(--bg);
+        padding: 1.5em 2.5em 3em;
+    }
+    .summary,
+    .groups {
+        max-width: 80em;
+        margin: 0 auto;
+    }
+    .summary {
+        display: flex;
+        align-items: center;
+        gap: 1em;
+        margin-bottom: 1.5em;
+    }
+    .summary p {
+        margin: 0;
+        font-weight: 600;
+    }
+    .bar {
+        flex: 1;
+        max-width: 20em;
+        height: 8px;
+        background: var(--border);
+        border-radius: 4px;
+        overflow: hidden;
+    }
+    .bar div {
+        height: 100%;
+        background: var(--success);
+    }
+    .groups {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(26em, 1fr));
+        gap: 1em;
+        align-items: start;
+    }
+    section {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-sm);
+        padding: 0.8em 1.1em;
     }
     h2 {
-        font-size: 1.4em;
-        margin: 1em 0 0.3em 0;
+        font-size: 1.05em;
+        margin: 0 0 0.5em 0;
     }
     ul {
         list-style: none;
         padding: 0;
+        margin: 0;
     }
     li {
-        padding: 0.2em 0.5em;
-        opacity: 0.6;
+        display: flex;
+        gap: 0.6em;
+        padding: 0.4em 0;
+        border-top: 1px solid var(--surface-2);
+        color: var(--muted);
+    }
+    li:first-child {
+        border-top: none;
+    }
+    .icon {
+        filter: grayscale(1);
+        opacity: 0.5;
     }
     li.unlocked {
+        color: var(--text);
+        font-weight: 600;
+    }
+    li.unlocked .icon {
+        filter: none;
         opacity: 1;
-        font-weight: bold;
     }
     .where {
-        font-style: italic;
-        font-weight: normal;
+        display: inline-block;
+        margin-left: 0.3em;
+        font-size: 0.8em;
+        background: var(--surface-2);
+        border-radius: 999px;
+        padding: 0 0.6em;
     }
 </style>

@@ -99,7 +99,9 @@
         position: relative;
         min-width: 0;
         overflow: hidden;
-        background: #ffe6c4;
+        background-color: var(--surface);
+        background-image: radial-gradient(var(--border) 1px, transparent 1px);
+        background-size: 20px 20px;
     }
     #graph {
         flex: 1;
@@ -111,6 +113,7 @@
         width: 100%;
     }
     #message {
+        color: var(--muted);
         flex: 1;
         justify-self: center;
         align-self: center;
@@ -122,10 +125,17 @@
     }
     #name {
         position: absolute;
-        top: 5px;
-        left: 5px;
+        top: 10px;
+        left: 10px;
         z-index: 10;
         cursor: pointer;
+        font-family: var(--code-font);
+        font-size: 0.8em;
+        color: var(--muted);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 0.15em 0.5em;
     }
     #delete {
         position: absolute;

@@ -33,9 +33,12 @@
 
 <style>
     #wrapper {
-        background: lightgrey;
-        padding: 0.5em;
+        background: var(--surface);
+        border-left: 1px solid var(--border);
+        padding: 0.5em 0.8em;
         min-height: 100%;
+        box-sizing: border-box;
+        font-size: 0.95em;
     }
     ul {
         list-style: none;
@@ -43,16 +46,42 @@
         margin: 0;
     }
     li {
-        padding: 0.2em 0.5em;
+        padding: 0.35em 0.5em 0.35em 2em;
+        border-bottom: 1px solid var(--surface-2);
+        position: relative;
     }
-    li:nth-child(odd) {
-        background: rgba(255, 255, 255, 0.5);
+    li::before {
+        content: "";
+        position: absolute;
+        left: 0.4em;
+        top: 0.55em;
+        width: 0.9em;
+        height: 0.9em;
+        border: 2px solid var(--border);
+        border-radius: 50%;
+        box-sizing: border-box;
     }
     .fullfilled {
-        background: darkgreen !important;
+        background: var(--success-soft);
+        border-radius: 6px;
+    }
+    .fullfilled::before {
+        content: "✓";
+        background: var(--success);
+        border-color: var(--success);
         color: white;
+        font-size: 0.65em;
+        font-weight: bold;
+        width: 1.4em;
+        height: 1.4em;
+        line-height: 1.1em;
+        text-align: center;
     }
     .peak {
         opacity: 0.35;
+    }
+    button {
+        font-size: 0.95rem;
+        margin: 0.8em 0;
     }
 </style>

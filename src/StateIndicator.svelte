@@ -66,21 +66,29 @@
 
 <style>
     div {
-        font-size: 180%;
-        font-family: var(--title-font);
-        background: #227a38;
-        padding: 0.1em 0.3em;
-        color: white;
-        border-radius: 0.5em;
+        font-size: 1.2em;
+        background: var(--surface);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-left: 4px solid var(--accent);
+        box-shadow: var(--shadow);
+        padding: 0.5em 0.9em;
+        border-radius: 10px;
         z-index: 1000;
+        display: flex;
+        gap: 0.6em;
+        align-items: center;
+        white-space: nowrap;
     }
     span {
-        font-weight: bold;
+        font-weight: 600;
     }
     input {
-        border: none;
-        border-radius: 0.2em;
-        padding: 0.1em 0.5em;
-        font-weight: normal;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 0.25em 0.5em;
+        font-family: var(--code-font);
+        font-size: 1em;
+        outline-color: var(--accent);
     }
 </style>

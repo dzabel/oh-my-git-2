@@ -179,8 +179,10 @@
     .slot {
         width: 10em;
         height: 13em;
-        background: #aaa;
-        border-radius: 1em;
+        background: transparent;
+        border: 2px dashed var(--border);
+        box-sizing: border-box;
+        border-radius: var(--radius);
         display: inline-flex;
         flex-direction: column;
         position: relative;
@@ -199,12 +201,14 @@
     .card {
         display: flex;
         flex-direction: column;
-        background: white;
-        color: black;
+        background: var(--surface);
+        color: var(--text);
         position: relative;
-        box-shadow: 0 0 0.5em rgba(0, 0, 0, 0.2);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-sm);
         flex: 1;
-        border-radius: 1em;
+        margin: -2px;
+        border-radius: var(--radius);
     }
     .hand .card {
         opacity: 0.5;
@@ -250,12 +254,11 @@
         min-height: 2em;
     }
     .card-header.code {
-        background: #111;
+        background: var(--terminal);
         color: white;
-        border-radius: 0.3em;
-        margin: 0.2em;
-        border-radius: 0.8em;
-        padding: 0.1em 0.2em;
+        margin: 0.4em;
+        border-radius: 8px;
+        padding: 0.2em 0.3em;
         font-family: var(--code-font);
     }
     #name {
@@ -271,6 +274,11 @@
     .active {
         transform: scale(1.1);
     }
+    .active .card {
+        box-shadow:
+            0 0 0 3px var(--accent),
+            var(--shadow);
+    }
     .attack,
     .health {
         position: absolute;
@@ -285,7 +293,8 @@
         right: -0.5em;
     }
     .card-body {
-        padding: 0.5em;
+        padding: 0 0.7em 0.7em;
+        line-height: 1.4;
     }
     .placeholder {
         position: absolute;

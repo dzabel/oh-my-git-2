@@ -11,6 +11,7 @@
     import {LinuxBrowserShell} from "linux-browser-shell"
 
     import {Battle, Adventure, Decision, Win} from "./cards.ts"
+    import {t} from "svelte-i18n-lingui"
     import {language, initLanguage} from "./i18n.ts"
     import {loadChapters, Level} from "./levels/level.ts"
     import {writeFile, PROFILE, LEVEL_ROOT} from "./levels/engine.ts"
@@ -136,7 +137,13 @@
 
 <div id="container">
     {#if loadingProgress < 100}
-        <div id="progress"><span>{Math.round(loadingProgress)}%</span></div>
+        <div id="progress">
+            <p>{$t`Starting the virtual machine…`}</p>
+            <div class="bar">
+                <div style="width: {loadingProgress}%"></div>
+            </div>
+            <span>{Math.round(loadingProgress)} %</span>
+        </div>
     {:else}
         <Menu
             {screen}
@@ -192,7 +199,7 @@
 
 <style>
     :global(body) {
-        background: black;
+        background: var(--bg);
     }
     #container {
         width: 100vw;
@@ -205,9 +212,31 @@
         width: 100%;
         height: 100%;
         display: flex;
+        flex-direction: column;
         justify-content: center;
         align-items: center;
-        font-size: 500%;
-        color: white;
+        gap: 0.8em;
+        color: var(--muted);
+    }
+    #progress p {
+        font-size: 1.2em;
+        font-weight: 600;
+        color: var(--text);
+        margin: 0;
+    }
+    .bar {
+        width: 20em;
+        height: 8px;
+        background: var(--border);
+        border-radius: 4px;
+        overflow: hidden;
+    }
+    .bar div {
+        height: 100%;
+        background: var(--accent);
+        transition: width 0.2s;
+    }
+    #progress span {
+        font-variant-numeric: tabular-nums;
     }
 </style>
