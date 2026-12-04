@@ -45,6 +45,20 @@ git checkout main
 echo "The bike shed should be blue" > file
 git commit -a -m "friends version"
 
+[setup yours:de]
+
+echo "Der Fahrradschuppen soll ??? werden" > file
+git add .
+git commit -m "Erste Version"
+git push -u friend main
+echo "Der Fahrradschuppen soll grün werden" > file
+
+[setup friend:de]
+
+git checkout main
+echo "Der Fahrradschuppen soll blau werden" > file
+git commit -a -m "Version der Freundin"
+
 [win]
 
 # Commit your local changes.
@@ -71,6 +85,16 @@ git commit -am "Paint it green"
 ! git push
 git pull || true
 echo "The bike shed should be green with blue stripes" > file
+git add file
+git commit --no-edit
+git push
+
+[solution:de]
+
+git commit -am "Grün streichen"
+! git push
+git pull || true
+echo "Der Fahrradschuppen soll grün mit blauen Streifen werden" > file
 git add file
 git commit --no-edit
 git push

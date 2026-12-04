@@ -36,12 +36,30 @@ git checkout main
 echo "Line 2, gnihihi" >> essay
 git commit -am "Another line"
 
+[setup yours:de]
+
+echo "Zeile 1" > essay
+git add .
+git commit -m "Eine Zeile"
+git push -u friend main
+
+[setup friend:de]
+
+git checkout main
+echo "Zeile 2, gnihihi" >> essay
+git commit -am "Noch eine Zeile"
+
 [actions friend]
 
 if test "$(git log --oneline | wc -l)" -eq 3; then
     git reset --hard main # Necessary because the working directory isn't updated when we push to the friend.
-    echo "Line 4, blurbblubb" >> essay
-    git commit -am "Final line"
+    if test "$OMG_LANG" = de; then
+        echo "Zeile 4, blurbblubb" >> essay
+        git commit -am "Letzte Zeile"
+    else
+        echo "Line 4, blurbblubb" >> essay
+        git commit -am "Final line"
+    fi
     if test "$OMG_LANG" = de; then
         hint "Oh super, ich habe eine vierte Zeile hinzugefügt!"
     else
@@ -87,4 +105,16 @@ omg_tick
 git pull
 echo "Line 5" >> essay
 git commit -am "Fifth line"
+git push
+
+[solution:de]
+
+git pull
+echo "Zeile 3" >> essay
+git commit -am "Dritte Zeile"
+git push
+omg_tick
+git pull
+echo "Zeile 5" >> essay
+git commit -am "Fünfte Zeile"
 git push
