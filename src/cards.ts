@@ -81,7 +81,7 @@ const placeholderTypes: Record<string, typeof Placeholder> = {
     FILE: FilePlaceholder,
 }
 
-class Command {
+export class Command {
     placeholders: Placeholder[]
     onResolveCallback: (command: Command) => void = () => {
         console.log("default callback")
@@ -114,7 +114,14 @@ class Command {
             throw new Error(`Unknown placeholder type: ${placeholder}`)
         }
         */
-        this.template = this.template.replace(/(STRING|REF|FILE)/, value)
+        // The value is quoted for the shell if needed, so an apostrophe (like
+        // in "don't") or a "$" can't break the command. A card that is only
+        // a placeholder takes a whole command, which isn't quoted.
+        if (this.template !== "STRING" && !/^[\w.\/@:+-]+$/.test(value)) {
+            value = "'" + value.replaceAll("'", "'\\''") + "'"
+            this.template = this.template.replace(/'(STRING|REF|FILE)'/, "$1")
+        }
+        this.template = this.template.replace(/(STRING|REF|FILE)/, () => value)
 
         // Remove placeholder, as it is now resolved.
         this.placeholders.shift()
