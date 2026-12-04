@@ -279,6 +279,17 @@ export class Repository {
 
         this.empty = !(await this.isAGitRepo())
 
+        if (!this.empty) {
+            await this.time("refs", async () => await this.updateRefs())
+            await this.time(
+                "objects",
+                async () => await this.updateGitObjects(),
+            )
+        }
+
+        // After the objects: a file only gets its blob if the blob is known.
+        // Before, files had no blob after the first update, which looked like
+        // restoring them from the index (an achievement) in the next update.
         if (!this.bare) {
             await this.time(
                 "wd",
@@ -287,11 +298,6 @@ export class Repository {
         }
 
         if (!this.empty) {
-            await this.time("refs", async () => await this.updateRefs())
-            await this.time(
-                "objects",
-                async () => await this.updateGitObjects(),
-            )
             await this.time(
                 "specialrefs",
                 async () => await this.updateSpecialRefs(),
