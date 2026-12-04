@@ -25,6 +25,8 @@ A Helm chart is in [helm/oh-my-git-2](helm/oh-my-git-2). It only uses standard K
 
 -   `helm install oh-my-git-2 helm/oh-my-git-2 --set ingress.host=git.example.com`
 
+TLS ends before the pod, at the OpenShift router (edge termination, the default in the chart) or at the ingress controller (`ingress.tlsSecretName`). The pod itself only speaks HTTP.
+
 ## Credits
 
 This project uses the awesome [v86](https://github.com/copy/v86) library, which is released under the BSD-2-Clause license.

@@ -21,10 +21,13 @@ ingress:
   # "openshift-default"): the router then creates a Route for the Ingress.
   className: ""
   host: oh-my-git.example.com
-  annotations: {}
-    # On OpenShift, for TLS at the router without your own certificate:
-    # route.openshift.io/termination: edge
-  # Name of a TLS secret for the host. Empty: no tls section.
+  # TLS ends before the pod: at the OpenShift router or the ingress
+  # controller. The pod itself only speaks HTTP.
+  annotations:
+    # On OpenShift: TLS at the router, with its default certificate.
+    route.openshift.io/termination: edge
+  # Name of a TLS secret for the host, for ingress controllers that need one.
+  # Empty: no tls section.
   tlsSecretName: ""
 
 resources:

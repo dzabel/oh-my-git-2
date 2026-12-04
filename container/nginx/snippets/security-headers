@@ -9,3 +9,6 @@ add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-
 add_header X-Content-Type-Options "nosniff" always;
 add_header Referrer-Policy "no-referrer" always;
 add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+# TLS ends before the pod (router or ingress). Browsers only take this header
+# from HTTPS responses, so it does nothing when the game runs on plain HTTP.
+add_header Strict-Transport-Security "max-age=31536000" always;
