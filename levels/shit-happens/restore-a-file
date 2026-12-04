@@ -36,11 +36,20 @@ echo "important content" > essay
 git commit -am "Improve essay"
 rm essay
 
+[setup:de]
+
+echo wichtig > essay
+git add .
+git commit -m "Erster Commit"
+echo "wichtiger Inhalt" > essay
+git commit -am "Aufsatz verbessern"
+rm essay
+
 [win]
 
-# Restore the essay to contain "important content"
-#de: Stelle den Aufsatz wieder her, sodass er „important content“ enthält
-test "$(cat essay)" = "important content"
+# Restore the essay, with its important content
+#de: Stelle den Aufsatz wieder her, mit seinem wichtigen Inhalt
+grep -qx -e "important content" -e "wichtiger Inhalt" essay
 
 [congrats]
 

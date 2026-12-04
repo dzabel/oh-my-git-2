@@ -35,11 +35,19 @@ git commit -m "Initial commit"
 echo "bad version" > essay
 git commit -am "\"Improve\" essay"
 
+[setup:de]
+
+echo "gute Version" > essay
+git add .
+git commit -m "Erster Commit"
+echo "schlechte Version" > essay
+git commit -am "Aufsatz \"verbessern\""
+
 [win]
 
 # Get the first version of your essay, and make a new commit with it.
 #de: Hol dir die erste Version deines Aufsatzes und mach damit einen neuen Commit.
-test "$(git show main:essay)" = "good version"
+git show main:essay | grep -qx -e "good version" -e "gute Version"
 
 [congrats]
 
@@ -53,3 +61,8 @@ Schön! Die Geschichte enthält weiterhin die „schlechte“ Version – und de
 
 git restore --source HEAD~1 essay
 git commit -am "Go back to the good version"
+
+[solution:de]
+
+git restore --source HEAD~1 essay
+git commit -am "Zurück zur guten Version"

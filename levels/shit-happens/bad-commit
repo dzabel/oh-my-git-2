@@ -43,6 +43,14 @@ git commit -m "Initial commit"
 echo "1 2 3 4 5 6 7 8 9 11" > numbers
 git commit -am "More numberrrrrs"
 
+[setup:de]
+
+echo "1 2 3 4" > numbers
+git add .
+git commit -m "Erster Commit"
+echo "1 2 3 4 5 6 7 8 9 11" > numbers
+git commit -am "Mehr Zahlennnnn"
+
 [win]
 
 # In the last main commit, the numbers file contains the numbers from 1 to 10.
@@ -51,11 +59,11 @@ test "$(git show main:numbers)" = "1 2 3 4 5 6 7 8 9 10"
 
 # The commit message of that commit is "More numbers".
 #de: Die Commit-Nachricht dieses Commits lautet „More numbers“.
-git log -1 --oneline | grep "More numbers"
+git log -1 --format=%s | grep -x -e "More numbers" -e "Mehr Zahlen"
 
 # The commit with the typo is not part of the main branch anymore.
 #de: Der Commit mit dem Tippfehler ist nicht mehr Teil des Branches main.
-! git log --oneline main | grep -q "rrrrr"
+! git log --oneline main | grep -q -e "rrrrr" -e "nnnnn"
 
 [congrats]
 
@@ -70,3 +78,9 @@ Gut gemacht! Genau wie `--amend` schreibt das nur deine lokale Geschichte um. So
 git reset HEAD~1
 echo "1 2 3 4 5 6 7 8 9 10" > numbers
 git commit -am "More numbers"
+
+[solution:de]
+
+git reset HEAD~1
+echo "1 2 3 4 5 6 7 8 9 10" > numbers
+git commit -am "Mehr Zahlen"

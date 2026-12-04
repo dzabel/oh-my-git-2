@@ -54,16 +54,55 @@ git commit -am "fine again"
 git push team main
 git branch -u team/main main
 
+[setup:de]
+
+echo "das ist gut
+
+?
+
+?
+
+?" > text
+git add .
+git commit -m gut
+echo "das ist gut
+
+das ist auch gut
+
+?
+
+?" > text
+git commit -am "auch gut"
+echo "das ist gut
+
+das ist auch gut
+
+das ist sehr schlecht
+
+?" > text
+git commit -am "sehr schlecht"
+echo "das ist gut
+
+das ist auch gut
+
+das ist sehr schlecht
+
+das ist wieder gut" > text
+git commit -am "wieder gut"
+
+git push team main
+git branch -u team/main main
+
 [setup team]
 
 [win team]
 
 # The team's main branch no longer contains the bad thing.
 #de: Der main-Branch des Teams enthält das Schlechte nicht mehr.
-! { git show main:text | grep -q "very bad"; }
+! { git show main:text | grep -q -e "very bad" -e "sehr schlecht"; }
 # And the history has not been modified.
 #de: Und die Geschichte wurde nicht verändert.
-git show main^:text | grep -q "very bad"
+git show main^:text | grep -q -e "very bad" -e "sehr schlecht"
 
 [description:de]
 

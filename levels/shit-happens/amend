@@ -23,7 +23,7 @@ Du brauchst keinen zweiten Commit. Solange du den Commit noch nicht gepusht hast
     git add dessert
     git commit --amend
 
-Das erzeugt einen neuen Commit mit dem aktuellen Index und lässt dich die Nachricht bearbeiten. Ändere die Nachricht in „Add the dinner menu“.
+Das erzeugt einen neuen Commit mit dem aktuellen Index und lässt dich die Nachricht bearbeiten. Ändere die Nachricht in „Menü fürs Abendessen ergänzen“.
 
 [cli]
 
@@ -31,7 +31,7 @@ You can also set the new message directly: `git commit --amend -m "Add the dinne
 
 [cli:de]
 
-Du kannst die neue Nachricht auch direkt angeben: `git commit --amend -m "Add the dinner menu"`.
+Du kannst die neue Nachricht auch direkt angeben: `git commit --amend -m "Menü fürs Abendessen ergänzen"`.
 
 [setup]
 
@@ -44,6 +44,17 @@ echo "Chocolate cake" > dessert
 git add main_course
 git commit -m "Add the diner mneu"
 
+[setup:de]
+
+echo "Tomatensuppe" > starter
+git add .
+git commit -m "Abendessen planen"
+
+echo "Nudeln mit Gemüse" > main_course
+echo "Schokoladenkuchen" > dessert
+git add main_course
+git commit -m "Menü fürs Abendesen ergäzen"
+
 [win]
 
 # The last commit contains the dessert.
@@ -51,8 +62,8 @@ git commit -m "Add the diner mneu"
 git cat-file -e HEAD:dessert && git cat-file -e HEAD:main_course
 
 # The message of the last commit is "Add the dinner menu".
-#de: Die Nachricht des letzten Commits lautet „Add the dinner menu“.
-test "$(git log -1 --format=%s)" = "Add the dinner menu"
+#de: Die Nachricht des letzten Commits lautet „Menü fürs Abendessen ergänzen“.
+git log -1 --format=%s | grep -qx -e "Add the dinner menu" -e "Menü fürs Abendessen ergänzen"
 
 # There is no extra commit.
 #de: Es gibt keinen zusätzlichen Commit.
@@ -70,3 +81,8 @@ Lecker! Beachte, dass `--amend` den alten Commit nicht verändert – es erzeugt
 
 git add dessert
 git commit --amend -m "Add the dinner menu"
+
+[solution:de]
+
+git add dessert
+git commit --amend -m "Menü fürs Abendessen ergänzen"
