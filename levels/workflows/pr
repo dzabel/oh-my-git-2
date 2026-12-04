@@ -43,6 +43,12 @@ echo "2 + 3 = " > file
 git add .
 git commit -m "Initial commit"
 
+[setup friend:de]
+
+echo "2 + 3 = " > file
+git add .
+git commit -m "Erster Commit"
+
 [actions friend]
 
 if git rev-parse -q --verify refs/heads/solution >/dev/null && ! git merge-base --is-ancestor solution main; then
@@ -84,4 +90,12 @@ git clone ../friend .
 git switch -c solution
 echo "2 + 3 = 5" > file
 git add . && git commit -m "Solve the math problem"
+git push -u origin solution
+
+[solution:de]
+
+git clone ../friend .
+git switch -c solution
+echo "2 + 3 = 5" > file
+git add . && git commit -m "Die Rechenaufgabe lösen"
 git push -u origin solution

@@ -46,6 +46,25 @@ git reset --hard main
 git merge --no-ff --no-edit -m "Merge pull request #1: Add a clock" feature
 git branch -D feature
 
+[setup yours:de]
+
+echo "Eine Zeitmaschinen-App." > app
+git add .
+git commit -m "Erster Commit"
+git push -u origin main
+
+git switch -c feature
+echo "Zeigt das aktuelle Jahr an." > clock
+git add clock
+git commit -m "Eine Uhr hinzufügen"
+git push -u origin feature
+
+[setup origin:de]
+
+git reset --hard main
+git merge --no-ff --no-edit -m "Pull Request #1 mergen: Eine Uhr hinzufügen" feature
+git branch -D feature
+
 [win]
 
 # Be on main, with the newest state from origin.
