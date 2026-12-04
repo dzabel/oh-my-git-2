@@ -16,6 +16,20 @@ git commit -am "Who's there?"
 
 git branch not_main
 
+[setup:de]
+
+echo "Du wachst auf." > you
+git add .
+git commit -m "Der Anfang"
+
+echo "Du trinkst Kaffee." >> you
+git commit -am "Das Wichtigste zuerst"
+
+echo "Es klopft an der Tür." >> you
+git commit -am "Wer ist da?"
+
+git branch not_main
+
 [description]
 
 Here's a sandbox you can play around in.

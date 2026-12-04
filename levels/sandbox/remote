@@ -22,6 +22,20 @@ git checkout main
 echo "Line 2" >> essay
 git commit -am "Another line"
 
+[setup yours:de]
+
+echo "Zeile 1" > essay
+git add .
+git commit -m "Erster Commit"
+
+git push -u friend main
+
+[setup friend:de]
+
+git checkout main
+echo "Zeile 2" >> essay
+git commit -am "Noch eine Zeile"
+
 [description:de]
 
 Hier ist ein Sandkasten mit einem Remote! Probier Pullen, Fetchen und Pushen aus!
