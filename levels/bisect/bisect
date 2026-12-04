@@ -41,6 +41,26 @@ for i in $(seq 1 30); do
     git commit --allow-empty -m "$i"
 done
 
+[setup:de]
+
+echo "Du hast deinen Schlüssel noch." > you
+
+for i in $(seq 1 30); do
+    if test $i -eq 12; then
+        echo "Deine Tasche ist leer." > you
+        echo "Liegt auf dem Boden." > key
+    fi
+    if test $i -eq 13; then
+        echo "Hält einen Schlüssel im Schnabel." > bird
+        rm key
+    fi
+    if test $i -eq 14; then
+        rm bird
+    fi
+    git add .
+    git commit --allow-empty -m "$i"
+done
+
 [win]
 
 # Find the last good commit
@@ -78,7 +98,7 @@ Gut gemacht! :) Das einzige Problem: Jetzt musst du den ganzen Weg nach Hause no
 git bisect start
 git bisect bad HEAD
 git bisect good "$(git rev-list --max-parents=0 HEAD)"
-git bisect run sh -c 'grep -q "still have" you'
+git bisect run sh -c 'grep -q -e "still have" -e "Schlüssel noch" you'
 BAD=$(git rev-parse HEAD)
 git bisect reset
 git reset --hard "$BAD^"
