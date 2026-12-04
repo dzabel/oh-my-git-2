@@ -23,6 +23,13 @@ echo A big spider web sticks above your bed. > big_web
 echo A cozy bed. > bed
 echo An extra thick spider web is right beside your door. > thick_web
 
+[setup:de]
+
+echo "Ein winziges Spinnennetz hängt neben deinem Fenster." > tiny_web
+echo "Ein großes Spinnennetz klebt über deinem Bett." > big_web
+echo "Ein gemütliches Bett." > bed
+echo "Ein extra dickes Spinnennetz hängt direkt neben deiner Tür." > thick_web
+
 [win]
 
 # Remove all spider webs.

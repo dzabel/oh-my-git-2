@@ -18,6 +18,10 @@ Don't forget to add a color and description to your new furnitures, too!
 
 echo A yellow cozy bed. > bed
 
+[setup:de]
+
+echo "Ein gelbes, gemütliches Bett." > bed
+
 [win]
 
 # Add two more pieces of furniture
@@ -53,3 +57,8 @@ Fühlst du dich nicht sofort viel mehr zu Hause?
 
 echo "A yellow wardrobe." > wardrobe
 echo "A yellow desk." > desk
+
+[solution:de]
+
+echo "Ein gelber Kleiderschrank." > wardrobe
+echo "Ein gelber Schreibtisch." > desk
