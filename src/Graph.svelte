@@ -8,7 +8,7 @@
     import {zoom} from "./zoom.ts"
     const dispatch = createEventDispatcher()
 
-    export let repo: Repository = null
+    export let repo: Repository | null = null
 
     let graphDiv: HTMLDivElement
 
@@ -71,7 +71,7 @@
             <input type="checkbox" bind:checked={showTreesAndBlobs} />
             {$t`Trees & blobs`}
         </label>
-        {#if !repo.bare}
+        {#if repo && !repo.bare}
             <label>
                 <input type="checkbox" bind:checked={showIndexAndWD} />
                 {$t`Index & working directory`}

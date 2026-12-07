@@ -80,8 +80,6 @@
         return null
     }
 
-    let indexSlots: (CreatureCard | null)[]
-
     onMount(async () => {
         repos = []
 
@@ -168,7 +166,7 @@
     function updateAchievementVisibility() {
         for (let progress of achievementTracker.achievementProgresses) {
             let possible = true
-            let availableCardIDs = []
+            let availableCardIDs: string[] = []
             for (let catalog of getCardCatalogs()) {
                 if (points >= catalog.cost) {
                     availableCardIDs = availableCardIDs.concat(catalog.cards)
@@ -192,30 +190,12 @@
         }, 500)
     }
 
-    async function cardDrag(e: CustomEvent) {
-        console.log("drag", e.detail)
-        const slot = e.detail.slotIndex + 1
-        battle.playCardFromHand(e.detail.cardIndex)
-        if (battle.state instanceof RequirePlaceholderState) {
-            battle.state.resolveNext(slot)
-            battle = battle
-        }
-        //await realizeEffects(effects)
-    }
-
-    async function endTurn() {
-        battle.endTurn()
-        await syncGameToDisk()
-        //await realizeEffects(effects)
-        battle = battle
-    }
-
     async function realizeEffect(effect: SideEffect) {
         if (effect instanceof CommandSideEffect) {
             backgroundTerminal.send(effect.command + "\n")
             updateACoupleOfTimes()
         } else if (effect instanceof SyncGameToDiskSideEffect) {
-            await syncGameToDisk()
+            updateACoupleOfTimes()
         } else if (effect instanceof BattleUpdatedSideEffect) {
             battle = battle
         } else {
@@ -232,20 +212,8 @@
         //let result = await shell.run_with_exit_code(command)
         //console.log(`Command output: ${result.output}`)
         updateACoupleOfTimes()
-        //return result
-    }
-
-    async function syncGameToDisk() {
-        for (let [index, card] of battle.slots.entries()) {
-            if (card) {
-                await backgroundTerminal.putFile((index + 1).toString(), [
-                    card.stringify(),
-                ])
-            } else {
-                await backgroundTerminal.run(`rm -f ${index + 1}`)
-            }
-        }
-        updateACoupleOfTimes()
+        // The command runs in the terminal, its output is not read here.
+        return {output: "", exit_code: 0}
     }
 
     async function playCard(e: CustomEvent) {
@@ -272,17 +240,6 @@
         battle = battle
     }
 
-    async function dragToNode(e: CustomEvent) {
-        console.log("drag", e.detail)
-        const node = e.detail.node
-        await battle.playCardFromHand(e.detail.cardIndex)
-        if (battle.state instanceof RequirePlaceholderState) {
-            battle.state.resolveNext(node)
-            console.log("battle state is now", battle.state)
-            battle = battle
-        }
-        //await realizeEffects(effects)
-    }
 
     function textEntered(e: CustomEvent) {
         if (battle.state instanceof RequirePlaceholderState) {
@@ -390,7 +347,7 @@
         <TerminalSvelte terminal={foregroundTerminal} />
     </div>
     <!--<div id="hand">
-        <Hand on:endTurn={endTurn} {battle} {points} on:playCard={playCard} />
+        <Hand {battle} {points} on:playCard={playCard} />
     </div>-->
 </div>
 

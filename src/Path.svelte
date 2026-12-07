@@ -14,13 +14,16 @@
 
     function isPickable(event: AdventureEvent) {
         //return true // hack!
+        if (adventure.currentEvent === null) {
+            return event === adventure.path[0]
+        }
         let indexOfCurrentEvent = adventure.path.indexOf(adventure.currentEvent)
         let indexOfEvent = adventure.path.indexOf(event)
 
         return indexOfEvent == indexOfCurrentEvent + 1
     }
 
-    function click(event) {
+    function click(event: AdventureEvent) {
         if (isPickable(event)) {
             adventure.enterEvent(event)
         }

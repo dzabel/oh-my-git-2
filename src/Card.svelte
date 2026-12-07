@@ -80,7 +80,7 @@
         if (target) {
             //e.dataTransfer.setData("text/plain", index.toString())
             let dt = new DataTransfer()
-            dt.setData("text/plain", index.toString())
+            dt.setData("text/plain", String(index))
             target.dispatchEvent(
                 new DragEvent("drop", {
                     dataTransfer: dt,
@@ -88,8 +88,9 @@
             )
         }
 
-        e.target.style.left = ""
-        e.target.style.top = ""
+        let element = e.target as HTMLElement
+        element.style.left = ""
+        element.style.top = ""
     }
 
     function mouseup(e: MouseEvent) {

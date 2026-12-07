@@ -10,14 +10,6 @@
     export let index: TextFile[] = []
     export let workingDirectory: TextFile[] = []
 
-    function drop(e: DragEvent, slotIndex: number) {
-        /*e.preventDefault()
-        const cardIndex = parseInt(e.dataTransfer?.getData("text/plain") ?? "")
-        if (cardIndex >= 0 && cardIndex < battle.hand.length) {
-            dispatch("drag", {cardIndex, slotIndex})
-        }*/
-    }
-
     function clickFile(_: MouseEvent, file: TextFile) {
         dispatch("clickFile", {file})
     }
@@ -33,8 +25,6 @@
                         name={file.name}
                         content={file.content}
                         editable={true}
-                        on:dragover={(e) => e.preventDefault()}
-                        on:drop={(e) => drop(e, file)}
                         on:click={(e) => clickFile(e, file)}
                         on:edited
                     />
@@ -51,8 +41,6 @@
                     <FileSvelte
                         name={file.name}
                         content={file.content}
-                        on:dragover={(e) => e.preventDefault()}
-                        on:drop={(e) => drop(e, file)}
                         on:click={(e) => clickFile(e, file)}
                     />
                 {/each}

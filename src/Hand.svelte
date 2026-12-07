@@ -1,5 +1,5 @@
 <script lang="ts">
-    import {Battle, buildCard} from "./cards.ts"
+    import {Battle, Card, buildCard} from "./cards.ts"
     import CardSvelte from "./Card.svelte"
     import {createEventDispatcher} from "svelte"
     import {flip} from "svelte/animate"
@@ -12,7 +12,8 @@
     export let points: number
 
     let openCatalogNumber = 0
-    let catalogs = []
+    let catalogs: {name: string; cost: number; remaining: number; cards: Card[]}[] =
+        []
     $: {
         catalogs = []
         for (let catalog of getCardCatalogs()) {

@@ -47,7 +47,7 @@
         id="content"
         style="--font-size: {fontSize}%"
         readonly={!editable}
-        on:input={(e) => textAreaAdjust(e.target)}
+        on:input={(e) => textAreaAdjust(e.currentTarget)}
         on:blur={() =>
             dispatch("edited", {
                 name,

@@ -7,6 +7,7 @@
         "build": "vite build",
         "serve": "vite preview",
         "test": "vitest run",
+        "check": "svelte-check",
         "test:levels": "tests/run-level-tests.sh",
         "extract": "lingui extract",
         "compile": "lingui compile --typescript --workers 1",
