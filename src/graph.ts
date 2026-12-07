@@ -12,6 +12,7 @@ import {
 } from "./repository"
 
 import * as d3 from "d3"
+import {icons} from "./icons.ts"
 
 // How a node is drawn: its shape, size and colors.
 type Shape = {
@@ -23,6 +24,7 @@ type Shape = {
     text: string
     dashed: boolean
     color: string // of arrows that start at this node
+    icon: string // path of an icon left of the label, or ""
 }
 
 const LINK_COLOR = "#94a3b8"
@@ -45,16 +47,25 @@ function displayLabel(d: GitNode): string {
     return d.label
 }
 
-function pill(label: string, fill: string, stroke = fill, text = "white") {
+const ICON_SIZE = 16
+
+function pill(
+    label: string,
+    icon: string,
+    fill: string,
+    stroke = fill,
+    text = "white",
+) {
     let shape: Shape = {
         kind: "rect",
-        w: label.length * 9 + 26,
+        w: label.length * 9 + 26 + ICON_SIZE + 4,
         h: 30,
         fill,
         stroke,
         text,
         dashed: false,
         color: stroke,
+        icon,
     }
     return shape
 }
@@ -71,32 +82,43 @@ function nodeShape(d: GitNode): Shape {
             text: "white",
             dashed: false,
             color: LINK_COLOR,
+            icon: "",
         }
     } else if (d instanceof GitRef) {
         if (d.id() === "HEAD") {
-            return pill(label, "var(--head)")
+            return pill(label, icons.head, "var(--head)")
         } else if (d.id().startsWith("refs/tags/")) {
-            return pill(label, "var(--tag)")
+            return pill(label, icons.tag, "var(--tag)")
         } else if (d.id().startsWith("refs/remotes/")) {
-            return pill(label, "white", "var(--remote)", "var(--remote)")
+            return pill(
+                label,
+                icons.remote,
+                "white",
+                "var(--remote)",
+                "var(--remote)",
+            )
         } else {
-            return pill(label, "var(--branch)")
+            return pill(label, icons.branch, "var(--branch)")
         }
     }
-    let shape = pill(label, "var(--blob)")
+    let shape = pill(label, icons.blob, "var(--blob)")
     shape.color = LINK_COLOR
     if (d instanceof GitTree) {
         shape.fill = shape.stroke = "var(--tree)"
+        shape.icon = icons.tree
     } else if (d instanceof GitIndex) {
         shape.fill = shape.stroke = "var(--index)"
+        shape.icon = icons.index
     } else if (d instanceof WorkingDirectory) {
         shape.fill = shape.stroke = "var(--wd)"
+        shape.icon = icons.wd
     } else if (d instanceof UnAddedFile || !(d instanceof GitBlob)) {
         // Files that Git doesn't know yet, and objects we couldn't read.
         shape.fill = "white"
         shape.stroke = "var(--blob)"
         shape.text = "var(--muted)"
         shape.dashed = true
+        shape.icon = d instanceof UnAddedFile ? icons.file : ""
     }
     return shape
 }
@@ -600,6 +622,22 @@ export class Graph {
                         if (shape.dashed) {
                             el.style("stroke-dasharray", "4 3")
                         }
+                        if (shape.icon !== "") {
+                            // The icon sits left of the label.
+                            let x = -shape.w / 2 + 11
+                            node.append("path")
+                                .attr("class", "icon")
+                                .attr("d", shape.icon)
+                                .attr(
+                                    "transform",
+                                    `translate(${x}, ${-ICON_SIZE / 2}) scale(${ICON_SIZE / 24})`,
+                                )
+                                .style("fill", "none")
+                                .style("stroke", shape.text)
+                                .style("stroke-width", 2.2)
+                                .style("stroke-linecap", "round")
+                                .style("stroke-linejoin", "round")
+                        }
                     })
 
                     g.on("mouseover", function (_, __) {
@@ -619,6 +657,9 @@ export class Graph {
 
                     g.append("text")
                         .attr("class", "label")
+                        .attr("x", (d: any) =>
+                            d.shape.icon !== "" ? (ICON_SIZE + 4) / 2 : 0,
+                        )
                         .attr("text-anchor", "middle")
                         .attr("dominant-baseline", "central")
                         .style("fill", (d: any) => d.shape.text)

@@ -14,10 +14,6 @@
     export let showCost = false
     export let active = false
 
-    // Image preloader
-    const dragImage = "/images/blob.png"
-    new Image().src = dragImage
-
     // When language is switched, re-render card.
     $: $t, (card = card)
 
@@ -30,7 +26,6 @@
             e.dataTransfer.clearData()
             e.dataTransfer.setData("text/plain", index.toString())
             const img = new Image()
-            //img.src = dragImage
             e.dataTransfer.setDragImage(img, 0, 0)
             beingDragged = true
 
