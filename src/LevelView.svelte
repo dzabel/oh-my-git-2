@@ -109,33 +109,42 @@
             return
         }
         updating = true
-        do {
-            updateAgain = false
-            let before = repos.map((r) => r.clone())
+        // An error (like a file that a running command just removed) must not
+        // stop all later updates.
+        try {
+            do {
+                updateAgain = false
+                let before = repos.map((r) => r.clone())
 
-            // Runs the [actions] of the level, and checks the goals.
-            goals = await runner.check()
-            for (let repo of repos) {
-                await repo.update()
-            }
-            repos = repos
+                // Runs the [actions] of the level, and checks the goals.
+                goals = await runner.check()
+                for (let repo of repos) {
+                    await repo.update()
+                }
+                repos = repos
 
-            if (trackAchievements) {
-                let others: [Repository, Repository][] = repos
-                    .slice(1)
-                    .map((repo, i) => [before[i + 1], repo])
-                tracker.update(before[0], repos[0], others)
-            }
-            for (let hint of await runner.hints()) {
-                notify(`💬 ${hint}`)
-            }
-            if (!solved && goals.length > 0 && goals.every(([_, ok]) => ok)) {
-                solved = true
-                collapsed = false
-                saveSolved(level.id(), usedCards)
-            }
-        } while (updateAgain)
-        updating = false
+                if (trackAchievements) {
+                    let others: [Repository, Repository][] = repos
+                        .slice(1)
+                        .map((repo, i) => [before[i + 1], repo])
+                    tracker.update(before[0], repos[0], others)
+                }
+                for (let hint of await runner.hints()) {
+                    notify(`💬 ${hint}`)
+                }
+                if (
+                    !solved &&
+                    goals.length > 0 &&
+                    goals.every(([_, ok]) => ok)
+                ) {
+                    solved = true
+                    collapsed = false
+                    saveSolved(level.id(), usedCards)
+                }
+            } while (updateAgain)
+        } finally {
+            updating = false
+        }
     }
 
     // Commands can take a moment, so we check twice.

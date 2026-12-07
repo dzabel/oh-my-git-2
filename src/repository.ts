@@ -425,8 +425,14 @@ export class Repository {
             let name = line.substr(2)
             if (name !== "") {
                 console.log("checking", name)
-                // Check if this file has already been hashed.
-                let oid = await this.terminal.run(`git hash-object "${name}"`)
+                // Check if this file has already been hashed. A running
+                // command (like git bisect run) can remove it in the meantime.
+                let oid = await this.terminal.run(
+                    `git hash-object "${name}" 2>/dev/null || true`,
+                )
+                if (oid === "") {
+                    continue
+                }
                 if (!this.empty && this.resolve(oid) !== undefined) {
                     // Yup!
                     this.workingDirectory.entries.push({name, oid})
