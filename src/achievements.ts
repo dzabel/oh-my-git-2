@@ -724,16 +724,6 @@ function workingDirectoryEntries(repository: Repository): {
     return entries
 }
 
-function nonEmptyWorkingDirectoryEntries(repository: Repository): {
-    [filename: string]: string
-} {
-    return Object.fromEntries(
-        Object.entries(workingDirectoryEntries(repository)).filter(
-            ([_, content]) => content !== "",
-        ),
-    )
-}
-
 function getContentCount(repository: Repository): {[key: string]: number} {
     let contentCount: {[key: string]: number} = {}
     for (let entry of repository.workingDirectory.entries) {
@@ -744,16 +734,6 @@ function getContentCount(repository: Repository): {[key: string]: number} {
         contentCount[content] += 1
     }
     return contentCount
-}
-
-function getNonEmptyContentCount(repository: Repository): {
-    [key: string]: number
-} {
-    return Object.fromEntries(
-        Object.entries(getContentCount(repository)).filter(
-            ([content, _]) => content !== "",
-        ),
-    )
 }
 
 function workingDirectoryEntryContent(name: string, repository: Repository) {

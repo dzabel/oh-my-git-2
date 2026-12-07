@@ -3,7 +3,6 @@
     import EmojiNumber from "./EmojiNumber.svelte"
     import {t} from "svelte-i18n-lingui"
     import {fade} from "svelte/transition"
-    import {send, receive} from "./transition.js"
 
     export let card: Card | null = null
     export let index: number | null = null
@@ -274,19 +273,6 @@
         box-shadow:
             0 0 0 3px var(--accent),
             var(--shadow);
-    }
-    .attack,
-    .health {
-        position: absolute;
-        bottom: -0.5em;
-        font-size: 150%;
-        font-weight: bold;
-    }
-    .attack {
-        left: -0.5em;
-    }
-    .health {
-        right: -0.5em;
     }
     .card-body {
         padding: 0 0.7em 0.7em;

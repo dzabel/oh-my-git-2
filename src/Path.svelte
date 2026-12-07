@@ -74,15 +74,9 @@
         width: 100%;
         height: 100%;
     }
-    h1,
     h2 {
         color: white;
         text-align: center;
-    }
-    h1 {
-        font-size: 900%;
-        margin-bottom: 0.2em;
-        margin-top: 1em;
     }
     h2 {
         color: white;

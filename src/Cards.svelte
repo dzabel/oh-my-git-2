@@ -5,8 +5,6 @@
     import FileSvelte from "./File.svelte"
     const dispatch = createEventDispatcher()
 
-    import {Battle, Card} from "./cards.ts"
-
     export let index: TextFile[] = []
     export let workingDirectory: TextFile[] = []
 

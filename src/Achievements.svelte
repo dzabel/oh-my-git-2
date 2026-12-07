@@ -6,7 +6,6 @@
 
     export let tracker: AchievementTracker
 
-    $: points = tracker.getPoints()
 </script>
 
 <div id="wrapper">

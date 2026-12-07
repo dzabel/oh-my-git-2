@@ -57,11 +57,6 @@
 
     let loadingProgress = 0
 
-    function updateProgress(e: any) {
-        console.log(e)
-        loadingProgress = (e.loaded / e.total) * 95
-    }
-
     onMount(() => {
         initLanguage()
         initDevMode()
@@ -74,7 +69,7 @@
         })
         ;(window as any)["shell"] = shell
 
-        shell.boot(/*updateProgress*/).then(async () => {
+        shell.boot().then(async () => {
             //shell.setKeyboardActive(false)
             await runGitConfigureCommands()
             loadingProgress = 100
@@ -125,18 +120,6 @@
     }
     $: ($zoom, updateTerminalSize())
 
-    function keydown(e: KeyboardEvent) {}
-
-    function toggleFullscreen() {
-        const container = document.getElementById("container")
-        if (container) {
-            if (document.fullscreenElement) {
-                document.exitFullscreen()
-            } else {
-                container.requestFullscreen()
-            }
-        }
-    }
 </script>
 
 <div id="container">
@@ -200,7 +183,7 @@
     {/if}
 </div>
 
-<svelte:window on:resize={updateTerminalSize} on:keydown={keydown} />
+<svelte:window on:resize={updateTerminalSize} />
 
 <style>
     :global(body) {

@@ -118,12 +118,6 @@
         margin-bottom: 1em;
     }
 
-    #cards {
-        display: flex;
-        gap: 1em;
-        flex-wrap: wrap;
-        font-size: 30%;
-    }
 
     #footer {
         display: flex;

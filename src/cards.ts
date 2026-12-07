@@ -1,6 +1,5 @@
 import {cloneDeep} from "lodash"
-import * as YAML from "yaml"
-import {gt, gPlural} from "svelte-i18n-lingui"
+import {gt} from "svelte-i18n-lingui"
 
 export abstract class Card {
     constructor(
@@ -31,27 +30,6 @@ export class CommandCard extends Card {
 
     getDescription(): string {
         return (allCards()[this.id] as CommandCard).description
-    }
-}
-
-export class EffectCard extends Card {
-    constructor(
-        id: CardID,
-        energy: number,
-        public name: string,
-        public effect: Effect,
-        emoji?: string,
-    ) {
-        super(id, energy, emoji)
-    }
-
-    getTitle(): string {
-        return (allCards()[this.id] as EffectCard).name
-    }
-
-    getDescription(): string {
-        let description = this.effect.getDescription()
-        return description.charAt(0).toUpperCase() + description.slice(1) + "."
     }
 }
 
@@ -143,27 +121,6 @@ export class Command {
             this.onResolveCallback(this)
         }
     }
-}
-
-enum Trigger {
-    Played,
-    Dies,
-}
-
-class CardSource {
-    constructor(
-        public player: boolean,
-        public card: Card,
-    ) {}
-    sourceDescription(): string {
-        return this.card.getTitle()
-    }
-}
-
-abstract class Effect {
-    constructor() {}
-    abstract getDescription(): string
-    abstract apply(battle: Battle, source: CardSource): Promise<void>
 }
 
 export enum CardID {
@@ -811,26 +768,8 @@ function allCards(): Record<CardID, Card> {
     }
 }
 
-function randomCardID(): CardID {
-    const enumValues = Object.values(allCards())
-    return randomPick(enumValues).id
-}
-
-function randomCard(): Card {
-    return buildCard(randomCardID())
-}
-
 export function buildCard(id: CardID): Card {
     return cloneDeep(allCards()[id])
-}
-
-function randomPick<T>(array: T[], clone = false): T {
-    const thing = array[Math.floor(Math.random() * array.length)]
-    if (clone) {
-        return cloneDeep(thing)
-    } else {
-        return thing
-    }
 }
 
 // https://stackoverflow.com/a/12646864/248734

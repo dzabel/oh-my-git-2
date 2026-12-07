@@ -335,35 +335,6 @@ export class Graph {
             links = newLinks
         }
 
-        let nodes: GitNode[] = []
-        let layoutForce: any = function () {
-            /*let bandWidth = 100
-            let strength = 0.1
-            for (let node of nodes) {
-                let target_y = undefined
-                let dx = 0
-                if (node instanceof GitCommit) {
-                    target_y = 0
-                    for (let parent in (node as GitCommit).parents) {
-                        let current_dx = parent.x! - node.x!
-                        if (current_dx > 0) {
-                            dx += current_dx
-                        }
-                    }
-                } else if (node instanceof GitRef && node.id() == "HEAD") {
-                    target_y = -2 * bandWidth
-                } else if (node instanceof GitRef) {
-                    target_y = -bandWidth
-                }
-                if (target_y !== undefined) {
-                    node.y! += (target_y - node.y!) * strength
-                }
-            }*/
-        }
-        layoutForce.initialize = function (newNodes: GitNode[]) {
-            nodes = newNodes
-        }
-
         this.simulation = d3
             .forceSimulation()
             .force(
@@ -377,7 +348,6 @@ export class Graph {
                 }),
             )
             .force("charge", d3.forceManyBody().strength(-200))
-            .force("layoutForce", layoutForce)
             .force("layoutLinkForce", layoutLinkForce)
             .force(
                 "center",
@@ -587,9 +557,6 @@ export class Graph {
         for (let node of nodes) {
             ;(node as any).shape = nodeShape(node)
         }
-
-        let layoutForce: any = this.simulation.force("layoutForce")
-        layoutForce.initialize(nodes)
 
         let layoutLinkForce: any = this.simulation.force("layoutLinkForce")
         layoutLinkForce.initialize(links)

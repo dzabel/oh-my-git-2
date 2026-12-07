@@ -309,10 +309,6 @@ export class Repository {
             await this.time("reflog", async () => await this.updateReflogs())
         }
 
-        for (let t in this.timings) {
-            //console.warn(`${t}: ${this.timings[t]}ms`)
-        }
-
         this.removeDeletedNodes()
 
         console.log("just updated", this)

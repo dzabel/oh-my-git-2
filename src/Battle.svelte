@@ -1,6 +1,5 @@
 <script lang="ts">
     import {onMount} from "svelte"
-    import {t} from "svelte-i18n-lingui"
 
     import TerminalSvelte from "./Terminal.svelte"
     import Splitter from "./Splitter.svelte"
@@ -8,7 +7,6 @@
     // The player can drag the width of the right column.
     let rightWidth: number | null = null
     let screenDiv: HTMLDivElement
-    import Hand from "./Hand.svelte"
     import StateIndicator from "./StateIndicator.svelte"
     import Achievements from "./Achievements.svelte"
     import RepositorySvelte from "./Repository.svelte"
@@ -16,14 +14,12 @@
     import Win from "./Win.svelte"
 
     import {Terminal} from "./shell.ts"
-    import {Repository, GitBlob} from "./repository.ts"
+    import {Repository} from "./repository.ts"
     import {
         AchievementTracker,
         Achievement,
-        getAchievements,
         getCardCatalogs,
     } from "./achievements.ts"
-    import {CardID, Card, CommandCard, buildCard} from "./cards.ts"
 
     import {
         Battle,
@@ -31,9 +27,7 @@
         CommandSideEffect,
         SyncGameToDiskSideEffect,
         BattleUpdatedSideEffect,
-        PlayerTurnState,
         RequirePlaceholderState,
-        FilePlaceholder,
     } from "./cards.ts"
 
     export let battle: Battle
@@ -54,30 +48,6 @@
     function achievementCompleted(achievement: Achievement) {
         //updateAchievementVisibility()
         //popup(`🏆 You completed an achievement: ${achievement.description}`)
-    }
-
-    function hasActiveAchievement(): boolean {
-        for (let progress of achievementTracker.achievementProgresses) {
-            if (progress.visible && progress.progress < progress.target) {
-                return true
-            }
-        }
-        return false
-    }
-
-    function popup(message: string) {
-        alert(message)
-    }
-
-    function nextUsefulCard(): CardID | null {
-        for (let progress of achievementTracker.achievementProgresses) {
-            for (let card of progress.achievement.requiredCards) {
-                if (!battle.hand.map((c) => c.id).includes(card as CardID)) {
-                    return card as CardID
-                }
-            }
-        }
-        return null
     }
 
     onMount(async () => {
@@ -173,7 +143,7 @@
                 }
             }
             for (let card of progress.achievement.requiredCards) {
-                if (!availableCardIDs.includes(card as CardID)) {
+                if (!availableCardIDs.includes(card)) {
                     possible = false
                 }
             }
@@ -215,31 +185,6 @@
         // The command runs in the terminal, its output is not read here.
         return {output: "", exit_code: 0}
     }
-
-    async function playCard(e: CustomEvent) {
-        let card: CommandCard = e.detail
-        battle.playCard(card)
-    }
-
-    function clickFile(e: CustomEvent) {
-        if (battle.state instanceof RequirePlaceholderState) {
-            let file = e.detail.file
-            let filename = file.name
-            battle.state.resolveNext(filename)
-            battle = battle
-        }
-        battle = battle
-    }
-
-    function clickNode(e: CustomEvent) {
-        console.log("click event", e.detail)
-        if (battle.state instanceof RequirePlaceholderState) {
-            battle.state.resolveNext(e.detail.node)
-            battle = battle
-        }
-        battle = battle
-    }
-
 
     function textEntered(e: CustomEvent) {
         if (battle.state instanceof RequirePlaceholderState) {
@@ -346,9 +291,6 @@
     <div id="screen" bind:this={screenDiv}>
         <TerminalSvelte terminal={foregroundTerminal} />
     </div>
-    <!--<div id="hand">
-        <Hand {battle} {points} on:playCard={playCard} />
-    </div>-->
 </div>
 
 <style>
@@ -406,15 +348,6 @@
         overflow: auto;
     }
 
-    #modal {
-        width: 100%;
-        height: 100%;
-        position: absolute;
-        top: 0;
-        left: 0;
-        background-color: var(--bg);
-        z-index: 10;
-    }
     #refreshing {
         position: absolute;
         left: 1em;
