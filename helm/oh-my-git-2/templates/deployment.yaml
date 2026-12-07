@@ -32,6 +32,8 @@ spec:
           env:
             - name: GAME_LANG
               value: {{ .Values.language | quote }}
+            - name: GAME_DEV_MODE
+              value: {{ .Values.devMode | quote }}
           ports:
             - name: http
               containerPort: 8080

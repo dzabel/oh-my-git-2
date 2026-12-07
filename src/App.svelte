@@ -18,6 +18,7 @@
     import {writeFile, PROFILE, LEVEL_ROOT} from "./levels/engine.ts"
     import gitconfig from "./levels/gitconfig?raw"
     import {isBonusUnlocked} from "./progress.ts"
+    import {devMode, initDevMode} from "./config.ts"
 
     let shell: LinuxBrowserShell
     let adventure: Adventure
@@ -42,7 +43,7 @@
 
     function nextLevel() {
         // Don't go to bonus levels that are still locked.
-        let unlocked = isBonusUnlocked(chapters)
+        let unlocked = isBonusUnlocked(chapters, $devMode)
         let levels = chapters
             .filter((c) => !c.bonus || unlocked)
             .flatMap((c) => c.levels)
@@ -63,6 +64,7 @@
 
     onMount(() => {
         initLanguage()
+        initDevMode()
 
         shell = new LinuxBrowserShell({
             bios: "./v86/seabios.bin",

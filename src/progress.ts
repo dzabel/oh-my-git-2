@@ -57,10 +57,13 @@ export function missingForBonus(chapters: Chapter[], solved: Solved): number {
 }
 
 // The bonus chapters are unlocked when all other levels are solved. They stay
-// unlocked, even when new levels are added later. "?bonus" in the URL shows
+// unlocked, even when new levels are added later. The developer mode shows
 // them without unlocking them, for testing.
-export function isBonusUnlocked(chapters: Chapter[]): boolean {
-    if (new URLSearchParams(location.search).has("bonus")) {
+export function isBonusUnlocked(
+    chapters: Chapter[],
+    devMode: boolean,
+): boolean {
+    if (devMode) {
         return true
     }
     try {

@@ -27,5 +27,7 @@ USER 1001
 
 # Default language of the game ("en" or "de"). Empty: the browser decides.
 ENV GAME_LANG=""
+# "true" shows all bonus levels and the diploma, for testing.
+ENV GAME_DEV_MODE=""
 EXPOSE 8080
 CMD ["/usr/local/bin/start-oh-my-git"]

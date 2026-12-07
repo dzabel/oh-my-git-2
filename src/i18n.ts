@@ -1,6 +1,7 @@
 import {writable} from "svelte/store"
 import {locale} from "svelte-i18n-lingui"
 import languages from "../languages.ts"
+import {loadConfig} from "./config.ts"
 
 const STORAGE_KEY = "omg.language"
 
@@ -20,19 +21,10 @@ function supported(lang: string | null | undefined): string | null {
     return languages.includes(short) ? short : null
 }
 
-// Optional runtime configuration, served next to index.html. The container
-// writes it at startup, so operators can set a default language.
+// The container can set a default language in the runtime configuration.
 async function configuredLanguage(): Promise<string | null> {
-    try {
-        let response = await fetch("config.json", {cache: "no-store"})
-        if (!response.ok) {
-            return null
-        }
-        let config = await response.json()
-        return supported(config.language)
-    } catch (_) {
-        return null
-    }
+    let config = await loadConfig()
+    return supported(config.language)
 }
 
 function storedLanguage(): string | null {

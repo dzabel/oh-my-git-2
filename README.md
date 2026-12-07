@@ -36,7 +36,7 @@ The npm dependencies are built into their own image first. After that, the game 
 -   `docker build -t oh-my-git-2 .`
 -   `docker run -p 8080:8080 -e GAME_LANG=de oh-my-git-2`
 
-`GAME_LANG` (`en` or `de`) sets the default language. Without it, the browser language is used. To use images from your own registry, pass `--build-arg DEPS_IMAGE=...`, `--build-arg NODE_IMAGE=...` and `--build-arg RUNTIME_IMAGE=...`, and `--build-arg NPM_REGISTRY=...` for an npm mirror (without credentials in the URL, build arguments are visible in the image history).
+`GAME_LANG` (`en` or `de`) sets the default language. Without it, the browser language is used. `GAME_DEV_MODE=true` switches on the developer mode: all bonus levels and the diploma are shown, for testing (with `npm run dev`: `VITE_GAME_DEV_MODE=true npm run dev`; don't set it for `npm run build`, it would be built into the game and can't be switched off). To use images from your own registry, pass `--build-arg DEPS_IMAGE=...`, `--build-arg NODE_IMAGE=...` and `--build-arg RUNTIME_IMAGE=...`, and `--build-arg NPM_REGISTRY=...` for an npm mirror (without credentials in the URL, build arguments are visible in the image history).
 
 A Helm chart is in [helm/oh-my-git-2](helm/oh-my-git-2). It only uses standard Kubernetes objects (Deployment, Service, Ingress), so it works on Kubernetes and on OpenShift:
 

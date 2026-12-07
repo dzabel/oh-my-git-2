@@ -8,6 +8,12 @@ case "$GAME_LANG" in
         GAME_LANG=""
         ;;
 esac
+# GAME_DEV_MODE=true shows all bonus levels and the diploma, for testing.
+if [ "$GAME_DEV_MODE" = "true" ]; then
+    DEV_MODE=true
+else
+    DEV_MODE=false
+fi
 mkdir -p /tmp/oh-my-git
-echo "{\"language\": \"${GAME_LANG}\"}" > /tmp/oh-my-git/config.json
+echo "{\"language\": \"${GAME_LANG}\", \"devMode\": ${DEV_MODE}}" > /tmp/oh-my-git/config.json
 exec nginx -g "daemon off;"

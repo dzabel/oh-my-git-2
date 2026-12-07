@@ -12,6 +12,7 @@
         missingForBonus,
         isBonusUnlocked,
     } from "./progress.ts"
+    import {devMode} from "./config.ts"
     const dispatch = createEventDispatcher()
 
     export let chapters: Chapter[]
@@ -43,7 +44,7 @@
 
     // The bonus chapters are shown when they are unlocked, otherwise there
     // is a teaser with their names.
-    $: bonusUnlocked = isBonusUnlocked(chapters)
+    $: bonusUnlocked = isBonusUnlocked(chapters, $devMode)
     $: bonusChapters = chapters.filter((c) => c.bonus)
     $: shownChapters = bonusUnlocked
         ? chapters
@@ -51,12 +52,15 @@
     $: missing = missingForBonus(chapters, solved)
     $: required = missingForBonus(chapters, {})
 
-    // The diploma gets a bonus stamp when all bonus levels are solved.
-    $: bonus = bonusChapters.every((c) => solvedCount(c) === c.levels.length)
-        ? bonusChapters.map((c) =>
-              chapterNames[c.slug] ? $t(chapterNames[c.slug]) : c.slug,
-          )
-        : []
+    // The diploma gets a bonus stamp when all bonus levels are solved. The
+    // developer mode shows both, for testing.
+    $: bonus =
+        $devMode ||
+        bonusChapters.every((c) => solvedCount(c) === c.levels.length)
+            ? bonusChapters.map((c) =>
+                  chapterNames[c.slug] ? $t(chapterNames[c.slug]) : c.slug,
+              )
+            : []
 
     function solvedCount(chapter: Chapter): number {
         return chapter.levels.filter((l) => solved[l.id()] !== undefined).length
@@ -67,7 +71,7 @@
     <Win {bonus} on:closeDiploma={() => (showDiploma = false)} />
 {:else}
     <div id="wrapper">
-        {#if allMastered}
+        {#if allMastered || $devMode}
             <button
                 id="diploma"
                 class="primary"

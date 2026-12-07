@@ -12,6 +12,10 @@ imagePullSecrets: []
 # Default language of the game: "en" or "de". Empty: the browser decides.
 language: ""
 
+# Developer mode: shows all bonus levels and the diploma, for testing.
+# Don't use it for players.
+devMode: false
+
 service:
   port: 8080
 
