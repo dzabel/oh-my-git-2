@@ -62,7 +62,6 @@
         shell = new LinuxBrowserShell({
             bios: "./v86/seabios.bin",
             vga_bios: "./v86/vgabios.bin",
-            cdrom: "./v86/image.iso",
             initial_state: "./v86/initial-state.bin.zst",
             font: "monospace",
         })

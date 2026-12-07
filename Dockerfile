@@ -9,6 +9,9 @@ ARG RUNTIME_IMAGE=registry.access.redhat.com/ubi10/nginx-126
 
 FROM ${DEPS_IMAGE} AS build
 COPY --chown=1001:0 . .
+# The files of the VM must be the ones that vm/build.sh made.
+RUN cd public/v86 && sha256sum -c ../../container/v86.sha256 \
+    && test "$(ls | sort)" = "$(awk '{print $2}' ../../container/v86.sha256 | sort)"
 RUN npm run compile && npm run build
 
 FROM ${RUNTIME_IMAGE}

@@ -227,20 +227,21 @@ export class LinuxBrowserShell {
     constructor(settings: {
         bios: string
         vga_bios: string
-        cdrom: string
-        initial_state?: string
+        initial_state: string
         font?: string
     }) {
         this.emulator = new V86({
             wasm_path: wasmUrl,
-            memory_size: 128 * 1024 * 1024,
+            // The root file system lives in memory and may use half of it.
+            memory_size: 256 * 1024 * 1024,
             vga_memory_size: 2 * 1024 * 1024,
+            // Like in vm/make-state.mjs, which saved the initial state.
+            acpi: true,
             bios: {url: settings.bios},
             vga_bios: {url: settings.vga_bios},
-            cdrom: {url: settings.cdrom},
-            initial_state: settings.initial_state
-                ? {url: settings.initial_state}
-                : undefined,
+            // The VM starts from a saved state (see vm/make-state.mjs), so it
+            // needs no kernel or disk.
+            initial_state: {url: settings.initial_state},
             disable_mouse: true,
             disable_keyboard: true,
             // No sound. v86 would load an audio worklet from a blob: URL,

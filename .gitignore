@@ -3,3 +3,4 @@
 /deploy
 
 *.kate-swp
+/vm/out/

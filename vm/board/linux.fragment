@@ -1,0 +1,8 @@
+# The game uses four serial ports: one terminal for the player, one in the
+# background, and two spare ones.
+CONFIG_SERIAL_8250=y
+CONFIG_SERIAL_8250_CONSOLE=y
+CONFIG_SERIAL_8250_NR_UARTS=4
+CONFIG_SERIAL_8250_RUNTIME_UARTS=4
+CONFIG_BLK_DEV_INITRD=y
+CONFIG_RD_GZIP=y

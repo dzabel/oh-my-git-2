@@ -9,6 +9,21 @@ This is a fork of [Oh My Git! 2.0](https://github.com/git-learning-game/oh-my-gi
 -   `npm install`
 -   `npm run dev`
 
+## Linux VM
+
+The game runs git in a small Linux VM in the browser ([v86](https://github.com/copy/v86)). It is built with [Buildroot](https://buildroot.org) from the configuration in [vm](vm): Linux, BusyBox, git, nano and vim. The game only loads a saved state of the booted VM (`public/v86/initial-state.bin.zst`), so it starts in a few seconds.
+
+To build the VM again, for example to get security updates (needs Docker or Podman, Node 22.15 or newer and about 40 minutes):
+
+-   `vm/build.sh` builds the kernel and the initramfs, saves the state of the VM to `public/v86` and writes the checksums to `container/v86.sha256`. The container build checks them.
+-   `docker build -f vm/Dockerfile --target cve-report -o type=local,dest=vm/out vm` writes a report of the known CVEs of all packages to `vm/out/pkg-stats.html`.
+
+Behind a proxy that inspects TLS, pass its CA certificates: `CA_CERTS=ca.pem vm/build.sh`. The saved state differs a bit with every build (it depends on timing), so the checksums change too. The state only works with the v86 version it was saved with: after an update of v86, run `vm/build.sh` again.
+
+`seabios.bin` and `vgabios.bin` are the BIOS files from the [v86 repository](https://github.com/copy/v86/tree/master/bios) (git blobs `8c9ab8ff` and `bd393e2b`).
+
+For newer versions of the packages, raise `BUILDROOT_VERSION` and `BUILDROOT_SHA256` in [vm/Dockerfile](vm/Dockerfile) (from the signed `buildroot-<version>.tar.xz.sign`).
+
 ## Container
 
 The game is a static website, served by nginx on port 8080. It runs with any user ID, so it also works on OpenShift.

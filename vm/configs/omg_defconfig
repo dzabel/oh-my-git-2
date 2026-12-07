@@ -1,0 +1,35 @@
+# The Linux VM of the game: a small 32-bit system with BusyBox, git, nano and
+# vim, which boots from a kernel and an initramfs in v86.
+BR2_i386=y
+# Only sources with a known hash, even behind a proxy that inspects TLS.
+BR2_DOWNLOAD_FORCE_CHECK_HASHES=y
+BR2_x86_i686=y
+BR2_TOOLCHAIN_BUILDROOT_MUSL=y
+BR2_TARGET_GENERIC_ISSUE=""
+# The terminals are set up in the inittab of the overlay.
+# BR2_TARGET_GENERIC_GETTY is not set
+# Security fixes for BusyBox and hashes for the kernel.
+BR2_GLOBAL_PATCH_DIR="$(BR2_EXTERNAL_OMG_PATH)/board/patches"
+BR2_ROOTFS_OVERLAY="$(BR2_EXTERNAL_OMG_PATH)/board/rootfs-overlay"
+BR2_LINUX_KERNEL=y
+# The latest 6.18 LTS release, newer than the one in Buildroot. Its hash is
+# in board/patches/linux.
+BR2_LINUX_KERNEL_CUSTOM_VERSION=y
+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="6.18.67"
+BR2_PACKAGE_HOST_LINUX_HEADERS_CUSTOM_6_18=y
+BR2_LINUX_KERNEL_USE_ARCH_DEFAULT_CONFIG=y
+# The default configuration signs with OpenSSL (Buildroot only selects this
+# for its own kernel versions).
+BR2_LINUX_KERNEL_NEEDS_HOST_OPENSSL=y
+BR2_LINUX_KERNEL_BZIMAGE=y
+BR2_LINUX_KERNEL_CONFIG_FRAGMENT_FILES="$(BR2_EXTERNAL_OMG_PATH)/board/linux.fragment"
+BR2_PACKAGE_GIT=y
+# Umlauts in nano and vim.
+BR2_PACKAGE_NCURSES_WCHAR=y
+BR2_PACKAGE_NANO=y
+# vim replaces the vi of BusyBox.
+BR2_PACKAGE_BUSYBOX_SHOW_OTHERS=y
+BR2_PACKAGE_VIM=y
+BR2_TARGET_ROOTFS_CPIO=y
+BR2_TARGET_ROOTFS_CPIO_GZIP=y
+# BR2_TARGET_ROOTFS_TAR is not set
