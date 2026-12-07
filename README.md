@@ -32,7 +32,7 @@ The game is a static website, served by nginx on port 8080. It runs with any use
 
 The npm dependencies are built into their own image first. After that, the game image can be built without internet access:
 
--   `docker build -f container/deps/Dockerfile -t localhost/oh-my-git-2-deps .`
+-   `docker build -f container/deps/Dockerfile -t localhost/oh-my-git-2-deps .` (behind a proxy that inspects TLS, add `--secret id=ca,src=ca.pem` with its CA certificates, not its private key)
 -   `docker build -t oh-my-git-2 .`
 -   `docker run -p 8080:8080 -e GAME_LANG=de oh-my-git-2`
 
