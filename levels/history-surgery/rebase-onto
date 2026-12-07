@@ -77,8 +77,8 @@ git merge-base --is-ancestor main feature
 
 # "feature" has only your two garden commits on top of "main"
 #de: „feature“ hat nur deine zwei Garten-Commits über „main“
-test "$(git rev-list --count main..feature)" -eq 2
-test -z "$(git ls-tree --name-only feature rocket)"
+test "$(git rev-list --count main..feature)" -eq 2 &&
+test -z "$(git ls-tree --name-only feature rocket)" &&
 test -n "$(git ls-tree --name-only feature garden)"
 
 # "experiment" is still there for later

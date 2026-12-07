@@ -97,7 +97,7 @@ test "$(git rev-list --count main)" -eq 4
 
 # The poem in the last commit has all fixes, and nothing is left uncommitted
 #de: Das Gedicht im letzten Commit hat alle Korrekturen, und nichts ist mehr uncommittet
-test "$(git show main:poem)" = "$(cat .git/omg-expected-poem)"
+test "$(git show main:poem)" = "$(cat .git/omg-expected-poem)" &&
 test -z "$(git status --porcelain)"
 
 [congrats]

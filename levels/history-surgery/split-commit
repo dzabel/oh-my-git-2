@@ -85,8 +85,8 @@ test "$(git diff-tree --no-commit-id --name-only -r main~1)" = "file2"
 
 # The rebase is finished, and nothing is lost
 #de: Das Rebase ist fertig, und nichts ist verloren gegangen
-test "$(git rev-list --count main)" -eq 4
-test ! -d .git/rebase-merge
+test "$(git rev-list --count main)" -eq 4 &&
+test ! -d .git/rebase-merge &&
 test -z "$(git status --porcelain)"
 
 [congrats]

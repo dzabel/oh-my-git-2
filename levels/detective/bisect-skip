@@ -107,7 +107,7 @@ test "$(git rev-parse -q --verify first-bad)" = "$(cat .git/omg-expected-bad)"
 
 # End the search, and be back on main
 #de: Beende die Suche und sei wieder auf main
-test ! -f .git/BISECT_START
+test ! -f .git/BISECT_START &&
 test "$(git branch --show-current)" = main
 
 [congrats]

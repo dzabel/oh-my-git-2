@@ -68,8 +68,8 @@ git commit -q -m "Einen Motor ergänzen"
 
 # "release-1" has the fix, with a note where it came from
 #de: „release-1“ hat die Reparatur, mit einem Hinweis, woher sie kommt
-test "$(git rev-list --count main..release-1)" -eq 1
-git log -1 --format=%B release-1 | grep -q "cherry picked from commit"
+test "$(git rev-list --count main..release-1)" -eq 1 &&
+git log -1 --format=%B release-1 | grep -q "cherry picked from commit" &&
 test "$(git cherry release-1 main | grep -c '^-')" -eq 1
 
 # "release-1" has none of the new features
