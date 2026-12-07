@@ -4,3 +4,6 @@
 
 *.kate-swp
 /vm/out/
+.env*
+.idea/
+*.iml
