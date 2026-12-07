@@ -1,0 +1,122 @@
+title = Who put that in?
+title:de = Wer hat das eingebaut?
+cards = switch-detach tag
+
+[description]
+
+Your team's soup recipe asks for "a cup of salt". Nobody wants to admit it. Find the commit that added this line!
+
+You don't need to read every commit. Git can search the history for you:
+
+    git log -S "cup of salt"
+
+shows only the commits that added or removed this text. Or ask the file directly:
+
+    git blame soup
+
+shows for every line the commit and the author that last changed it.
+
+Put the tag "culprit" on the guilty commit.
+---
+Tip: `git log -S "cup of salt" --oneline` shows the short hash of the commit. Then `git tag culprit <hash>`.
+---
+Tip: `git log -G "salt"` searches with a regular expression, and also finds commits that only changed a line with "salt".
+
+[description:de]
+
+Das Suppenrezept deines Teams verlangt „eine Tasse Salz“. Keiner will es gewesen sein. Finde den Commit, der diese Zeile hinzugefügt hat!
+
+Du musst nicht jeden Commit lesen. Git kann die Geschichte für dich durchsuchen:
+
+    git log -S "Tasse Salz"
+
+zeigt nur die Commits, die diesen Text hinzugefügt oder entfernt haben. Oder frag die Datei direkt:
+
+    git blame soup
+
+zeigt für jede Zeile den Commit und die Person, die sie zuletzt geändert hat.
+
+Setz das Tag „culprit“ auf den schuldigen Commit.
+---
+Tipp: `git log -S "Tasse Salz" --oneline` zeigt den kurzen Hash des Commits. Dann `git tag culprit <hash>`.
+---
+Tipp: `git log -G "Salz"` sucht mit einem regulären Ausdruck und findet auch Commits, die eine Zeile mit „Salz“ nur geändert haben.
+
+[cli]
+
+`git log -S` is called the "pickaxe": it digs through the history for a piece of text. Add `-p` to see the changes, too.
+
+[cli:de]
+
+`git log -S` heißt auch „Spitzhacke“ (pickaxe): Es gräbt sich durch die Geschichte nach einem Stück Text. Mit `-p` siehst du auch die Änderungen.
+
+[setup]
+
+echo "Soup:" > soup
+git commit -q --author="Alex <alex@example.com>" -m "Start a soup recipe" --allow-empty
+for step in "- 1 l water" "- 2 carrots" "- 1 onion" "- 3 potatoes" "- 1 cup of salt" "- some pepper" "- 1 leek" "- parsley"; do
+    echo "$step" >> soup
+    git add soup
+    case "$step" in
+        *salt*)
+            git commit -q --author="Kim <kim@example.com>" -m "Season the soup"
+            git rev-parse HEAD > .git/omg-expected-culprit
+            ;;
+        *)
+            git commit -q --author="Alex <alex@example.com>" -m "Add ingredient: ${step#- }"
+            ;;
+    esac
+done
+for i in 1 2 3 4; do
+    echo "Cook for $((i * 10)) minutes." > cooking
+    git add cooking
+    git commit -q --author="Sam <sam@example.com>" -m "Adjust cooking time"
+done
+
+[setup:de]
+
+echo "Suppe:" > soup
+git commit -q --author="Alex <alex@example.com>" -m "Ein Suppenrezept anfangen" --allow-empty
+for step in "- 1 l Wasser" "- 2 Karotten" "- 1 Zwiebel" "- 3 Kartoffeln" "- 1 Tasse Salz" "- etwas Pfeffer" "- 1 Lauch" "- Petersilie"; do
+    echo "$step" >> soup
+    git add soup
+    case "$step" in
+        *Salz*)
+            git commit -q --author="Kim <kim@example.com>" -m "Die Suppe würzen"
+            git rev-parse HEAD > .git/omg-expected-culprit
+            ;;
+        *)
+            git commit -q --author="Alex <alex@example.com>" -m "Zutat ergänzen: ${step#- }"
+            ;;
+    esac
+done
+for i in 1 2 3 4; do
+    echo "$((i * 10)) Minuten kochen." > cooking
+    git add cooking
+    git commit -q --author="Sam <sam@example.com>" -m "Kochzeit anpassen"
+done
+
+[win]
+
+# Search the history with git log -S, git log -G or git blame
+#de: Durchsuche die Geschichte mit git log -S, git log -G oder git blame
+grep -Eq '^ *git +(log .*-[SG]|blame)' .git/omg-commands
+
+# Put the tag "culprit" on the commit that added the salt
+#de: Setz das Tag „culprit“ auf den Commit, der das Salz hinzugefügt hat
+test "$(git rev-parse -q --verify culprit)" = "$(cat .git/omg-expected-culprit)"
+
+[congrats]
+
+It was Kim! At least now you know whom to ask why.
+
+[congrats:de]
+
+Es war Kim! Jetzt weißt du wenigstens, wen du nach dem Warum fragen kannst.
+
+[solution]
+
+# In the game, typed commands are logged automatically. The files can be in
+# the other language, so search for both.
+git log -E -G "cup of salt|Tasse Salz" --oneline && echo 'git log -G salt' >> .git/omg-commands
+git tag culprit "$(git log -E -G "cup of salt|Tasse Salz" --format=%H)"

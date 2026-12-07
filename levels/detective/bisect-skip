@@ -1,0 +1,129 @@
+title = Broken in between
+title:de = Kaputte Zwischenstände
+cards = bisect-start bisect-bad bisect-good bisect-skip bisect-run bisect-reset switch-detach tag
+achievements = BISECT
+
+[description]
+
+The lamp in your workshop used to shine. Now it is off. You have a test again, `sh test.sh`: it exits with 0 when the lamp is on.
+
+But careful: for a few commits, the lamp was taken apart for repairs. There is no lamp file at all, so the test can't tell whether the lamp works. If you mark such a commit as bad, bisect finds the wrong commit!
+
+Skip commits that can't be tested:
+
+    git bisect skip
+
+Or let the test script do it: when a test exits with 125, `git bisect run` skips the commit.
+
+Find the commit that switched off the lamp, put the tag "first-bad" on it, and end the search.
+---
+Tip: Look at `test.sh`. In the line with `test -f lamp`, you could write `exit 125` instead of `exit 1`.
+---
+Tip: Without a script: after `git bisect start`, `git bisect bad` and `git bisect good <first commit>`, look at the lamp file in each step. Use `git bisect good`, `git bisect bad` or `git bisect skip`.
+
+[description:de]
+
+Die Lampe in deiner Werkstatt hat früher geleuchtet. Jetzt ist sie aus. Du hast wieder einen Test, `sh test.sh`: Er endet mit 0, wenn die Lampe an ist.
+
+Aber Vorsicht: Für ein paar Commits war die Lampe zur Reparatur auseinandergebaut. Es gibt gar keine Datei lamp, also kann der Test nicht sagen, ob die Lampe funktioniert. Wenn du so einen Commit als schlecht markierst, findet bisect den falschen Commit!
+
+Überspring Commits, die sich nicht testen lassen:
+
+    git bisect skip
+
+Oder lass das Testskript das erledigen: Endet ein Test mit 125, überspringt `git bisect run` den Commit.
+
+Finde den Commit, der die Lampe ausgeschaltet hat, setz das Tag „first-bad“ darauf und beende die Suche.
+---
+Tipp: Schau dir `test.sh` an. In der Zeile mit `test -f lamp` könntest du `exit 125` statt `exit 1` schreiben.
+---
+Tipp: Ohne Skript: Schau dir nach `git bisect start`, `git bisect bad` und `git bisect good <erster Commit>` in jedem Schritt die Datei lamp an. Nimm `git bisect good`, `git bisect bad` oder `git bisect skip`.
+
+[cli]
+
+Exit code 125 is the only special one for `git bisect run`. Exit codes above 127 stop the search, for example when the test script itself crashes.
+
+[cli:de]
+
+Exit-Code 125 ist der einzige besondere für `git bisect run`. Exit-Codes über 127 brechen die Suche ab, zum Beispiel wenn das Testskript selbst abstürzt.
+
+[setup]
+
+echo "The lamp is on." > lamp
+echo "Workshop diary" > diary
+git add .
+git commit -q -m "Day 1"
+for i in $(seq 2 20); do
+    echo "Day $i" >> diary
+    case $i in
+        8) git rm -q lamp ;;
+        11) echo "The lamp is on." > lamp ;;
+        14) echo "The lamp is off." > lamp ;;
+    esac
+    git add .
+    git commit -q -m "Day $i"
+    if test $i -eq 14; then
+        git rev-parse HEAD > .git/omg-expected-bad
+    fi
+done
+# The test isn't committed, so it stays the same in every commit.
+cat > test.sh <<'TEST'
+# Exits with 0 when the lamp is on.
+test -f lamp || exit 1
+grep -q "lamp is on" lamp
+TEST
+
+[setup:de]
+
+echo "Die Lampe ist an." > lamp
+echo "Werkstatt-Tagebuch" > diary
+git add .
+git commit -q -m "Tag 1"
+for i in $(seq 2 20); do
+    echo "Tag $i" >> diary
+    case $i in
+        8) git rm -q lamp ;;
+        11) echo "Die Lampe ist an." > lamp ;;
+        14) echo "Die Lampe ist aus." > lamp ;;
+    esac
+    git add .
+    git commit -q -m "Tag $i"
+    if test $i -eq 14; then
+        git rev-parse HEAD > .git/omg-expected-bad
+    fi
+done
+# Der Test ist nicht committet, er bleibt also in jedem Commit gleich.
+cat > test.sh <<'TEST'
+# Endet mit 0, wenn die Lampe an ist.
+test -f lamp || exit 1
+grep -q "Lampe ist an" lamp
+TEST
+
+[win]
+
+# Put the tag "first-bad" on the commit that switched off the lamp
+#de: Setz das Tag „first-bad“ auf den Commit, der die Lampe ausgeschaltet hat
+test "$(git rev-parse -q --verify first-bad)" = "$(cat .git/omg-expected-bad)"
+
+# End the search, and be back on main
+#de: Beende die Suche und sei wieder auf main
+test ! -f .git/BISECT_START
+test "$(git branch --show-current)" = main
+
+[congrats]
+
+Let there be light! Skipping is better than guessing: a wrong "bad" sends bisect in the wrong direction.
+
+[congrats:de]
+
+Es werde Licht! Überspringen ist besser als raten: Ein falsches „bad“ schickt bisect in die falsche Richtung.
+
+[solution]
+
+sed "s/exit 1/exit 125/" test.sh > test.new && mv test.new test.sh
+git bisect start
+git bisect bad
+git bisect good "$(git rev-list --max-parents=0 HEAD)"
+git bisect run sh test.sh
+git tag first-bad refs/bisect/bad
+git bisect reset
