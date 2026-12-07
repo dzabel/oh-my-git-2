@@ -2,7 +2,8 @@
     import {t} from "svelte-i18n-lingui"
     import {Achievement, getAchievements, loadUnlocked} from "./achievements.ts"
     import {Chapter} from "./levels/level.ts"
-    import {chapterNames} from "./progress.ts"
+    import {chapterNames, isBonusUnlocked} from "./progress.ts"
+    import {devMode} from "./config.ts"
 
     export let chapters: Chapter[]
 
@@ -21,9 +22,22 @@
         return null
     }
 
+    // The achievements of the bonus levels are in their own group, which is
+    // only shown when the bonus levels are unlocked. They don't count for
+    // the diploma.
+    $: bonusUnlocked = isBonusUnlocked(chapters, $devMode)
+    $: bonusIDs = Object.keys(achievements).filter(
+        (id) => whereToLearn(id)?.[0].bonus,
+    )
+    $: shownIDs = Object.keys(achievements).filter(
+        (id) => bonusUnlocked || !bonusIDs.includes(id),
+    )
+    $: shownUnlocked = unlocked.filter((id) => shownIDs.includes(id))
+
     // Achievements grouped by the chapter that teaches them. The others can
     // be found in the sandbox.
     $: groups = chapters
+        .filter((chapter) => !chapter.bonus)
         .map((chapter): [string, string[]] => [
             chapter.slug,
             Object.keys(achievements).filter(
@@ -31,6 +45,7 @@
             ),
         ])
         .concat([
+            ["bonus", bonusUnlocked ? bonusIDs : []],
             [
                 "sandbox",
                 Object.keys(achievements).filter((id) => !whereToLearn(id)),
@@ -42,12 +57,12 @@
 <div id="wrapper">
     <div class="summary">
         <p>
-            {$t`${unlocked.length} of ${Object.keys(achievements).length} achievements unlocked.`}
+            {$t`${shownUnlocked.length} of ${shownIDs.length} achievements unlocked.`}
         </p>
         <div class="bar">
             <div
-                style="width: {(100 * unlocked.length) /
-                    Object.keys(achievements).length}%"
+                style="width: {(100 * shownUnlocked.length) /
+                    shownIDs.length}%"
             ></div>
         </div>
     </div>

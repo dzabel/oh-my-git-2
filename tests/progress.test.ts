@@ -1,12 +1,25 @@
 import {describe, expect, test} from "vitest"
 import {loadChapters} from "../src/levels/level.ts"
 import {missingForBonus, Solved} from "../src/progress.ts"
+import {bonusAchievements} from "../src/achievements.ts"
 
 describe("bonus levels", () => {
     let chapters = loadChapters("en")
     let regular = chapters
         .filter((c) => !c.bonus && c.slug !== "sandbox")
         .flatMap((c) => c.levels)
+
+    test("bonus achievements are the ones that only bonus levels teach", () => {
+        let taught = (bonus: boolean) =>
+            chapters
+                .filter((c) => c.bonus === bonus)
+                .flatMap((c) => c.levels)
+                .flatMap((l) => l.achievements)
+        let onlyBonus = taught(true).filter((a) => !taught(false).includes(a))
+        expect([...new Set(onlyBonus)].sort()).toEqual(
+            [...bonusAchievements].sort(),
+        )
+    })
 
     test("the bonus chapters come last", () => {
         let first = chapters.findIndex((c) => c.bonus)

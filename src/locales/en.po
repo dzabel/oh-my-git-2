@@ -13,9 +13,13 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/AchievementOverview.svelte:45
+#: src/AchievementOverview.svelte:60
 msgid "{0} of {1} achievements unlocked."
 msgstr "{0} of {1} achievements unlocked."
+
+#: src/progress.ts:101
+msgid "⭐ Bonus"
+msgstr "⭐ Bonus"
 
 #: src/Menu.svelte:54
 msgid "About"
@@ -61,6 +65,10 @@ msgstr "Attach your detached HEAD to a branch again"
 msgid "Automatically creating a commit."
 msgstr "Automatically creating a commit."
 
+#: src/achievements.ts:670
+msgid "Backport a fix with git cherry-pick -x"
+msgstr "Backport a fix with git cherry-pick -x"
+
 #: src/Credits.svelte:5
 msgid "Based on"
 msgstr "Based on"
@@ -89,6 +97,10 @@ msgstr "Branches"
 #: src/Win.svelte:31
 msgid "Branching and merging"
 msgstr "Branching and merging"
+
+#: src/achievements.ts:702
+msgid "Build a commit by hand with git commit-tree"
+msgstr "Build a commit by hand with git commit-tree"
 
 #: src/Credits.svelte:13
 msgid "by"
@@ -336,6 +348,10 @@ msgstr "Files"
 msgid "Find a bad commit with git bisect"
 msgstr "Find a bad commit with git bisect"
 
+#: src/achievements.ts:688
+msgid "Find lost commits with git fsck"
+msgstr "Find lost commits with git fsck"
+
 #: src/Win.svelte:35
 msgid "Finding bugs with bisect, and tagging releases"
 msgstr "Finding bugs with bisect, and tagging releases"
@@ -425,9 +441,13 @@ msgstr "Larger"
 msgid "Learn Git step by step, with a small Linux that runs right in your browser."
 msgstr "Learn Git step by step, with a small Linux that runs right in your browser."
 
-#: src/AchievementOverview.svelte:71
+#: src/AchievementOverview.svelte:86
 msgid "Learn it in: {0}"
 msgstr "Learn it in: {0}"
+
+#: src/achievements.ts:649
+msgid "Let a script find the bad commit with git bisect run"
+msgstr "Let a script find the bad commit with git bisect run"
 
 #: src/cards.ts:699
 msgid "Let a test script decide which commits are good or bad."
@@ -513,6 +533,10 @@ msgstr "Move an existing branch to the HEAD commit."
 #: src/achievements.ts:550
 msgid "Move back in time with git reset"
 msgstr "Move back in time with git reset"
+
+#: src/achievements.ts:663
+msgid "Move commits to another base with git rebase --onto"
+msgstr "Move commits to another base with git rebase --onto"
 
 #: src/achievements.ts:73
 msgid "Move files"
@@ -643,6 +667,10 @@ msgstr "Running \"{0}\""
 msgid "Sandbox"
 msgstr "Sandbox"
 
+#: src/achievements.ts:643
+msgid "Search the history with git log -S, git log -G or git blame"
+msgstr "Search the history with git log -S, git log -G or git blame"
+
 #: src/StateIndicator.svelte:33
 msgid "Select commit/branch/tag"
 msgstr "Select commit/branch/tag"
@@ -739,6 +767,10 @@ msgstr "Solved without cards"
 msgid "Source code"
 msgstr "Source code"
 
+#: src/achievements.ts:656
+msgid "Squash fixup commits with git rebase --autosquash"
+msgstr "Squash fixup commits with git rebase --autosquash"
+
 #: src/cards.ts:675
 msgid "Start a search for the commit that broke something."
 msgstr "Start a search for the commit that broke something."
@@ -803,7 +835,7 @@ msgstr "Throw away the last stashed changes."
 msgid "Trees & blobs"
 msgstr "Trees & blobs"
 
-#: src/AchievementOverview.svelte:73
+#: src/AchievementOverview.svelte:88
 msgid "Try it in the sandbox!"
 msgstr "Try it in the sandbox!"
 
@@ -814,6 +846,10 @@ msgstr "Turn stashed changes into a branch"
 #: src/achievements.ts:567
 msgid "Undo a commit with a new commit (revert)"
 msgstr "Undo a commit with a new commit (revert)"
+
+#: src/achievements.ts:679
+msgid "Undo a merge with git revert -m 1"
+msgstr "Undo a merge with git revert -m 1"
 
 #: src/Win.svelte:34
 msgid "Undoing mistakes and stashing changes"
@@ -830,6 +866,10 @@ msgstr "Unknown state :("
 #: src/StateIndicator.svelte:27
 msgid "Waiting..."
 msgstr "Waiting..."
+
+#: src/achievements.ts:695
+msgid "Work on two branches at once with git worktree"
+msgstr "Work on two branches at once with git worktree"
 
 #: src/progress.ts:93
 msgid "Workflows"

@@ -81,6 +81,16 @@ export function isBonusUnlocked(
     return false
 }
 
+// Like isBonusUnlocked, but without the chapters: only true when the bonus
+// levels were unlocked before.
+export function wasBonusUnlocked(devMode: boolean): boolean {
+    try {
+        return devMode || localStorage.getItem(BONUS_KEY) === "unlocked"
+    } catch (_) {
+        return devMode
+    }
+}
+
 export const chapterNames: Record<string, string> = {
     intro: msg`Introduction`,
     files: msg`Files`,
@@ -98,4 +108,5 @@ export const chapterNames: Record<string, string> = {
     detective: msg`Detective work`,
     "history-surgery": msg`History surgery`,
     "pro-tools": msg`Pro tools`,
+    bonus: msg`⭐ Bonus`,
 }

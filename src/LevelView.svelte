@@ -26,7 +26,8 @@
     } from "./cards.ts"
     import {Level} from "./levels/level.ts"
     import {LevelRunner} from "./levels/engine.ts"
-    import {saveSolved} from "./progress.ts"
+    import {saveSolved, wasBonusUnlocked} from "./progress.ts"
+    import {devMode} from "./config.ts"
     import {language} from "./i18n.ts"
     const dispatch = createEventDispatcher()
 
@@ -77,9 +78,14 @@
         .filter((name) => levelCards[name] !== undefined)
         .map((name) => buildCard(levelCards[name]) as CommandCard)
 
-    let tracker = AchievementTracker.withAllAchievements((achievement) => {
-        notify(`🏆 ${gt(achievement.description)}`)
-    })
+    // The bonus achievements are only tracked when the bonus levels are
+    // unlocked, so they don't give the bonus away.
+    let tracker = AchievementTracker.withAllAchievements(
+        (achievement) => {
+            notify(`🏆 ${gt(achievement.description)}`)
+        },
+        wasBonusUnlocked(get(devMode)),
+    )
     let achievements: Record<string, Achievement> = getAchievements()
 
     onMount(async () => {

@@ -1,6 +1,7 @@
 title = Backport a hotfix
 title:de = Einen Hotfix zurückportieren
 cards = switch cherry-pick-x
+achievements = CHERRY_PICK_X
 
 [description]
 

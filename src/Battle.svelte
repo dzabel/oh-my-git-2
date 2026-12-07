@@ -39,7 +39,7 @@
     let showDiploma = false
 
     let achievementTracker =
-        AchievementTracker.withAllAchievements(achievementCompleted)
+        AchievementTracker.withAllAchievements(achievementCompleted, false)
 
     let refreshing = false
 

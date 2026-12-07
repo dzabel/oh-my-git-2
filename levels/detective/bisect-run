@@ -1,7 +1,7 @@
 title = Let the machine search
 title:de = Lass die Maschine suchen
 cards = bisect-start bisect-bad bisect-good bisect-run bisect-reset switch-detach tag
-achievements = BISECT
+achievements = BISECT BISECT_RUN
 
 [description]
 

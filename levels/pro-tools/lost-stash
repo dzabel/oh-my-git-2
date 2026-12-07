@@ -1,6 +1,7 @@
 title = The lost stash
 title:de = Der verlorene Stash
 cards = fsck stash-apply-hash stash-list
+achievements = FSCK STASH_POP
 
 [description]
 

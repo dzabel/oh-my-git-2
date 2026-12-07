@@ -1,6 +1,7 @@
 title = Two places at once
 title:de = An zwei Orten zugleich
 cards = worktree-add add commit
+achievements = WORKTREE
 
 [description]
 

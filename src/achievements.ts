@@ -24,6 +24,20 @@ export class Achievement {
 
 export type AchievementID = keyof ReturnType<typeof getAchievements>
 
+// The achievements of the bonus levels. They don't count for the diploma, and
+// are only tracked when the bonus levels are unlocked.
+export const bonusAchievements: string[] = [
+    "PICKAXE",
+    "BISECT_RUN",
+    "AUTOSQUASH",
+    "REBASE_ONTO",
+    "CHERRY_PICK_X",
+    "REVERT_MERGE",
+    "FSCK",
+    "WORKTREE",
+    "PLUMBING",
+]
+
 export function getAchievements() {
     return {
         CREATE_FILE: new Achievement(
@@ -638,6 +652,72 @@ export function getAchievements() {
             },
             [CardID.PushTags],
         ),
+        // Achievements of the bonus levels.
+        PICKAXE: new Achievement(
+            msg`Search the history with git log -S, git log -G or git blame`,
+            (b: Repository, a: Repository) => {
+                return countCommands(b, a, /^git (log\b.*\s-[SG]|blame)/)
+            },
+        ),
+        BISECT_RUN: new Achievement(
+            msg`Let a script find the bad commit with git bisect run`,
+            (b: Repository, a: Repository) => {
+                return countCommands(b, a, /^git bisect run/)
+            },
+            [CardID.BisectRun],
+        ),
+        AUTOSQUASH: new Achievement(
+            msg`Squash fixup commits with git rebase --autosquash`,
+            (b: Repository, a: Repository) => {
+                return countCommands(b, a, /^git rebase .*--autosquash/)
+            },
+            [CardID.CommitFixup, CardID.RebaseAutosquash],
+        ),
+        REBASE_ONTO: new Achievement(
+            msg`Move commits to another base with git rebase --onto`,
+            (b: Repository, a: Repository) => {
+                return countCommands(b, a, /^git rebase .*--onto/)
+            },
+            [CardID.RebaseOnto],
+        ),
+        CHERRY_PICK_X: new Achievement(
+            msg`Backport a fix with git cherry-pick -x`,
+            (b: Repository, a: Repository) => {
+                return newCommits(b, a).filter((c) =>
+                    c.message.startsWith("(cherry picked from commit"),
+                ).length
+            },
+            [CardID.CherryPickX],
+        ),
+        REVERT_MERGE: new Achievement(
+            msg`Undo a merge with git revert -m 1`,
+            (b: Repository, a: Repository) => {
+                return newCommits(b, a).filter((c) =>
+                    c.message.startsWith("changes made to "),
+                ).length
+            },
+            [CardID.RevertMerge],
+        ),
+        FSCK: new Achievement(
+            msg`Find lost commits with git fsck`,
+            (b: Repository, a: Repository) => {
+                return countCommands(b, a, /^git fsck/)
+            },
+            [CardID.Fsck],
+        ),
+        WORKTREE: new Achievement(
+            msg`Work on two branches at once with git worktree`,
+            (b: Repository, a: Repository) => {
+                return countCommands(b, a, /^git worktree add/)
+            },
+            [CardID.WorktreeAdd],
+        ),
+        PLUMBING: new Achievement(
+            msg`Build a commit by hand with git commit-tree`,
+            (b: Repository, a: Repository) => {
+                return countCommands(b, a, /^git commit-tree/)
+            },
+        ),
     }
 }
 
@@ -806,10 +886,14 @@ export class AchievementTracker {
     // A tracker with all achievements, the unlocked ones already completed.
     static withAllAchievements(
         callback: (a: Achievement) => void = (_) => {},
+        withBonus = true,
     ): AchievementTracker {
         let tracker = new AchievementTracker(callback)
         let unlocked = loadUnlocked()
         for (let [id, achievement] of Object.entries(getAchievements())) {
+            if (!withBonus && bonusAchievements.includes(id)) {
+                continue
+            }
             tracker.add(achievement, 1, id)
             if (unlocked.includes(id)) {
                 let progresses = tracker.achievementProgresses

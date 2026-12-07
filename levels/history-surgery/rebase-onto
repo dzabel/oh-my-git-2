@@ -1,7 +1,7 @@
 title = Branched off the wrong branch
 title:de = Vom falschen Branch abgezweigt
 cards = rebase-onto
-achievements = REBASE
+achievements = REBASE REBASE_ONTO
 
 [description]
 

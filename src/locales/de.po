@@ -13,9 +13,13 @@ msgstr ""
 "Plural-Forms: \n"
 "X-Generator: Poedit 3.3.2\n"
 
-#: src/AchievementOverview.svelte:45
+#: src/AchievementOverview.svelte:60
 msgid "{0} of {1} achievements unlocked."
 msgstr "{0} von {1} Achievements freigeschaltet."
+
+#: src/progress.ts:101
+msgid "⭐ Bonus"
+msgstr "⭐ Bonus"
 
 #: src/Menu.svelte:54
 msgid "About"
@@ -61,6 +65,10 @@ msgstr "Hänge deinen losgelösten HEAD wieder an einen Branch"
 msgid "Automatically creating a commit."
 msgstr "Commit wird automatisch erstellt …"
 
+#: src/achievements.ts:670
+msgid "Backport a fix with git cherry-pick -x"
+msgstr "Portiere eine Reparatur mit git cherry-pick -x zurück"
+
 #: src/Credits.svelte:5
 msgid "Based on"
 msgstr "Basiert auf"
@@ -89,6 +97,10 @@ msgstr "Branches"
 #: src/Win.svelte:31
 msgid "Branching and merging"
 msgstr "Branches anlegen und zusammenführen"
+
+#: src/achievements.ts:702
+msgid "Build a commit by hand with git commit-tree"
+msgstr "Baue einen Commit von Hand mit git commit-tree"
 
 #: src/Credits.svelte:13
 msgid "by"
@@ -336,6 +348,10 @@ msgstr "Dateien"
 msgid "Find a bad commit with git bisect"
 msgstr "Finde einen fehlerhaften Commit mit git bisect"
 
+#: src/achievements.ts:688
+msgid "Find lost commits with git fsck"
+msgstr "Finde verlorene Commits mit git fsck"
+
 #: src/Win.svelte:35
 msgid "Finding bugs with bisect, and tagging releases"
 msgstr "Fehler mit bisect finden und Releases taggen"
@@ -425,9 +441,13 @@ msgstr "Größer"
 msgid "Learn Git step by step, with a small Linux that runs right in your browser."
 msgstr "Lerne Git Schritt für Schritt, mit einem kleinen Linux, das direkt in deinem Browser läuft."
 
-#: src/AchievementOverview.svelte:71
+#: src/AchievementOverview.svelte:86
 msgid "Learn it in: {0}"
 msgstr "Lerne es in: {0}"
+
+#: src/achievements.ts:649
+msgid "Let a script find the bad commit with git bisect run"
+msgstr "Lass ein Skript den fehlerhaften Commit mit git bisect run finden"
 
 #: src/cards.ts:699
 msgid "Let a test script decide which commits are good or bad."
@@ -513,6 +533,10 @@ msgstr "Verschiebe einen bestehenden Branch auf den HEAD-Commit."
 #: src/achievements.ts:550
 msgid "Move back in time with git reset"
 msgstr "Geh mit git reset in der Zeit zurück"
+
+#: src/achievements.ts:663
+msgid "Move commits to another base with git rebase --onto"
+msgstr "Verschiebe Commits mit git rebase --onto auf eine andere Basis"
 
 #: src/achievements.ts:73
 msgid "Move files"
@@ -643,6 +667,10 @@ msgstr "Führe „{0}“ aus"
 msgid "Sandbox"
 msgstr "Sandkasten"
 
+#: src/achievements.ts:643
+msgid "Search the history with git log -S, git log -G or git blame"
+msgstr "Durchsuche die Geschichte mit git log -S, git log -G oder git blame"
+
 #: src/StateIndicator.svelte:33
 msgid "Select commit/branch/tag"
 msgstr "Wähle Commit/Branch/Tag"
@@ -739,6 +767,10 @@ msgstr "Ohne Karten gelöst"
 msgid "Source code"
 msgstr "Quellcode"
 
+#: src/achievements.ts:656
+msgid "Squash fixup commits with git rebase --autosquash"
+msgstr "Verschmelze Fixup-Commits mit git rebase --autosquash"
+
 #: src/cards.ts:675
 msgid "Start a search for the commit that broke something."
 msgstr "Starte die Suche nach dem Commit, der etwas kaputt gemacht hat."
@@ -803,7 +835,7 @@ msgstr "Wirf die zuletzt gestashten Änderungen weg."
 msgid "Trees & blobs"
 msgstr "Trees & Blobs"
 
-#: src/AchievementOverview.svelte:73
+#: src/AchievementOverview.svelte:88
 msgid "Try it in the sandbox!"
 msgstr "Probier es im Sandkasten aus!"
 
@@ -814,6 +846,10 @@ msgstr "Mach aus gestashten Änderungen einen Branch"
 #: src/achievements.ts:567
 msgid "Undo a commit with a new commit (revert)"
 msgstr "Mach einen Commit mit einem neuen Commit rückgängig (revert)"
+
+#: src/achievements.ts:679
+msgid "Undo a merge with git revert -m 1"
+msgstr "Mach einen Merge mit git revert -m 1 rückgängig"
 
 #: src/Win.svelte:34
 msgid "Undoing mistakes and stashing changes"
@@ -830,6 +866,10 @@ msgstr "Unbekannter Zustand :("
 #: src/StateIndicator.svelte:27
 msgid "Waiting..."
 msgstr "Warte …"
+
+#: src/achievements.ts:695
+msgid "Work on two branches at once with git worktree"
+msgstr "Arbeite mit git worktree an zwei Branches gleichzeitig"
 
 #: src/progress.ts:93
 msgid "Workflows"

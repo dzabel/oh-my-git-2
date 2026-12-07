@@ -1,7 +1,7 @@
 title = One merge too many
 title:de = Ein Merge zu viel
 cards = revert-merge
-achievements = REVERT
+achievements = REVERT REVERT_MERGE
 
 [description]
 
