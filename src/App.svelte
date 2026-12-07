@@ -17,6 +17,7 @@
     import {loadChapters, Level} from "./levels/level.ts"
     import {writeFile, PROFILE, LEVEL_ROOT} from "./levels/engine.ts"
     import gitconfig from "./levels/gitconfig?raw"
+    import {isBonusUnlocked} from "./progress.ts"
 
     let shell: LinuxBrowserShell
     let adventure: Adventure
@@ -40,7 +41,11 @@
     }
 
     function nextLevel() {
-        let levels = chapters.flatMap((c) => c.levels)
+        // Don't go to bonus levels that are still locked.
+        let unlocked = isBonusUnlocked(chapters)
+        let levels = chapters
+            .filter((c) => !c.bonus || unlocked)
+            .flatMap((c) => c.levels)
         let index = levels.findIndex((l) => l.id() === currentLevel?.id())
         if (index >= 0 && index + 1 < levels.length) {
             currentLevel = levels[index + 1]

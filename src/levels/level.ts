@@ -99,6 +99,9 @@ export class Chapter {
     constructor(
         public slug: string,
         public levels: Level[],
+        // Bonus chapters are listed in levels/bonus, and are only shown
+        // when all other levels are solved.
+        public bonus = false,
     ) {}
 }
 
@@ -196,9 +199,8 @@ function file(path: string): string {
     return text
 }
 
-// All chapters and levels, in the order of the "sequence" files.
-export function loadChapters(lang: string): Chapter[] {
-    return words(file("sequence").replace(/\n/g, " ")).map((chapter) => {
+function chaptersIn(sequence: string, lang: string, bonus: boolean) {
+    return words(file(sequence).replace(/\n/g, " ")).map((chapter) => {
         let slugs = words(file(`${chapter}/sequence`).replace(/\n/g, " "))
         return new Chapter(
             chapter,
@@ -206,6 +208,15 @@ export function loadChapters(lang: string): Chapter[] {
                 (slug) =>
                     new Level(chapter, slug, file(`${chapter}/${slug}`), lang),
             ),
+            bonus,
         )
     })
+}
+
+// All chapters and levels, in the order of the "sequence" files. The bonus
+// chapters come last.
+export function loadChapters(lang: string): Chapter[] {
+    return chaptersIn("sequence", lang, false).concat(
+        chaptersIn("bonus", lang, true),
+    )
 }

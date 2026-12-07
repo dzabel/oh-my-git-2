@@ -226,6 +226,8 @@ export enum CardID {
     BisectGood = "BisectGood",
     BisectBad = "BisectBad",
     BisectReset = "BisectReset",
+    BisectRun = "BisectRun",
+    BisectSkip = "BisectSkip",
     BranchNamed = "BranchNamed",
     TagNamed = "TagNamed",
 }
@@ -292,6 +294,9 @@ export const levelCards: Record<string, CardID> = {
     "bisect-start": CardID.BisectStart,
     "bisect-good": CardID.BisectGood,
     "bisect-bad": CardID.BisectBad,
+    "bisect-reset": CardID.BisectReset,
+    "bisect-run": CardID.BisectRun,
+    "bisect-skip": CardID.BisectSkip,
 }
 
 function allCards(): Record<CardID, Card> {
@@ -705,6 +710,18 @@ function allCards(): Record<CardID, Card> {
             0,
             gt`End the search, and go back to where you started.`,
             new Command("git bisect reset"),
+        ),
+        [CardID.BisectRun]: new CommandCard(
+            CardID.BisectRun,
+            0,
+            gt`Let a test script decide which commits are good or bad.`,
+            new Command("git bisect run sh FILE"),
+        ),
+        [CardID.BisectSkip]: new CommandCard(
+            CardID.BisectSkip,
+            0,
+            gt`Skip the current commit, if it can't be tested.`,
+            new Command("git bisect skip"),
         ),
         [CardID.BranchNamed]: new CommandCard(
             CardID.BranchNamed,

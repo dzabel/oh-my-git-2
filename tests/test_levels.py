@@ -251,8 +251,12 @@ def check_translations(name, config):
 
 def all_levels():
     levels = []
-    with open(os.path.join(LEVELS, "sequence")) as f:
-        chapters = [c.strip() for c in f if c.strip()]
+    chapters = []
+    # The bonus chapters are listed in their own file.
+    for sequence in ("sequence", "bonus"):
+        if os.path.exists(os.path.join(LEVELS, sequence)):
+            with open(os.path.join(LEVELS, sequence)) as f:
+                chapters += [c.strip() for c in f if c.strip()]
     for chapter in chapters:
         with open(os.path.join(LEVELS, chapter, "sequence")) as f:
             for level in f:

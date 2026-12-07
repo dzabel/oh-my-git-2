@@ -5,7 +5,13 @@
     import Credits from "./Credits.svelte"
     import {Chapter, Level} from "./levels/level.ts"
     import {getAchievements, loadUnlocked} from "./achievements.ts"
-    import {loadSolved, isMastered, chapterNames} from "./progress.ts"
+    import {
+        loadSolved,
+        isMastered,
+        chapterNames,
+        missingForBonus,
+        isBonusUnlocked,
+    } from "./progress.ts"
     const dispatch = createEventDispatcher()
 
     export let chapters: Chapter[]
@@ -32,8 +38,18 @@
     let showDiploma = false
 
     $: allMastered = chapters
-        .filter((c) => c.slug !== "sandbox")
+        .filter((c) => c.slug !== "sandbox" && !c.bonus)
         .every((c) => isMastered(c))
+
+    // The bonus chapters are shown when they are unlocked, otherwise there
+    // is a teaser with their names.
+    $: bonusUnlocked = isBonusUnlocked(chapters)
+    $: bonusChapters = chapters.filter((c) => c.bonus)
+    $: shownChapters = bonusUnlocked
+        ? chapters
+        : chapters.filter((c) => !c.bonus)
+    $: missing = missingForBonus(chapters, solved)
+    $: required = missingForBonus(chapters, {})
 
     function solvedCount(chapter: Chapter): number {
         return chapter.levels.filter((l) => solved[l.id()] !== undefined).length
@@ -59,7 +75,10 @@
                 {$t`You already unlocked the achievements of these levels, for example in the game. Play them to solve them.`}
             </p>
         {/if}
-        {#each chapters as chapter, c}
+        {#each shownChapters as chapter, c}
+            {#if chapter.bonus && !shownChapters[c - 1]?.bonus}
+                <h2 class="bonus-head">⭐ {$t`Bonus levels`}</h2>
+            {/if}
             <section class="chapter">
                 <div class="chapter-head">
                     <h2>
@@ -131,6 +150,31 @@
                 </div>
             </section>
         {/each}
+        {#if !bonusUnlocked && bonusChapters.length > 0}
+            <section class="chapter teaser">
+                <h2 class="bonus-head">⭐ {$t`Bonus levels`} 🔒</h2>
+                <div class="chapter-head">
+                    <p>
+                        {$t`Bonus levels for advanced players. Solve ${missing} more levels to unlock them.`}
+                    </p>
+                    <div class="bar">
+                        <div
+                            style="width: {(100 * (required - missing)) /
+                                required}%"
+                        ></div>
+                    </div>
+                </div>
+                <ul>
+                    {#each bonusChapters as chapter}
+                        <li>
+                            🔒 {chapterNames[chapter.slug]
+                                ? $t(chapterNames[chapter.slug])
+                                : chapter.slug}
+                        </li>
+                    {/each}
+                </ul>
+            </section>
+        {/if}
         <footer>
             <Credits /> ·
             <a
@@ -298,6 +342,32 @@
     }
     .legend .known-chip {
         margin: 0 0.4em 0 0;
+    }
+    .bonus-head {
+        max-width: 80rem;
+        margin: 2em auto 1em auto;
+        font-size: 1.5em;
+    }
+    .teaser {
+        color: var(--muted);
+    }
+    .teaser .bonus-head {
+        margin-top: 0;
+    }
+    .teaser p {
+        margin: 0;
+    }
+    .teaser ul {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75em;
+    }
+    .teaser li {
+        padding: 0.8em 1em;
+        border-radius: var(--radius);
+        background: var(--surface-2);
     }
     footer {
         max-width: 80rem;

@@ -1,0 +1,123 @@
+title = Let the machine search
+title:de = Lass die Maschine suchen
+cards = bisect-start bisect-bad bisect-good bisect-run bisect-reset switch-detach tag
+achievements = BISECT
+
+[description]
+
+Your robot used to greet everybody politely. Somewhere in the last 30 commits, it became grumpy.
+
+Luckily, there is a test: `sh test.sh` exits with 0 when the robot is friendly, and with 1 when it is grumpy. Instead of marking every commit as good or bad yourself, let Git run the test:
+
+    git bisect start
+    git bisect bad
+    git bisect good <first commit>
+    git bisect run sh test.sh
+
+Git prints "... is the first bad commit". Put the tag "first-bad" on that commit, and end the search with `git bisect reset`.
+---
+Tip: The first commit is the one at the very bottom of `git log --oneline`.
+---
+Tip: While the search is still running, the first bad commit is also called `refs/bisect/bad`. So `git tag first-bad refs/bisect/bad` works, too.
+
+[description:de]
+
+Dein Roboter hat früher alle höflich begrüßt. Irgendwo in den letzten 30 Commits ist er griesgrämig geworden.
+
+Zum Glück gibt es einen Test: `sh test.sh` endet mit 0, wenn der Roboter freundlich ist, und mit 1, wenn er griesgrämig ist. Statt jeden Commit selbst als gut oder schlecht zu markieren, lass Git den Test ausführen:
+
+    git bisect start
+    git bisect bad
+    git bisect good <erster Commit>
+    git bisect run sh test.sh
+
+Git meldet „... is the first bad commit“. Setz das Tag „first-bad“ auf diesen Commit und beende die Suche mit `git bisect reset`.
+---
+Tipp: Der erste Commit steht in `git log --oneline` ganz unten.
+---
+Tipp: Solange die Suche läuft, heißt der erste schlechte Commit auch `refs/bisect/bad`. Also geht auch `git tag first-bad refs/bisect/bad`.
+
+[cli]
+
+`git bisect run` works with every command: exit code 0 means good, 1 to 127 means bad (except 125, which means "can't test this commit").
+
+[cli:de]
+
+`git bisect run` funktioniert mit jedem Befehl: Exit-Code 0 heißt gut, 1 bis 127 heißt schlecht (außer 125, das heißt „diesen Commit kann ich nicht testen“).
+
+[setup]
+
+echo "Hello! Nice to meet you." > robot
+cat > test.sh <<'TEST'
+# Exits with 0 when the robot is friendly.
+grep -q "Nice to meet you" robot
+TEST
+git add .
+git commit -m "Build a friendly robot"
+
+for i in $(seq 2 30); do
+    echo "Upgrade $i" >> parts
+    if test $i -eq 19; then
+        echo "Go away." > robot
+    fi
+    git add .
+    git commit -m "Upgrade $i"
+    if test $i -eq 19; then
+        git rev-parse HEAD > .git/omg-expected-bad
+    fi
+done
+
+[setup:de]
+
+echo "Hallo! Schön, dich kennenzulernen." > robot
+cat > test.sh <<'TEST'
+# Endet mit 0, wenn der Roboter freundlich ist.
+grep -q "Schön, dich kennenzulernen" robot
+TEST
+git add .
+git commit -m "Einen freundlichen Roboter bauen"
+
+for i in $(seq 2 30); do
+    echo "Upgrade $i" >> parts
+    if test $i -eq 19; then
+        echo "Geh weg." > robot
+    fi
+    git add .
+    git commit -m "Upgrade $i"
+    if test $i -eq 19; then
+        git rev-parse HEAD > .git/omg-expected-bad
+    fi
+done
+
+[win]
+
+# Let Git run the test with git bisect run
+#de: Lass Git den Test mit git bisect run ausführen
+grep -Eq '^ *git +bisect +run' .git/omg-commands
+
+# Put the tag "first-bad" on the first bad commit
+#de: Setz das Tag „first-bad“ auf den ersten schlechten Commit
+test "$(git rev-parse first-bad)" = "$(cat .git/omg-expected-bad)"
+
+# End the search, and be back on main
+#de: Beende die Suche und sei wieder auf main
+test ! -f .git/BISECT_START
+test "$(git branch --show-current)" = main
+
+[congrats]
+
+The robot is friendly again – at least in your memories. Git tested a handful of commits for you, while you had a cup of tea.
+
+[congrats:de]
+
+Der Roboter ist wieder freundlich – zumindest in deiner Erinnerung. Git hat ein paar Commits für dich getestet, während du Tee getrunken hast.
+
+[solution]
+
+# In the game, typed commands are logged automatically.
+git bisect start
+git bisect bad
+git bisect good "$(git rev-list --max-parents=0 HEAD)"
+git bisect run sh test.sh && echo "git bisect run sh test.sh" >> .git/omg-commands
+git tag first-bad refs/bisect/bad
+git bisect reset

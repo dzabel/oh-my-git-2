@@ -3,6 +3,7 @@ import {Chapter} from "./levels/level.ts"
 import {loadUnlocked} from "./achievements.ts"
 
 const STORAGE_KEY = "omg.solved"
+const BONUS_KEY = "omg.bonus"
 
 // How a level was solved: only with the terminal, or also with cards.
 export type Solved = Record<string, "cli" | "cards">
@@ -45,6 +46,38 @@ export function isMastered(chapter: Chapter): boolean {
     )
 }
 
+// How many levels with goals (not in the sandbox or in bonus chapters) are
+// not solved yet.
+export function missingForBonus(chapters: Chapter[], solved: Solved): number {
+    return chapters
+        .filter((chapter) => !chapter.bonus)
+        .flatMap((chapter) => chapter.levels)
+        .filter((level) => level.solution !== "")
+        .filter((level) => solved[level.id()] === undefined).length
+}
+
+// The bonus chapters are unlocked when all other levels are solved. They stay
+// unlocked, even when new levels are added later. "?bonus" in the URL shows
+// them without unlocking them, for testing.
+export function isBonusUnlocked(chapters: Chapter[]): boolean {
+    if (new URLSearchParams(location.search).has("bonus")) {
+        return true
+    }
+    try {
+        if (localStorage.getItem(BONUS_KEY) === "unlocked") {
+            return true
+        }
+        if (missingForBonus(chapters, loadSolved()) === 0) {
+            localStorage.setItem(BONUS_KEY, "unlocked")
+            return true
+        }
+    } catch (_) {
+        // Storage might be unavailable (private mode), that's fine.
+        return missingForBonus(chapters, loadSolved()) === 0
+    }
+    return false
+}
+
 export const chapterNames: Record<string, string> = {
     intro: msg`Introduction`,
     files: msg`Files`,
@@ -59,4 +92,7 @@ export const chapterNames: Record<string, string> = {
     stash: msg`Stash`,
     tags: msg`Tags`,
     sandbox: msg`Sandbox`,
+    detective: msg`Detective work`,
+    "history-surgery": msg`History surgery`,
+    "pro-tools": msg`Pro tools`,
 }
