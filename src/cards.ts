@@ -228,6 +228,11 @@ export enum CardID {
     BisectReset = "BisectReset",
     BisectRun = "BisectRun",
     BisectSkip = "BisectSkip",
+    CommitFixup = "CommitFixup",
+    RebaseAutosquash = "RebaseAutosquash",
+    RebaseOnto = "RebaseOnto",
+    CherryPickX = "CherryPickX",
+    RevertMerge = "RevertMerge",
     BranchNamed = "BranchNamed",
     TagNamed = "TagNamed",
 }
@@ -297,6 +302,11 @@ export const levelCards: Record<string, CardID> = {
     "bisect-reset": CardID.BisectReset,
     "bisect-run": CardID.BisectRun,
     "bisect-skip": CardID.BisectSkip,
+    "commit-fixup": CardID.CommitFixup,
+    "rebase-autosquash": CardID.RebaseAutosquash,
+    "rebase-onto": CardID.RebaseOnto,
+    "cherry-pick-x": CardID.CherryPickX,
+    "revert-merge": CardID.RevertMerge,
 }
 
 function allCards(): Record<CardID, Card> {
@@ -722,6 +732,36 @@ function allCards(): Record<CardID, Card> {
             0,
             gt`Skip the current commit, if it can't be tested.`,
             new Command("git bisect skip"),
+        ),
+        [CardID.CommitFixup]: new CommandCard(
+            CardID.CommitFixup,
+            0,
+            gt`Commit the changes in the index as a fix for an older commit.`,
+            new Command("git commit --fixup REF"),
+        ),
+        [CardID.RebaseAutosquash]: new CommandCard(
+            CardID.RebaseAutosquash,
+            0,
+            gt`Rebase interactively, and squash all fixup commits into the commits they fix.`,
+            new Command("git rebase -i --autosquash REF"),
+        ),
+        [CardID.RebaseOnto]: new CommandCard(
+            CardID.RebaseOnto,
+            0,
+            gt`Copy the commits between two refs on top of another commit: --onto NEW OLD BRANCH.`,
+            new Command("git rebase --onto REF REF REF"),
+        ),
+        [CardID.CherryPickX]: new CommandCard(
+            CardID.CherryPickX,
+            0,
+            gt`Copy the changes of a commit on top of HEAD, and note where they came from.`,
+            new Command("git cherry-pick -x REF"),
+        ),
+        [CardID.RevertMerge]: new CommandCard(
+            CardID.RevertMerge,
+            0,
+            gt`Make a new commit that undoes a merge, and keeps its first parent.`,
+            new Command("git revert --no-edit -m 1 REF"),
         ),
         [CardID.BranchNamed]: new CommandCard(
             CardID.BranchNamed,

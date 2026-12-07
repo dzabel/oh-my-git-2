@@ -1,0 +1,88 @@
+title = One merge too many
+title:de = Ein Merge zu viel
+cards = revert-merge
+achievements = REVERT
+
+[description]
+
+You merged the branch "paint" into "main" – and now the whole house is pink! The others already pulled "main", so you can't just reset it. Undo the merge with a new commit instead.
+
+A merge has two parents, so you have to tell `git revert` which side to keep. Parent 1 is the branch you merged into, "main":
+
+    git revert -m 1 <merge commit>
+---
+Tip: The merge commit is the one with two parents. `git log --oneline --graph` shows it.
+---
+Tip: Careful: if you want to merge "paint" again later, Git thinks its commits are already merged. Then you first have to revert the revert!
+
+[description:de]
+
+Du hast den Branch „paint“ in „main“ gemergt – und jetzt ist das ganze Haus pink! Die anderen haben „main“ schon gepullt, also kannst du es nicht einfach zurücksetzen. Mach den Merge stattdessen mit einem neuen Commit rückgängig.
+
+Ein Merge hat zwei Eltern, also musst du `git revert` sagen, welche Seite bleiben soll. Elternteil 1 ist der Branch, in den du gemergt hast, „main“:
+
+    git revert -m 1 <Merge-Commit>
+---
+Tipp: Der Merge-Commit ist der mit zwei Eltern. `git log --oneline --graph` zeigt ihn.
+---
+Tipp: Vorsicht: Wenn du „paint“ später noch einmal mergen willst, denkt Git, dass seine Commits schon gemergt sind. Dann musst du zuerst den Revert rückgängig machen!
+
+[setup]
+
+echo "The walls are white." > walls
+echo "The roof is red." > roof
+git add .
+git commit -q -m "Build a house"
+git switch -q -c paint
+echo "The walls are pink." > walls
+git commit -q -am "Paint the walls"
+echo "The roof is pink." > roof
+git commit -q -am "Paint the roof"
+git switch -q main
+echo "A garden" > garden
+git add .
+git commit -q -m "Plant a garden"
+git rev-parse HEAD^{tree} > .git/omg-expected-tree
+git merge -q --no-ff -m "Merge branch 'paint'" paint
+git rev-parse HEAD > .git/omg-expected-merge
+
+[setup:de]
+
+echo "Die Wände sind weiß." > walls
+echo "Das Dach ist rot." > roof
+git add .
+git commit -q -m "Ein Haus bauen"
+git switch -q -c paint
+echo "Die Wände sind pink." > walls
+git commit -q -am "Die Wände streichen"
+echo "Das Dach ist pink." > roof
+git commit -q -am "Das Dach streichen"
+git switch -q main
+echo "Ein Garten" > garden
+git add .
+git commit -q -m "Einen Garten anlegen"
+git rev-parse HEAD^{tree} > .git/omg-expected-tree
+git merge -q --no-ff -m "Merge branch 'paint'" paint
+git rev-parse HEAD > .git/omg-expected-merge
+
+[win]
+
+# The house on main looks like before the merge
+#de: Das Haus auf main sieht aus wie vor dem Merge
+test "$(git rev-parse main^{tree})" = "$(cat .git/omg-expected-tree)"
+
+# The merge is still in the history of main
+#de: Der Merge ist noch in der Geschichte von main
+git merge-base --is-ancestor "$(cat .git/omg-expected-merge)" main
+
+[congrats]
+
+White walls again! And everybody who pulls "main" gets the revert, without any history being rewritten.
+
+[congrats:de]
+
+Wieder weiße Wände! Und alle, die „main“ pullen, bekommen den Revert, ohne dass Geschichte umgeschrieben wird.
+
+[solution]
+
+git revert --no-edit -m 1 main

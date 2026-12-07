@@ -1,0 +1,115 @@
+title = One commit, two ideas
+title:de = Ein Commit, zwei Ideen
+cards = rebase-interactive reset add commit rebase-continue
+achievements = INTERACTIVE_REBASE
+
+[description]
+
+The commit "Both together" changes two files that have nothing to do with each other. Split it into two commits: first the change to file1, then the change to file2.
+
+Start an interactive rebase on the first commit:
+
+    git rebase -i <first commit>
+
+In the editor, change `pick` to `edit` in the line of "Both together", save and close it. Git stops right after this commit. Now undo the commit, but keep its changes:
+
+    git reset HEAD^
+
+Then add and commit file1, add and commit file2, and continue with `git rebase --continue`.
+---
+Tip: The editor is nano. Save with Ctrl+O and Enter, then close it with Ctrl+X.
+---
+Tip: `git status` shows you where you are during the rebase.
+
+[description:de]
+
+Der Commit „Beide zusammen“ ändert zwei Dateien, die nichts miteinander zu tun haben. Teil ihn in zwei Commits auf: zuerst die Änderung an file1, dann die Änderung an file2.
+
+Starte ein interaktives Rebase auf dem ersten Commit:
+
+    git rebase -i <erster Commit>
+
+Ändere im Editor in der Zeile von „Beide zusammen“ `pick` zu `edit`, speichere und schließe ihn. Git hält direkt nach diesem Commit an. Mach den Commit jetzt rückgängig, aber behalte seine Änderungen:
+
+    git reset HEAD^
+
+Dann füge file1 hinzu und committe, füge file2 hinzu und committe, und mach mit `git rebase --continue` weiter.
+---
+Tipp: Der Editor ist nano. Speichern mit Strg+O und Enter, schließen mit Strg+X.
+---
+Tipp: `git status` zeigt dir während des Rebase, wo du gerade bist.
+
+[cli]
+
+`git add -p` lets you pick single changes inside one file, if both ideas are in the same file.
+
+[cli:de]
+
+Mit `git add -p` kannst du einzelne Änderungen innerhalb einer Datei auswählen, falls beide Ideen in derselben Datei stecken.
+
+[setup]
+
+echo "something" > file1
+echo "something else" > file2
+git add .
+git commit -q -m "Initial commit"
+echo "this should happen first" >> file1
+echo "and this should happen after that" >> file2
+git commit -q -am "Both together"
+echo "this is some other change" >> file1
+echo "this is some other change" >> file2
+git commit -q -am "Something else"
+
+[setup:de]
+
+echo "etwas" > file1
+echo "etwas anderes" > file2
+git add .
+git commit -q -m "Erster Commit"
+echo "das soll zuerst passieren" >> file1
+echo "und das danach" >> file2
+git commit -q -am "Beide zusammen"
+echo "eine andere Änderung" >> file1
+echo "eine andere Änderung" >> file2
+git commit -q -am "Etwas anderes"
+
+[win]
+
+# The third commit from the end changes only file1
+#de: Der drittletzte Commit ändert nur file1
+test "$(git diff-tree --no-commit-id --name-only -r main~2)" = "file1"
+
+# The second commit from the end changes only file2
+#de: Der vorletzte Commit ändert nur file2
+test "$(git diff-tree --no-commit-id --name-only -r main~1)" = "file2"
+
+# The rebase is finished, and nothing is lost
+#de: Das Rebase ist fertig, und nichts ist verloren gegangen
+test "$(git rev-list --count main)" -eq 4
+test ! -d .git/rebase-merge
+test -z "$(git status --porcelain)"
+
+[congrats]
+
+Two small commits are easier to understand, review and revert than one big one.
+
+[congrats:de]
+
+Zwei kleine Commits sind leichter zu verstehen, zu prüfen und rückgängig zu machen als ein großer.
+
+[solution]
+
+# Mark the second commit with "edit" in the todo list.
+cat > ../edit-todo <<'TODO'
+#!/bin/sh
+sed "1s/^pick/edit/" "$1" > "$1.new"
+mv "$1.new" "$1"
+TODO
+chmod +x ../edit-todo
+GIT_SEQUENCE_EDITOR=../edit-todo git rebase -i "$(git rev-list --max-parents=0 HEAD)"
+git reset -q HEAD^
+git add file1
+git commit -q -m "Change file1"
+git add file2
+git commit -q -m "Change file2"
+git -c core.editor=true rebase --continue

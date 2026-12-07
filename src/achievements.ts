@@ -566,8 +566,12 @@ export function getAchievements() {
         REVERT: new Achievement(
             msg`Undo a commit with a new commit (revert)`,
             (b: Repository, a: Repository) => {
-                return newCommits(b, a).filter((c) =>
-                    c.message.startsWith("This reverts commit"),
+                // The message is the last line of the commit message. When a
+                // merge is reverted, it's "changes made to <commit>.".
+                return newCommits(b, a).filter(
+                    (c) =>
+                        c.message.startsWith("This reverts commit") ||
+                        c.message.startsWith("changes made to "),
                 ).length
             },
             [CardID.Revert],

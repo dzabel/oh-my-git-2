@@ -1,0 +1,115 @@
+title = Clean up before you push
+title:de = Aufräumen vor dem Push
+cards = add commit-fixup rebase-autosquash
+achievements = INTERACTIVE_REBASE
+
+[description]
+
+You're writing a poem. A colleague already found a mistake in the first line and committed a fix as "fixup! Line 1". And you just fixed a typo in the second line, but didn't commit it yet.
+
+Before you share the poem, every fix should become part of the commit it fixes. Nobody needs to see the typos!
+
+First, commit your fix as a fixup of the commit "Line 2":
+
+    git add poem
+    git commit --fixup <commit>
+
+Then let Git sort and squash all fixups automatically:
+
+    git rebase -i --autosquash <first commit>
+
+An editor opens with the plan. The fixups are already in the right place, so just save and close it.
+---
+Tip: The editor is nano. Save with Ctrl+O and Enter, then close it with Ctrl+X.
+---
+Tip: `HEAD~2` is two commits before the last one. Here, that's "Line 2".
+
+[description:de]
+
+Du schreibst ein Gedicht. Eine Kollegin hat schon einen Fehler in der ersten Zeile gefunden und eine Korrektur als „fixup! Zeile 1“ committet. Und du hast gerade einen Tippfehler in der zweiten Zeile korrigiert, aber noch nicht committet.
+
+Bevor du das Gedicht teilst, soll jede Korrektur Teil des Commits werden, den sie korrigiert. Die Tippfehler muss niemand sehen!
+
+Committe zuerst deine Korrektur als Fixup des Commits „Zeile 2“:
+
+    git add poem
+    git commit --fixup <Commit>
+
+Dann lass Git alle Fixups automatisch einsortieren und zusammenfassen:
+
+    git rebase -i --autosquash <erster Commit>
+
+Ein Editor öffnet sich mit dem Plan. Die Fixups stehen schon an der richtigen Stelle, also speichere einfach und schließe ihn.
+---
+Tipp: Der Editor ist nano. Speichern mit Strg+O und Enter, schließen mit Strg+X.
+---
+Tipp: `HEAD~2` ist zwei Commits vor dem letzten. Hier ist das „Zeile 2“.
+
+[cli]
+
+With `git config --global rebase.autoSquash true`, every interactive rebase sorts fixups automatically.
+
+[cli:de]
+
+Mit `git config --global rebase.autoSquash true` sortiert jedes interaktive Rebase Fixups automatisch ein.
+
+[setup]
+
+echo "A poem" > poem
+git add poem
+git commit -q -m "Start a poem"
+printf "Roses are rad,\n\n" >> poem
+git commit -q -am "Line 1"
+printf "Violets are bleu,\n\n" >> poem
+git commit -q -am "Line 2"
+sed "s/rad,/red,/" poem > poem.new && mv poem.new poem
+git commit -q -am "fixup! Line 1"
+printf "Git is great,\n\n" >> poem
+git commit -q -am "Line 3"
+sed "s/bleu,/blue,/" poem > poem.new && mv poem.new poem
+cat poem > .git/omg-expected-poem
+
+[setup:de]
+
+echo "Ein Gedicht" > poem
+git add poem
+git commit -q -m "Ein Gedicht anfangen"
+printf "Rosen sind rott,\n\n" >> poem
+git commit -q -am "Zeile 1"
+printf "Veilchen sind blao,\n\n" >> poem
+git commit -q -am "Zeile 2"
+sed "s/rott,/rot,/" poem > poem.new && mv poem.new poem
+git commit -q -am "fixup! Zeile 1"
+printf "Git ist toll,\n\n" >> poem
+git commit -q -am "Zeile 3"
+sed "s/blao,/blau,/" poem > poem.new && mv poem.new poem
+cat poem > .git/omg-expected-poem
+
+[win]
+
+# Have no "fixup!" commits left on main
+#de: Auf main gibt es keine „fixup!“-Commits mehr
+test -z "$(git log --format=%s main | grep '^fixup!')"
+
+# Keep exactly four commits
+#de: Behalte genau vier Commits
+test "$(git rev-list --count main)" -eq 4
+
+# The poem in the last commit has all fixes, and nothing is left uncommitted
+#de: Das Gedicht im letzten Commit hat alle Korrekturen, und nichts ist mehr uncommittet
+test "$(git show main:poem)" = "$(cat .git/omg-expected-poem)"
+test -z "$(git status --porcelain)"
+
+[congrats]
+
+A clean history, and nobody will ever know about the "rad roses". Use `git commit --fixup` whenever you notice a mistake in an older commit.
+
+[congrats:de]
+
+Eine saubere Geschichte, und niemand wird je von den „rotten Rosen“ erfahren. Nimm `git commit --fixup`, wann immer du einen Fehler in einem älteren Commit bemerkst.
+
+[solution]
+
+git add poem
+git commit -q --fixup HEAD~2
+git rebase -i --autosquash "$(git rev-list --max-parents=0 HEAD)"

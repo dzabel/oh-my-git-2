@@ -1,0 +1,90 @@
+title = Backport a hotfix
+title:de = Einen Hotfix zurückportieren
+cards = switch cherry-pick-x
+
+[description]
+
+Version 1 of your boat is out there, on the branch "release-1". On "main", you're already building new features. And in between, you fixed a leak!
+
+The customers of version 1 need the fix, but not the new features. Copy only the fix to "release-1":
+
+    git switch release-1
+    git cherry-pick -x <commit>
+
+The `-x` adds a line "(cherry picked from commit ...)" to the message, so everybody can see where the fix came from.
+---
+Tip: `git log --oneline main` shows the commits on main. Which one is the fix?
+---
+Tip: Afterwards, `git cherry release-1 main` marks commits that are already on release-1 with "-".
+
+[description:de]
+
+Version 1 deines Boots ist draußen, auf dem Branch „release-1“. Auf „main“ baust du schon neue Funktionen. Und zwischendurch hast du ein Leck repariert!
+
+Die Kundschaft von Version 1 braucht die Reparatur, aber nicht die neuen Funktionen. Kopiere nur die Reparatur nach „release-1“:
+
+    git switch release-1
+    git cherry-pick -x <Commit>
+
+Das `-x` hängt eine Zeile „(cherry picked from commit ...)“ an die Nachricht, damit alle sehen, woher die Reparatur kommt.
+---
+Tipp: `git log --oneline main` zeigt die Commits auf main. Welcher ist die Reparatur?
+---
+Tipp: Danach markiert `git cherry release-1 main` die Commits, die schon auf release-1 sind, mit „-“.
+
+[setup]
+
+echo "A boat" > boat
+echo "There is a small leak." > hull
+git add .
+git commit -q -m "Build a boat"
+git branch release-1
+echo "A sail" > sail
+git add .
+git commit -q -m "Add a sail"
+echo "The hull is tight." > hull
+git commit -q -am "Fix the leak"
+echo "A motor" > motor
+git add .
+git commit -q -m "Add a motor"
+
+[setup:de]
+
+echo "Ein Boot" > boat
+echo "Es gibt ein kleines Leck." > hull
+git add .
+git commit -q -m "Ein Boot bauen"
+git branch release-1
+echo "Ein Segel" > sail
+git add .
+git commit -q -m "Ein Segel ergänzen"
+echo "Der Rumpf ist dicht." > hull
+git commit -q -am "Das Leck reparieren"
+echo "Ein Motor" > motor
+git add .
+git commit -q -m "Einen Motor ergänzen"
+
+[win]
+
+# "release-1" has the fix, with a note where it came from
+#de: „release-1“ hat die Reparatur, mit einem Hinweis, woher sie kommt
+test "$(git rev-list --count main..release-1)" -eq 1
+git log -1 --format=%B release-1 | grep -q "cherry picked from commit"
+test "$(git cherry release-1 main | grep -c '^-')" -eq 1
+
+# "release-1" has none of the new features
+#de: „release-1“ hat keine der neuen Funktionen
+test -z "$(git ls-tree --name-only release-1 sail motor)"
+
+[congrats]
+
+The old boat doesn't leak anymore, and its customers don't have to learn how to use a motor.
+
+[congrats:de]
+
+Das alte Boot leckt nicht mehr, und seine Kundschaft muss nicht lernen, wie man einen Motor bedient.
+
+[solution]
+
+git switch -q release-1
+git cherry-pick -x main~1

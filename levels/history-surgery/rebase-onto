@@ -1,0 +1,98 @@
+title = Branched off the wrong branch
+title:de = Vom falschen Branch abgezweigt
+cards = rebase-onto
+achievements = REBASE
+
+[description]
+
+Oops! You started the branch "feature" while you were on "experiment", not on "main". Now "feature" contains the experimental rocket, which isn't ready yet.
+
+Move only your own two commits from "feature" onto "main":
+
+    git rebase --onto main experiment feature
+
+This means: take the commits that are on "feature" but not on "experiment", and copy them on top of "main".
+---
+Tip: Look at the graph. The two commits about the garden belong to "feature", the rocket commits belong to "experiment".
+
+[description:de]
+
+Hoppla! Du hast den Branch „feature“ angefangen, als du auf „experiment“ warst, nicht auf „main“. Jetzt enthält „feature“ die experimentelle Rakete, die noch nicht fertig ist.
+
+Verschiebe nur deine eigenen zwei Commits von „feature“ auf „main“:
+
+    git rebase --onto main experiment feature
+
+Das heißt: Nimm die Commits, die auf „feature“ sind, aber nicht auf „experiment“, und kopiere sie oben auf „main“.
+---
+Tipp: Schau dir den Graphen an. Die zwei Commits zum Garten gehören zu „feature“, die Raketen-Commits zu „experiment“.
+
+[setup]
+
+echo "A small house" > house
+git add .
+git commit -q -m "Build a house"
+git switch -q -c experiment
+echo "A rocket, not working yet" > rocket
+git add .
+git commit -q -m "Start a rocket"
+echo "Still not working" >> rocket
+git commit -q -am "Try to fix the rocket"
+git switch -q -c feature
+echo "Flowers" > garden
+git add .
+git commit -q -m "Plant flowers"
+echo "Trees" >> garden
+git commit -q -am "Plant trees"
+git switch -q main
+echo "A small house with a door" > house
+git commit -q -am "Add a door"
+
+[setup:de]
+
+echo "Ein kleines Haus" > house
+git add .
+git commit -q -m "Ein Haus bauen"
+git switch -q -c experiment
+echo "Eine Rakete, funktioniert noch nicht" > rocket
+git add .
+git commit -q -m "Eine Rakete anfangen"
+echo "Funktioniert immer noch nicht" >> rocket
+git commit -q -am "Versuchen, die Rakete zu reparieren"
+git switch -q -c feature
+echo "Blumen" > garden
+git add .
+git commit -q -m "Blumen pflanzen"
+echo "Bäume" >> garden
+git commit -q -am "Bäume pflanzen"
+git switch -q main
+echo "Ein kleines Haus mit Tür" > house
+git commit -q -am "Eine Tür einbauen"
+
+[win]
+
+# "feature" starts at the newest commit of "main"
+#de: „feature“ beginnt beim neuesten Commit von „main“
+git merge-base --is-ancestor main feature
+
+# "feature" has only your two garden commits on top of "main"
+#de: „feature“ hat nur deine zwei Garten-Commits über „main“
+test "$(git rev-list --count main..feature)" -eq 2
+test -z "$(git ls-tree --name-only feature rocket)"
+test -n "$(git ls-tree --name-only feature garden)"
+
+# "experiment" is still there for later
+#de: „experiment“ ist für später noch da
+test -n "$(git ls-tree --name-only experiment rocket)"
+
+[congrats]
+
+The rocket can wait on its own branch, and your garden is ready to be merged.
+
+[congrats:de]
+
+Die Rakete kann auf ihrem eigenen Branch warten, und dein Garten ist bereit zum Mergen.
+
+[solution]
+
+git rebase --onto main experiment feature
