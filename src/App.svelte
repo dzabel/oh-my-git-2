@@ -192,7 +192,7 @@
             {:else if adventure.state instanceof Adventure}
                 <Path {adventure} />
             {:else if adventure.state instanceof Win}
-                <WinSvelte {adventure} />
+                <WinSvelte />
             {/if}
         {:else}
             Starting game...
