@@ -37,12 +37,18 @@ ingress:
   # controller), or the game is only served over HTTP. Empty: no tls section.
   tlsSecretName: ""
 
+# nginx runs with one worker and only serves files. It needs about 5 MiB
+# itself, but the send buffers and the file cache for the 30 MB state of the
+# VM count, too: 64 MiB were enough for 50 downloads at the same time, 32 MiB
+# not for 20. The memory limit is the same as the request, so the pod is
+# never killed because the node runs out of memory.
 resources:
   requests:
     cpu: 10m
-    memory: 32Mi
+    memory: 64Mi
   limits:
-    memory: 128Mi
+    cpu: 50m
+    memory: 64Mi
 
 autoscaling:
   enabled: false

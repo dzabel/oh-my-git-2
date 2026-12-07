@@ -16,4 +16,10 @@ else
 fi
 mkdir -p /tmp/oh-my-git
 echo "{\"language\": \"${GAME_LANG}\", \"devMode\": ${DEV_MODE}}" > /tmp/oh-my-git/config.json
-exec nginx -g "daemon off;"
+# nginx starts one worker per CPU of the node by default, which can be many
+# more than the CPU and memory limits of the pod allow. One is enough for a
+# static website. The configuration of the image can't be changed when it is
+# built (see the Dockerfile), so a copy is used.
+sed 's/^worker_processes .*/worker_processes 1;/' /etc/nginx/nginx.conf \
+    > /tmp/oh-my-git/nginx.conf
+exec nginx -c /tmp/oh-my-git/nginx.conf -g "daemon off;"
