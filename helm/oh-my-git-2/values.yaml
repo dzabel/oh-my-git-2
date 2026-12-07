@@ -26,8 +26,9 @@ ingress:
   annotations:
     # On OpenShift: TLS at the router, with its default certificate.
     route.openshift.io/termination: edge
-  # Name of a TLS secret for the host, for ingress controllers that need one.
-  # Empty: no tls section.
+  # Name of a TLS secret for the host. Outside of OpenShift the annotation
+  # above does nothing, so set this (or a default certificate of the ingress
+  # controller), or the game is only served over HTTP. Empty: no tls section.
   tlsSecretName: ""
 
 resources:

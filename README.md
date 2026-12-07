@@ -22,6 +22,8 @@ Behind a proxy that inspects TLS, pass its CA certificates: `CA_CERTS=ca.pem vm/
 
 `seabios.bin` and `vgabios.bin` are the BIOS files from the [v86 repository](https://github.com/copy/v86/tree/master/bios) (git blobs `8c9ab8ff` and `bd393e2b`).
 
+How the VM is checked for known CVEs, and what remains, is described in [docs/security.md](docs/security.md).
+
 For newer versions of the packages, raise `BUILDROOT_VERSION` and `BUILDROOT_SHA256` in [vm/Dockerfile](vm/Dockerfile) (from the signed `buildroot-<version>.tar.xz.sign`).
 
 ## Container
