@@ -82,8 +82,8 @@ msgstr "Add files to the index"
 #~ msgstr "Added a {0} to your hand."
 
 #: src/Win.svelte:30
-msgid "Advanced Git magic"
-msgstr "Advanced Git magic"
+#~ msgid "Advanced Git magic"
+#~ msgstr "Advanced Git magic"
 
 #: src/cards.ts:320
 msgid "Append a random string to a file in the working directory."
@@ -114,21 +114,25 @@ msgid "Bisect"
 msgstr "Bisect"
 
 #: src/Win.svelte:36
-msgid "bleeptrack & blinry"
-msgstr "bleeptrack & blinry"
+#~ msgid "bleeptrack & blinry"
+#~ msgstr "bleeptrack & blinry"
 
 #: src/cards.ts:524
 #~ msgid "Blob Eater"
 #~ msgstr "Blob Eater"
 
-#: src/LevelSelect.svelte:80
-#: src/LevelSelect.svelte:155
+#: src/LevelSelect.svelte:87
+#: src/LevelSelect.svelte:162
 msgid "Bonus levels"
 msgstr "Bonus levels"
 
-#: src/LevelSelect.svelte:158
+#: src/LevelSelect.svelte:165
 msgid "Bonus levels for advanced players. Solve {0} more levels to unlock them."
 msgstr "Bonus levels for advanced players. Solve {0} more levels to unlock them."
+
+#: src/Win.svelte:39
+msgid "Bonus: Advanced Git techniques"
+msgstr "Bonus: Advanced Git techniques"
 
 #: src/cards.ts:643
 #~ msgid "Branch"
@@ -137,6 +141,10 @@ msgstr "Bonus levels for advanced players. Solve {0} more levels to unlock them.
 #: src/progress.ts:84
 msgid "Branches"
 msgstr "Branches"
+
+#: src/Win.svelte:31
+msgid "Branching and merging"
+msgstr "Branching and merging"
 
 #: src/Credits.svelte:13
 msgid "by"
@@ -154,7 +162,7 @@ msgstr "Change the order of commits with an interactive rebase"
 msgid "Changing the past"
 msgstr "Changing the past"
 
-#: src/LevelSelect.svelte:89
+#: src/LevelSelect.svelte:96
 msgid "Chapter mastered"
 msgstr "Chapter mastered"
 
@@ -167,8 +175,8 @@ msgid "Clean up branches that are gone on the remote"
 msgstr "Clean up branches that are gone on the remote"
 
 #: src/Win.svelte:29
-msgid "Cleaning up after yourself"
-msgstr "Cleaning up after yourself"
+#~ msgid "Cleaning up after yourself"
+#~ msgstr "Cleaning up after yourself"
 
 #: src/achievements.ts:457
 msgid "Clone a repository"
@@ -357,14 +365,18 @@ msgid "Create tags on different commits"
 msgstr "Create tags on different commits"
 
 #: src/Win.svelte:26
-msgid "Creating and cloning repositories"
-msgstr "Creating and cloning repositories"
+#~ msgid "Creating and cloning repositories"
+#~ msgstr "Creating and cloning repositories"
+
+#: src/Win.svelte:30
+msgid "Creating repositories and commits"
+msgstr "Creating repositories and commits"
 
 #: src/About.svelte:22
 msgid "Credits"
 msgstr "Credits"
 
-#: src/Win.svelte:37
+#: src/Win.svelte:46
 msgid "Date: {0}"
 msgstr "Date: {0}"
 
@@ -409,8 +421,8 @@ msgstr "Detach your HEAD (from a non-detached state)"
 #~ msgstr "Detached Head"
 
 #: src/Win.svelte:27
-msgid "Detaching HEADs"
-msgstr "Detaching HEADs"
+#~ msgid "Detaching HEADs"
+#~ msgstr "Detaching HEADs"
 
 #: src/progress.ts:95
 msgid "Detective work"
@@ -492,7 +504,11 @@ msgstr "Files"
 msgid "Find a bad commit with git bisect"
 msgstr "Find a bad commit with git bisect"
 
-#: src/Win.svelte:24
+#: src/Win.svelte:35
+msgid "Finding bugs with bisect, and tagging releases"
+msgstr "Finding bugs with bisect, and tagging releases"
+
+#: src/Win.svelte:28
 msgid "For mastering the following skills:"
 msgstr "For mastering the following skills:"
 
@@ -532,7 +548,7 @@ msgstr "Get the new commits from the remote, and merge them into the current bra
 msgid "Get the new commits, and remove remote branches that were deleted on the remote."
 msgstr "Get the new commits, and remove remote branches that were deleted on the remote."
 
-#: src/Win.svelte:16
+#: src/Win.svelte:20
 msgid "Git Diploma"
 msgstr "Git Diploma"
 
@@ -540,6 +556,10 @@ msgstr "Git Diploma"
 #: src/Menu.svelte:16
 msgid "Git Time Travel"
 msgstr "Git Time Travel"
+
+#: src/Win.svelte:21
+msgid "Git Time Travel completed!"
+msgstr "Git Time Travel completed!"
 
 #: src/cards.ts:417
 #~ msgid "give all allies +{0}/{1}"
@@ -650,7 +670,7 @@ msgstr "Levels"
 #~ msgstr "Library"
 
 #: src/About.svelte:38
-#: src/LevelSelect.svelte:185
+#: src/LevelSelect.svelte:192
 msgid "License"
 msgstr "License"
 
@@ -771,8 +791,8 @@ msgstr "Next level"
 #~ msgstr "Not enough energy to play {0}."
 
 #: src/Win.svelte:17
-msgid "On completing Oh My Git 2.0!"
-msgstr "On completing Oh My Git 2.0!"
+#~ msgid "On completing Oh My Git 2.0!"
+#~ msgstr "On completing Oh My Git 2.0!"
 
 #: src/achievements.ts:520
 msgid "Overwrite a remote branch safely, with --force-with-lease"
@@ -782,7 +802,7 @@ msgstr "Overwrite a remote branch safely, with --force-with-lease"
 msgid "Overwrite the branch on the remote - but only if nobody else changed it in the meantime."
 msgstr "Overwrite the branch on the remote - but only if nobody else changed it in the meantime."
 
-#: src/LevelSelect.svelte:118
+#: src/LevelSelect.svelte:125
 msgid "Partly known"
 msgstr "Partly known"
 
@@ -802,11 +822,11 @@ msgstr "Played {0}."
 #~ msgid "Pop stash"
 #~ msgstr "Pop stash"
 
-#: src/Win.svelte:21
+#: src/Win.svelte:25
 msgid "Presented to:"
 msgstr "Presented to:"
 
-#: src/Win.svelte:40
+#: src/Win.svelte:63
 msgid "Print"
 msgstr "Print"
 
@@ -838,7 +858,7 @@ msgstr "Rebase a branch"
 msgid "Rebase interactively: reorder, change or drop commits in an editor."
 msgstr "Rebase interactively: reorder, change or drop commits in an editor."
 
-#: src/Win.svelte:28
+#: src/Win.svelte:33
 msgid "Rebasing and cherry-picking"
 msgstr "Rebasing and cherry-picking"
 
@@ -1009,7 +1029,7 @@ msgstr "Show the text"
 msgid "Show where HEAD has been before. Helps to find lost commits."
 msgstr "Show where HEAD has been before. Helps to find lost commits."
 
-#: src/LevelSelect.svelte:69
+#: src/LevelSelect.svelte:76
 msgid "Show your Git diploma"
 msgstr "Show your Git diploma"
 
@@ -1018,8 +1038,8 @@ msgstr "Show your Git diploma"
 #~ msgstr "Shuffled discard pile into draw pile."
 
 #: src/Win.svelte:36
-msgid "Signed: {0}"
-msgstr "Signed: {0}"
+#~ msgid "Signed: {0}"
+#~ msgstr "Signed: {0}"
 
 #: src/Decision.svelte:18
 msgid "Skip"
@@ -1033,11 +1053,11 @@ msgstr "Skip the current commit, if it can't be tested."
 msgid "Smaller"
 msgstr "Smaller"
 
-#: src/LevelSelect.svelte:146
+#: src/LevelSelect.svelte:153
 msgid "Solved"
 msgstr "Solved"
 
-#: src/LevelSelect.svelte:141
+#: src/LevelSelect.svelte:148
 msgid "Solved without cards"
 msgstr "Solved without cards"
 
@@ -1153,6 +1173,10 @@ msgstr "Turn stashed changes into a branch"
 msgid "Undo a commit with a new commit (revert)"
 msgstr "Undo a commit with a new commit (revert)"
 
+#: src/Win.svelte:34
+msgid "Undoing mistakes and stashing changes"
+msgstr "Undoing mistakes and stashing changes"
+
 #: src/StateIndicator.svelte:41
 msgid "Unknown placeholder"
 msgstr "Unknown placeholder"
@@ -1185,11 +1209,15 @@ msgstr "Workflows"
 msgid "Working directory"
 msgstr "Working directory"
 
+#: src/Win.svelte:32
+msgid "Working with remotes"
+msgstr "Working with remotes"
+
 #: src/Cards.svelte:27
 #~ msgid "You"
 #~ msgstr "You"
 
-#: src/LevelSelect.svelte:75
+#: src/LevelSelect.svelte:82
 msgid "You already unlocked the achievements of these levels, for example in the game. Play them to solve them."
 msgstr "You already unlocked the achievements of these levels, for example in the game. Play them to solve them."
 
@@ -1201,8 +1229,8 @@ msgstr "You already unlocked the achievements of these levels, for example in th
 #~ msgid "You ended your turn"
 #~ msgstr "You ended your turn"
 
-#: src/LevelSelect.svelte:74
-#: src/LevelSelect.svelte:117
+#: src/LevelSelect.svelte:81
+#: src/LevelSelect.svelte:124
 msgid "You know this"
 msgstr "You know this"
 
@@ -1225,6 +1253,10 @@ msgstr "Your current deck"
 #: src/Path.svelte:59
 msgid "Your current deck:"
 msgstr "Your current deck:"
+
+#: src/Win.svelte:26
+msgid "Your name here"
+msgstr "Your name here"
 
 #: src/StateIndicator.svelte:13
 #~ msgid "Your turn"

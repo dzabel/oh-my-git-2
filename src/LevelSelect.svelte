@@ -51,13 +51,20 @@
     $: missing = missingForBonus(chapters, solved)
     $: required = missingForBonus(chapters, {})
 
+    // The diploma gets a bonus stamp when all bonus levels are solved.
+    $: bonus = bonusChapters.every((c) => solvedCount(c) === c.levels.length)
+        ? bonusChapters.map((c) =>
+              chapterNames[c.slug] ? $t(chapterNames[c.slug]) : c.slug,
+          )
+        : []
+
     function solvedCount(chapter: Chapter): number {
         return chapter.levels.filter((l) => solved[l.id()] !== undefined).length
     }
 </script>
 
 {#if showDiploma}
-    <Win on:closeDiploma={() => (showDiploma = false)} />
+    <Win {bonus} on:closeDiploma={() => (showDiploma = false)} />
 {:else}
     <div id="wrapper">
         {#if allMastered}
