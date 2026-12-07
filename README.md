@@ -30,7 +30,7 @@ For newer versions of the packages, raise `BUILDROOT_VERSION` and `BUILDROOT_SHA
 
 The game is a static website, served by nginx on port 8080. It runs with any user ID, so it also works on OpenShift.
 
-A prebuilt image for amd64 and arm64 is on Docker Hub: [dzabel/git-zeitreise](https://hub.docker.com/r/dzabel/git-zeitreise). Its tags are the Git commits it was built from, and `latest`:
+A prebuilt image for amd64 and arm64 is on Docker Hub: [dzabel/git-zeitreise](https://hub.docker.com/r/dzabel/git-zeitreise). Its tags are the releases of the game (like `1.0.0`, from the Git tag `v1.0.0`), and `latest`:
 
 -   `docker run -p 8080:8080 -e GAME_LANG=de docker.io/dzabel/git-zeitreise`
 

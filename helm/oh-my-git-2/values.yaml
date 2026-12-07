@@ -2,11 +2,11 @@
 # players. More replicas only add availability.
 replicaCount: 2
 
-# The prebuilt image on Docker Hub, for amd64 and arm64. The tag is the Git
-# commit it was built from.
+# The prebuilt image on Docker Hub, for amd64 and arm64. Empty tag: the
+# appVersion of the chart, which is the release of the game.
 image:
   repository: docker.io/dzabel/git-zeitreise
-  tag: "59707e9"
+  tag: ""
   pullPolicy: IfNotPresent
 
 imagePullSecrets: []
