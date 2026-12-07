@@ -1,0 +1,71 @@
+title = The lost stash
+title:de = Der verlorene Stash
+cards = fsck stash-apply-hash stash-list
+
+[description]
+
+Grandma's secret ingredient! You wrote it into the recipe, stashed it away... and then dropped the stash by accident. `git stash list` is empty.
+
+But Git doesn't delete anything right away. The stash was a commit, and it's still in the repository. Only nothing points to it anymore: it's "dangling". `git fsck` finds it:
+
+    git fsck
+    git stash apply <hash>
+
+Bring the secret ingredient back into the recipe!
+---
+Tip: Look for the line "dangling commit ..." in the output of `git fsck`. `git show <hash>` shows what's inside.
+---
+Tip: Dangling objects don't live forever. After a few weeks, `git gc` throws them away.
+
+[description:de]
+
+Omas geheime Zutat! Du hast sie ins Rezept geschrieben, in den Stash gelegt ... und den Stash dann aus Versehen gelöscht. `git stash list` ist leer.
+
+Aber Git löscht nichts sofort. Der Stash war ein Commit, und der ist noch im Repository. Nur zeigt nichts mehr auf ihn: Er „baumelt“ (englisch „dangling“). `git fsck` findet ihn:
+
+    git fsck
+    git stash apply <Hash>
+
+Hol die geheime Zutat zurück ins Rezept!
+---
+Tipp: Such in der Ausgabe von `git fsck` die Zeile „dangling commit ...“. `git show <Hash>` zeigt, was drin ist.
+---
+Tipp: Baumelnde Objekte leben nicht ewig. Nach ein paar Wochen wirft `git gc` sie weg.
+
+[setup]
+
+echo "Flour, eggs, milk" > recipe
+git add .
+git commit -q -m "Write down Grandma's recipe"
+echo "Secret ingredient: a pinch of cinnamon" >> recipe
+echo "Secret ingredient: a pinch of cinnamon" > .git/omg-expected-line
+git stash -q
+git stash drop -q
+
+[setup:de]
+
+echo "Mehl, Eier, Milch" > recipe
+git add .
+git commit -q -m "Omas Rezept aufschreiben"
+echo "Geheime Zutat: eine Prise Zimt" >> recipe
+echo "Geheime Zutat: eine Prise Zimt" > .git/omg-expected-line
+git stash -q
+git stash drop -q
+
+[win]
+
+# The secret ingredient is back in the recipe
+#de: Die geheime Zutat ist zurück im Rezept
+grep -qF "$(cat .git/omg-expected-line)" recipe
+
+[congrats]
+
+Saved! Remember: as long as you committed (or stashed) something, Git can almost always find it again.
+
+[congrats:de]
+
+Gerettet! Merk dir: Solange du etwas committet (oder gestasht) hast, kann Git es fast immer wiederfinden.
+
+[solution]
+
+git stash apply -q "$(git fsck 2>/dev/null | awk '/dangling commit/ {print $3}')"

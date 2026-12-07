@@ -1,0 +1,83 @@
+title = The guard at the door
+title:de = Die Wache an der Tür
+cards = add commit
+
+[description]
+
+Your team keeps committing notes that say "TODO". Somebody wrote a script against it, "check-todo": it refuses a commit if it adds a line with "TODO".
+
+Git runs such scripts by itself, if they are in `.git/hooks`. A script with the name `pre-commit` runs before every commit. Install the guard:
+
+    cp check-todo .git/hooks/pre-commit
+    chmod +x .git/hooks/pre-commit
+
+Then try to commit the shopping list. The guard should stop you! Finish the list without the TODO, and commit it.
+---
+Tip: `cat check-todo` shows the script. Hooks are normal shell scripts, and they must be executable.
+---
+Tip: Hooks aren't part of the repository and aren't pushed. Every person has to install them.
+---
+Tip: In an emergency, `git commit --no-verify` skips the pre-commit hook. But not here!
+
+[description:de]
+
+Dein Team committet ständig Notizen mit „TODO“. Jemand hat ein Skript dagegen geschrieben, „check-todo“: Es lehnt einen Commit ab, wenn er eine Zeile mit „TODO“ hinzufügt.
+
+Git führt solche Skripte von selbst aus, wenn sie in `.git/hooks` liegen. Ein Skript mit dem Namen `pre-commit` läuft vor jedem Commit. Installiere die Wache:
+
+    cp check-todo .git/hooks/pre-commit
+    chmod +x .git/hooks/pre-commit
+
+Versuch dann, die Einkaufsliste zu committen. Die Wache sollte dich aufhalten! Mach die Liste ohne das TODO fertig und committe sie.
+---
+Tipp: `cat check-todo` zeigt das Skript. Hooks sind normale Shell-Skripte, und sie müssen ausführbar sein.
+---
+Tipp: Hooks gehören nicht zum Repository und werden nicht gepusht. Jede Person muss sie selbst installieren.
+---
+Tipp: Im Notfall überspringt `git commit --no-verify` den pre-commit-Hook. Aber nicht hier!
+
+[setup]
+
+printf '#!/bin/sh\n# Refuses commits that add a line with TODO.\nif git diff --cached -U0 | grep -q "^+.*TODO"; then\n    echo "Stop! There is a TODO in your commit."\n    exit 1\nfi\n' > check-todo
+echo "Flour" > shopping-list
+git add .
+git commit -q -m "Start a shopping list"
+echo "Eggs TODO: how many?" >> shopping-list
+
+[setup:de]
+
+printf '#!/bin/sh\n# Lehnt Commits ab, die eine Zeile mit TODO hinzufügen.\nif git diff --cached -U0 | grep -q "^+.*TODO"; then\n    echo "Halt! In deinem Commit steht ein TODO."\n    exit 1\nfi\n' > check-todo
+echo "Mehl" > shopping-list
+git add .
+git commit -q -m "Eine Einkaufsliste beginnen"
+echo "Eier TODO: wie viele?" >> shopping-list
+
+[win]
+
+# The guard is installed as an executable pre-commit hook
+#de: Die Wache ist als ausführbarer pre-commit-Hook installiert
+test -x .git/hooks/pre-commit &&
+cmp -s check-todo .git/hooks/pre-commit
+
+# The shopping list is committed, without a TODO
+#de: Die Einkaufsliste ist committet, ohne TODO
+test "$(git rev-list --count main)" -eq 2 &&
+test "$(git show main:shopping-list | wc -l)" -ge 2 &&
+! git show main:shopping-list | grep -q TODO &&
+! grep -Eq '^ *git +commit.*(--no-verify| -[a-zA-Z]*n)' .git/omg-commands
+
+[congrats]
+
+The guard does its job. Hooks can also run tests before a push, or check the format of commit messages.
+
+[congrats:de]
+
+Die Wache macht ihren Job. Hooks können auch Tests vor einem Push ausführen oder das Format von Commit-Nachrichten prüfen.
+
+[solution]
+
+cp check-todo .git/hooks/pre-commit
+chmod +x .git/hooks/pre-commit
+! git commit -q -am "Add eggs"
+sed 's/ TODO.*//' shopping-list > list.new && mv list.new shopping-list
+git commit -q -am "Add eggs"

@@ -1,0 +1,91 @@
+title = Two places at once
+title:de = An zwei Orten zugleich
+cards = worktree-add add commit
+
+[description]
+
+You're in the middle of chapter 2 of your story, on the branch "story". The chapter isn't finished, so you don't want to commit it yet. But someone found a typo on the website, and it has to be fixed on "main" right now!
+
+You could stash your chapter, switch, fix, switch back and unstash. Or you leave everything as it is, and check out "main" in a second folder:
+
+    git worktree add ../hotfix main
+    cd ../hotfix
+
+Fix the typo there, and commit it. Then go back with `cd ../yours`. Your chapter waits for you, untouched. Don't use `git stash` or `git switch` in your folder!
+---
+Tip: `git worktree list` shows all folders of the repository. The second folder only exists in the terminal, the graph shows the commits.
+---
+Tip: Fix the typo with nano, or with `echo "Welcome to our website!" > website`.
+---
+Tip: When you're done, `git worktree remove ../hotfix` removes the second folder again.
+
+[description:de]
+
+Du steckst mitten in Kapitel 2 deiner Geschichte, auf dem Branch „story“. Das Kapitel ist noch nicht fertig, also willst du es noch nicht committen. Aber jemand hat einen Tippfehler auf der Website gefunden, und der muss sofort auf „main“ behoben werden!
+
+Du könntest dein Kapitel stashen, wechseln, reparieren, zurückwechseln und es wieder aus dem Stash holen. Oder du lässt alles, wie es ist, und checkst „main“ in einem zweiten Ordner aus:
+
+    git worktree add ../hotfix main
+    cd ../hotfix
+
+Behebe dort den Tippfehler und committe ihn. Danach geht es mit `cd ../yours` zurück. Dein Kapitel wartet unberührt auf dich. Benutze in deinem Ordner kein `git stash` und kein `git switch`!
+---
+Tipp: `git worktree list` zeigt alle Ordner des Repositorys. Den zweiten Ordner gibt es nur im Terminal, der Graph zeigt die Commits.
+---
+Tipp: Behebe den Tippfehler mit nano, oder mit `echo "Willkommen auf unserer Website!" > website`.
+---
+Tipp: Wenn du fertig bist, entfernt `git worktree remove ../hotfix` den zweiten Ordner wieder.
+
+[setup]
+
+echo "Chapter 1: It was a dark and stormy night." > story
+echo "Welcome to our websit!" > website
+echo "Welcome to our website!" > .git/omg-expected-website
+git add .
+git commit -q -m "Start a story and a website"
+git switch -q -c story
+echo "Chapter 2: Suddenly, the lights went out." >> story
+
+[setup:de]
+
+echo "Kapitel 1: Es war eine dunkle und stürmische Nacht." > story
+echo "Willkommen auf unsrer Website!" > website
+echo "Willkommen auf unserer Website!" > .git/omg-expected-website
+git add .
+git commit -q -m "Eine Geschichte und eine Website beginnen"
+git switch -q -c story
+echo "Kapitel 2: Plötzlich ging das Licht aus." >> story
+
+[win]
+
+# The typo is fixed in a new commit on "main"
+#de: Der Tippfehler ist in einem neuen Commit auf „main“ behoben
+test "$(git rev-list --count story..main)" -eq 1 &&
+test "$(git show main:website)" = "$(cat .git/omg-expected-website)"
+
+# You used a second worktree
+#de: Du hast einen zweiten Worktree benutzt
+grep -Eq '^ *git +worktree +add' .git/omg-commands
+
+# Your folder is still on "story", with chapter 2 not committed, and nothing stashed
+#de: Dein Ordner ist noch auf „story“, Kapitel 2 ist nicht committet, und nichts ist gestasht
+test "$(git branch --show-current)" = story &&
+test "$(git rev-parse story)" = "$(git rev-parse main~1)" &&
+test "$(wc -l < story)" -eq 2 &&
+test -z "$(git stash list)" &&
+! grep -Eq '^ *git +(stash|switch|checkout)' .git/omg-commands
+
+[congrats]
+
+Two branches, two folders, no stash. Worktrees are great when you have to jump between tasks often.
+
+[congrats:de]
+
+Zwei Branches, zwei Ordner, kein Stash. Worktrees sind toll, wenn du oft zwischen Aufgaben springen musst.
+
+[solution]
+
+git worktree add -q ../hotfix main
+echo "git worktree add ../hotfix main" >> .git/omg-commands
+cp .git/omg-expected-website ../hotfix/website
+git -C ../hotfix commit -q -am "Fix the typo"

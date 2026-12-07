@@ -1,0 +1,102 @@
+title = A commit by hand
+title:de = Ein Commit von Hand
+
+[description]
+
+`git add` and `git commit` are "porcelain": nice commands for people. Below them is the "plumbing": small commands that do one step each. Build a commit with them, without `git add` and `git commit`!
+
+1. Store a file content as a blob, and note its hash:
+
+    echo "Made by hand" | git hash-object -w --stdin
+
+2. Put the blob into the index, with the file name "note":
+
+    git update-index --add --cacheinfo 100644,<whole blob hash>,note
+
+3. Make a tree from the index, and a commit from the tree:
+
+    git write-tree
+    git commit-tree <tree hash> -p main -m "Made by hand"
+
+4. Let a new branch "handmade" point to the commit:
+
+    git update-ref refs/heads/handmade <commit hash>
+---
+Tip: `git cat-file -p <hash>` shows what's inside an object, and `git cat-file -t <hash>` shows its type.
+---
+Tip: Switch on "Trees & blobs" in the graph to see the new objects.
+---
+Tip: You can use any text for the note. `update-index` needs the whole blob hash, for the other commands the first few characters of a hash are enough.
+
+[description:de]
+
+`git add` und `git commit` sind „Porzellan“ (englisch „porcelain“): angenehme Befehle für Menschen. Darunter liegen die „Rohre“ (englisch „plumbing“): kleine Befehle, die jeweils einen Schritt machen. Bau damit einen Commit, ohne `git add` und `git commit`!
+
+1. Speichere einen Dateiinhalt als Blob und merk dir seinen Hash:
+
+    echo "Handgemacht" | git hash-object -w --stdin
+
+2. Leg den Blob mit dem Dateinamen „note“ in den Index:
+
+    git update-index --add --cacheinfo 100644,<ganzer Blob-Hash>,note
+
+3. Mach aus dem Index einen Tree und aus dem Tree einen Commit:
+
+    git write-tree
+    git commit-tree <Tree-Hash> -p main -m "Handgemacht"
+
+4. Lass einen neuen Branch „handmade“ auf den Commit zeigen:
+
+    git update-ref refs/heads/handmade <Commit-Hash>
+---
+Tipp: `git cat-file -p <Hash>` zeigt, was in einem Objekt steckt, und `git cat-file -t <Hash>` zeigt seinen Typ.
+---
+Tipp: Schalte im Graphen „Trees & Blobs“ ein, dann siehst du die neuen Objekte.
+---
+Tipp: Die Notiz darf einen beliebigen Text haben. `update-index` braucht den ganzen Blob-Hash, bei den anderen Befehlen genügen die ersten paar Zeichen eines Hashes.
+
+[setup]
+
+echo "This is our project." > readme
+git add .
+git commit -q -m "Start a project"
+git rev-parse main > .git/omg-expected-main
+
+[setup:de]
+
+echo "Das ist unser Projekt." > readme
+git add .
+git commit -q -m "Ein Projekt beginnen"
+git rev-parse main > .git/omg-expected-main
+
+[win]
+
+# The branch "handmade" has a new commit on top of "main"
+#de: Der Branch „handmade“ hat einen neuen Commit über „main“
+test "$(git rev-parse handmade^)" = "$(cat .git/omg-expected-main)" &&
+test "$(git rev-parse main)" = "$(cat .git/omg-expected-main)"
+
+# The commit has the files "readme" and "note"
+#de: Der Commit hat die Dateien „readme“ und „note“
+test -n "$(git show handmade:note)" &&
+test -n "$(git show handmade:readme)"
+
+# You didn't use git add or git commit
+#de: Du hast weder git add noch git commit benutzt
+! grep -Eq '^ *git +(add|commit)( |$)' .git/omg-commands
+
+[congrats]
+
+That's all that git add and git commit do: blobs, a tree, a commit, and a ref. Now you know what's under the hood.
+
+[congrats:de]
+
+Mehr machen git add und git commit nicht: Blobs, ein Tree, ein Commit und eine Ref. Jetzt weißt du, was unter der Haube steckt.
+
+[solution]
+
+BLOB=$(echo "Made by hand" | git hash-object -w --stdin)
+git update-index --add --cacheinfo "100644,$BLOB,note"
+TREE=$(git write-tree)
+COMMIT=$(git commit-tree "$TREE" -p main -m "Made by hand")
+git update-ref refs/heads/handmade "$COMMIT"

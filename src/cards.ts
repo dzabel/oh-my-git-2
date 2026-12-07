@@ -83,6 +83,9 @@ const placeholderTypes: Record<string, typeof Placeholder> = {
 
 export class Command {
     placeholders: Placeholder[]
+    // The template before this index is filled, so a value that contains a
+    // word like "REF" isn't taken for the next placeholder.
+    filled = 0
     onResolveCallback: (command: Command) => void = () => {
         console.log("default callback")
     }
@@ -117,11 +120,17 @@ export class Command {
         // The value is quoted for the shell if needed, so an apostrophe (like
         // in "don't") or a "$" can't break the command. A card that is only
         // a placeholder takes a whole command, which isn't quoted.
+        let done = this.template.slice(0, this.filled)
+        let rest = this.template.slice(this.filled)
         if (this.template !== "STRING" && !/^[\w.\/@:+-]+$/.test(value)) {
             value = "'" + value.replaceAll("'", "'\\''") + "'"
-            this.template = this.template.replace(/'(STRING|REF|FILE)'/, "$1")
+            rest = rest.replace(/'(STRING|REF|FILE)'/, "$1")
         }
-        this.template = this.template.replace(/(STRING|REF|FILE)/, () => value)
+        let match = rest.match(/STRING|REF|FILE/)!
+        let end = match.index! + value.length
+        rest = rest.replace(/STRING|REF|FILE/, () => value)
+        this.template = done + rest
+        this.filled = done.length + end
 
         // Remove placeholder, as it is now resolved.
         this.placeholders.shift()
@@ -233,6 +242,9 @@ export enum CardID {
     RebaseOnto = "RebaseOnto",
     CherryPickX = "CherryPickX",
     RevertMerge = "RevertMerge",
+    Fsck = "Fsck",
+    StashApplyHash = "StashApplyHash",
+    WorktreeAdd = "WorktreeAdd",
     BranchNamed = "BranchNamed",
     TagNamed = "TagNamed",
 }
@@ -307,6 +319,9 @@ export const levelCards: Record<string, CardID> = {
     "rebase-onto": CardID.RebaseOnto,
     "cherry-pick-x": CardID.CherryPickX,
     "revert-merge": CardID.RevertMerge,
+    fsck: CardID.Fsck,
+    "stash-apply-hash": CardID.StashApplyHash,
+    "worktree-add": CardID.WorktreeAdd,
 }
 
 function allCards(): Record<CardID, Card> {
@@ -762,6 +777,24 @@ function allCards(): Record<CardID, Card> {
             0,
             gt`Make a new commit that undoes a merge, and keeps its first parent.`,
             new Command("git revert --no-edit -m 1 REF"),
+        ),
+        [CardID.Fsck]: new CommandCard(
+            CardID.Fsck,
+            0,
+            gt`Check the repository, and list the "dangling" objects that no ref points to.`,
+            new Command("git fsck"),
+        ),
+        [CardID.StashApplyHash]: new CommandCard(
+            CardID.StashApplyHash,
+            0,
+            gt`Apply the stashed changes of a commit, given by its hash.`,
+            new Command("git stash apply STRING"),
+        ),
+        [CardID.WorktreeAdd]: new CommandCard(
+            CardID.WorktreeAdd,
+            0,
+            gt`Check out a branch in a second folder next to this one.`,
+            new Command("git worktree add ../STRING REF"),
         ),
         [CardID.BranchNamed]: new CommandCard(
             CardID.BranchNamed,

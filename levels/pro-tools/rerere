@@ -1,0 +1,99 @@
+title = Déjà vu
+title:de = Déjà-vu
+cards = merge add commit
+achievements = MERGE
+
+[description]
+
+Yesterday, you merged "chocolate" into "main" as a test, solved the conflict in the cake, and then threw the merge away again. Today it's time for the real merge. Do you have to solve the same conflict again?
+
+No! In this repository, "rerere" is switched on ("reuse recorded resolution"):
+
+    git config rerere.enabled true
+
+Git has remembered how you solved the conflict yesterday. Merge "chocolate" again: Git uses yesterday's solution by itself. You only have to check it, add the file and commit.
+---
+Tip: After `git merge chocolate`, look for "Resolved 'cake' using previous resolution".
+---
+Tip: Git doesn't add the file on its own, so that you can still check it. `git diff` shows the solution, then `git add cake` and `git commit`.
+---
+Tip: rerere is great for long-lived branches that you rebase or merge again and again.
+
+[description:de]
+
+Gestern hast du „chocolate“ testweise in „main“ gemergt, den Konflikt im Kuchen gelöst und den Merge dann wieder weggeworfen. Heute ist der richtige Merge dran. Musst du denselben Konflikt noch einmal lösen?
+
+Nein! In diesem Repository ist „rerere“ eingeschaltet („reuse recorded resolution“, also „aufgezeichnete Lösung wiederverwenden“):
+
+    git config rerere.enabled true
+
+Git hat sich gemerkt, wie du den Konflikt gestern gelöst hast. Merge „chocolate“ noch einmal: Git verwendet die Lösung von gestern von selbst. Du musst sie nur prüfen, die Datei hinzufügen und committen.
+---
+Tipp: Achte nach `git merge chocolate` auf „Resolved 'cake' using previous resolution“.
+---
+Tipp: Git fügt die Datei nicht selbst hinzu, damit du sie noch prüfen kannst. `git diff` zeigt die Lösung, danach `git add cake` und `git commit`.
+---
+Tipp: rerere ist toll für langlebige Branches, die du immer wieder rebasest oder mergst.
+
+[setup]
+
+git config rerere.enabled true
+echo "A round cake." > cake
+git add .
+git commit -q -m "Bake a cake"
+git switch -q -c chocolate
+echo "A round cake with chocolate." > cake
+git commit -q -am "Add chocolate"
+git switch -q main
+echo "A round cake with cherries." > cake
+git commit -q -am "Add cherries"
+git merge -q chocolate >/dev/null 2>&1 || true
+echo "A round cake with chocolate and cherries." > cake
+cp cake .git/omg-expected-cake
+git add cake
+git commit -q --no-edit
+git reset -q --hard HEAD~1
+
+[setup:de]
+
+git config rerere.enabled true
+echo "Ein runder Kuchen." > cake
+git add .
+git commit -q -m "Einen Kuchen backen"
+git switch -q -c chocolate
+echo "Ein runder Kuchen mit Schokolade." > cake
+git commit -q -am "Schokolade ergänzen"
+git switch -q main
+echo "Ein runder Kuchen mit Kirschen." > cake
+git commit -q -am "Kirschen ergänzen"
+git merge -q chocolate >/dev/null 2>&1 || true
+echo "Ein runder Kuchen mit Schokolade und Kirschen." > cake
+cp cake .git/omg-expected-cake
+git add cake
+git commit -q --no-edit
+git reset -q --hard HEAD~1
+
+[win]
+
+# "chocolate" is merged into "main"
+#de: „chocolate“ ist in „main“ gemergt
+test "$(git rev-parse main^2)" = "$(git rev-parse chocolate)"
+
+# The cake has chocolate and cherries, like yesterday
+#de: Der Kuchen hat Schokolade und Kirschen, wie gestern
+test "$(git show main:cake)" = "$(cat .git/omg-expected-cake)"
+
+[congrats]
+
+Git solved the conflict for you. With rerere, you only have to solve each conflict once.
+
+[congrats:de]
+
+Git hat den Konflikt für dich gelöst. Mit rerere musst du jeden Konflikt nur einmal lösen.
+
+[solution]
+
+git merge chocolate || true
+omg_tick
+git add cake
+git commit -q --no-edit
