@@ -2,9 +2,11 @@
 # players. More replicas only add availability.
 replicaCount: 2
 
+# The prebuilt image on Docker Hub, for amd64 and arm64. The tag is the Git
+# commit it was built from.
 image:
-  repository: quay.io/example/oh-my-git-2
-  tag: latest
+  repository: docker.io/dzabel/git-zeitreise
+  tag: "59707e9"
   pullPolicy: IfNotPresent
 
 imagePullSecrets: []

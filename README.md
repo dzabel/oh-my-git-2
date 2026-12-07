@@ -30,7 +30,11 @@ For newer versions of the packages, raise `BUILDROOT_VERSION` and `BUILDROOT_SHA
 
 The game is a static website, served by nginx on port 8080. It runs with any user ID, so it also works on OpenShift.
 
-The npm dependencies are built into their own image first. After that, the game image can be built without internet access:
+A prebuilt image for amd64 and arm64 is on Docker Hub: [dzabel/git-zeitreise](https://hub.docker.com/r/dzabel/git-zeitreise). Its tags are the Git commits it was built from, and `latest`:
+
+-   `docker run -p 8080:8080 -e GAME_LANG=de docker.io/dzabel/git-zeitreise`
+
+To build it yourself: the npm dependencies are built into their own image first. After that, the game image can be built without internet access:
 
 -   `docker build -f container/deps/Dockerfile -t localhost/oh-my-git-2-deps .` (behind a proxy that inspects TLS, add `--secret id=ca,src=ca.pem` with its CA certificates, not its private key)
 -   `docker build -t oh-my-git-2 .`
