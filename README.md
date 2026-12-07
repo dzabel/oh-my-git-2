@@ -15,7 +15,7 @@ The game runs git in a small Linux VM in the browser ([v86](https://github.com/c
 
 To build the VM again, for example to get security updates (needs Docker or Podman, Node 22.15 or newer and about 40 minutes):
 
--   `vm/build.sh` builds the kernel and the initramfs, saves the state of the VM to `public/v86` and writes the checksums to `container/v86.sha256`. The container build checks them.
+-   `vm/build.sh` (see [vm/README.md](vm/README.md)) builds the kernel and the initramfs, saves the state of the VM to `public/v86` and writes the checksums to `container/v86.sha256`. The container build checks them.
 -   `docker build -f vm/Dockerfile --target cve-report -o type=local,dest=vm/out vm` writes a report of the known CVEs of all packages to `vm/out/pkg-stats.html`.
 
 Behind a proxy that inspects TLS, pass its CA certificates: `CA_CERTS=ca.pem vm/build.sh`. The saved state differs a bit with every build (it depends on timing), so the checksums change too. The state only works with the v86 version it was saved with: after an update of v86, run `vm/build.sh` again.
